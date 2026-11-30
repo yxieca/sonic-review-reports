@@ -1,3 +1,9 @@
+<!-- discussion-reconciliation-6122100553 -->
+
+**Historical drafts — inactive pending additional-evidence reconciliation.**
+
+**Needs Report Update — additional external evidence requires reconciliation.** Additional external review at unchanged covered HEAD `a0bc2853254812985fd8c6deab84546dee61e834`: External reviewer approves with qualifications, reports VDM bank/ELS signed TEC and capability tests, identifies local-user flock availability exposure under mode0644 (not a data-loss finding), and retains common778/829 integration and documentation gates. Discussion: https://github.com/sonic-net/sonic-platform-common/pull/790#pullrequestreview-6122100553 These are attributed external conclusions and test reports, not newly executed validation, accepted fixes or confirmed new blockers. Original completed coverage, findings, decisions and limits are retained; additional evidence requires source and discussion reconciliation before current drafts are actionable.
+
 # Current ELS correction drafts
 
 ## comment
