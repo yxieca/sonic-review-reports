@@ -1,3 +1,9 @@
+<!-- discussion-reconciliation-6122106104 -->
+
+**Historical drafts — inactive pending additional-evidence reconciliation.**
+
+**Needs Report Update — additional external evidence requires reconciliation.** Additional external review at unchanged covered HEAD `554b76a22e4af30a35ba39b63df40f02bff47f84`: External reviewer approves conditionally with platform-common790 dependency, reports source fixes and tests, identifies residual CpoBase PM publication compatibility, unanswered metadata cases and daemon946 rebase dependency. Discussion: https://github.com/sonic-net/sonic-platform-daemons/pull/937#pullrequestreview-6122106104 These are attributed external conclusions and test reports, not newly executed validation, accepted fixes or confirmed new blockers. Original completed coverage, findings, decisions and limits are retained; additional evidence requires source and discussion reconciliation before current drafts are actionable.
+
 # Current changed-source drafts
 
 ## questions
