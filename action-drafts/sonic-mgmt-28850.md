@@ -1,4 +1,58 @@
-**Freshness hold — target advanced to `a86b0c29a4cc59bbcab02ce15f1b07b57f55ac74`.** Previous findings and drafts are retained as history, not current-head clearance; changed-source assessment is incomplete.
+# Current reader drafts: sonic-mgmt #28850
+
+Reviewed `a86b0c29a4cc59bbcab02ce15f1b07b57f55ac74`. R1/R3 fixed; R2 narrowed; distinct R4 conditional recovery gap. These are unsubmitted self-contained texts.
+
+## Comment as questions
+
+https://github.com/sonic-net/sonic-mgmt/pull/28850#issuecomment-new
+
+> Could you correct or explain these remaining conditions? This comment casts no formal verdict.
+>
+> Reviewed head `a86b0c29a4cc59bbcab02ce15f1b07b57f55ac74`. Thank you for the shared checked-cleanup fix (R1) and peak-MAJOR escalation recovery fix (R3); source inspection confirms both, and neither is requested again. Remaining source conditions:
+>
+> **Probe settling timeout (R2, conditional P2):** [LeakTestApiInjector.supports_sensor_state](https://github.com/sonic-net/sonic-mgmt/blob/a86b0c29a4cc59bbcab02ce15f1b07b57f55ac74/tests/common/helpers/bmc_liquid_leakage_control_test_helper.py#L192-L209) now correctly delays two configured poll intervals, mitigating the old immediate stale-No path. However, after `settled=False` it still warns and returns cached capability acceptance. If the daemon has not processed withdrawal, subsequent marker/reinjection can reuse the probe episode and miss the required fresh onset. Please keep the delay but fail setup on timeout and cache only after successful settling. This references the [existing probe discussion](https://github.com/sonic-net/sonic-mgmt/pull/28850#discussion_r4635984494), not a demand for observing every brief probe or a scheduler-independent guarantee.
+>
+> **Vendor MINOR power-policy recovery (R4, conditional P2):** In [test_thermalctld_leak_severity_aggregation](https://github.com/sonic-net/sonic-mgmt/blob/a86b0c29a4cc59bbcab02ce15f1b07b57f55ac74/tests/platform_tests/daemon/test_thermalctld.py#L560-L570), `rule_minor_no_escalation` can use the vendor raw-reading fallback. With enabled policy and `system_minor_leak_action=power_off`/`graceful_shutdown`, the daemon dispatches that action, but the guard includes only CRITICAL/MAJOR and skips host recovery. Sensor clear and normal vendor deinit do not repower the host. Please account for every reached vendor severity's configured power-down action, including MINOR, or retain vendor-only best-effort recovery. This already existed in the prior narrowed guard; it is distinct from the now-fixed MAJOR-escalation case. No configured live device or physical outage was verified.
+>
+> **Nonblocking:** case19 prose still describes real-CRITICAL HOST_STATE checking instead of the actual real-leak skip. Fixed-severity acceptance remains a compatibility question: if supported platforms can reject an explicit severity on every sensor, should that parameter skip while default/accepted-injection failures remain? No supported fixed-only platform was established.
+>
+> This is a bounded independent general-plus-separate-SME source follow-up with original unchanged-scope coverage carried, not a fresh full panel or executed device/regression validation. Existing discussions are referenced; R4 is a distinct adjacent policy case. Report and retained history: https://github.com/yxieca/sonic-review-reports/pull/1.
+
+## Request changes
+
+https://github.com/sonic-net/sonic-mgmt/pull/28850/files
+
+> Changes recommended for the conditional recovery conditions below; optional notes are separate.
+>
+> Reviewed head `a86b0c29a4cc59bbcab02ce15f1b07b57f55ac74`. Thank you for the shared checked-cleanup fix (R1) and peak-MAJOR escalation recovery fix (R3); source inspection confirms both, and neither is requested again. Remaining source conditions:
+>
+> **Probe settling timeout (R2, conditional P2):** [LeakTestApiInjector.supports_sensor_state](https://github.com/sonic-net/sonic-mgmt/blob/a86b0c29a4cc59bbcab02ce15f1b07b57f55ac74/tests/common/helpers/bmc_liquid_leakage_control_test_helper.py#L192-L209) now correctly delays two configured poll intervals, mitigating the old immediate stale-No path. However, after `settled=False` it still warns and returns cached capability acceptance. If the daemon has not processed withdrawal, subsequent marker/reinjection can reuse the probe episode and miss the required fresh onset. Please keep the delay but fail setup on timeout and cache only after successful settling. This references the [existing probe discussion](https://github.com/sonic-net/sonic-mgmt/pull/28850#discussion_r4635984494), not a demand for observing every brief probe or a scheduler-independent guarantee.
+>
+> **Vendor MINOR power-policy recovery (R4, conditional P2):** In [test_thermalctld_leak_severity_aggregation](https://github.com/sonic-net/sonic-mgmt/blob/a86b0c29a4cc59bbcab02ce15f1b07b57f55ac74/tests/platform_tests/daemon/test_thermalctld.py#L560-L570), `rule_minor_no_escalation` can use the vendor raw-reading fallback. With enabled policy and `system_minor_leak_action=power_off`/`graceful_shutdown`, the daemon dispatches that action, but the guard includes only CRITICAL/MAJOR and skips host recovery. Sensor clear and normal vendor deinit do not repower the host. Please account for every reached vendor severity's configured power-down action, including MINOR, or retain vendor-only best-effort recovery. This already existed in the prior narrowed guard; it is distinct from the now-fixed MAJOR-escalation case. No configured live device or physical outage was verified.
+>
+> **Nonblocking:** case19 prose still describes real-CRITICAL HOST_STATE checking instead of the actual real-leak skip. Fixed-severity acceptance remains a compatibility question: if supported platforms can reject an explicit severity on every sensor, should that parameter skip while default/accepted-injection failures remain? No supported fixed-only platform was established.
+>
+> This is a bounded independent general-plus-separate-SME source follow-up with original unchanged-scope coverage carried, not a fresh full panel or executed device/regression validation. Existing discussions are referenced; R4 is a distinct adjacent policy case. Report and retained history: https://github.com/yxieca/sonic-review-reports/pull/1.
+
+## Plain comment without verdict
+
+https://github.com/sonic-net/sonic-mgmt/pull/28850#issuecomment-new
+
+> Source follow-up with verified fix credit and remaining conditions; no formal approval or Changes Requested verdict.
+>
+> Reviewed head `a86b0c29a4cc59bbcab02ce15f1b07b57f55ac74`. Thank you for the shared checked-cleanup fix (R1) and peak-MAJOR escalation recovery fix (R3); source inspection confirms both, and neither is requested again. Remaining source conditions:
+>
+> **Probe settling timeout (R2, conditional P2):** [LeakTestApiInjector.supports_sensor_state](https://github.com/sonic-net/sonic-mgmt/blob/a86b0c29a4cc59bbcab02ce15f1b07b57f55ac74/tests/common/helpers/bmc_liquid_leakage_control_test_helper.py#L192-L209) now correctly delays two configured poll intervals, mitigating the old immediate stale-No path. However, after `settled=False` it still warns and returns cached capability acceptance. If the daemon has not processed withdrawal, subsequent marker/reinjection can reuse the probe episode and miss the required fresh onset. Please keep the delay but fail setup on timeout and cache only after successful settling. This references the [existing probe discussion](https://github.com/sonic-net/sonic-mgmt/pull/28850#discussion_r4635984494), not a demand for observing every brief probe or a scheduler-independent guarantee.
+>
+> **Vendor MINOR power-policy recovery (R4, conditional P2):** In [test_thermalctld_leak_severity_aggregation](https://github.com/sonic-net/sonic-mgmt/blob/a86b0c29a4cc59bbcab02ce15f1b07b57f55ac74/tests/platform_tests/daemon/test_thermalctld.py#L560-L570), `rule_minor_no_escalation` can use the vendor raw-reading fallback. With enabled policy and `system_minor_leak_action=power_off`/`graceful_shutdown`, the daemon dispatches that action, but the guard includes only CRITICAL/MAJOR and skips host recovery. Sensor clear and normal vendor deinit do not repower the host. Please account for every reached vendor severity's configured power-down action, including MINOR, or retain vendor-only best-effort recovery. This already existed in the prior narrowed guard; it is distinct from the now-fixed MAJOR-escalation case. No configured live device or physical outage was verified.
+>
+> **Nonblocking:** case19 prose still describes real-CRITICAL HOST_STATE checking instead of the actual real-leak skip. Fixed-severity acceptance remains a compatibility question: if supported platforms can reject an explicit severity on every sensor, should that parameter skip while default/accepted-injection failures remain? No supported fixed-only platform was established.
+>
+> This is a bounded independent general-plus-separate-SME source follow-up with original unchanged-scope coverage carried, not a fresh full panel or executed device/regression validation. Existing discussions are referenced; R4 is a distinct adjacent policy case. Report and retained history: https://github.com/yxieca/sonic-review-reports/pull/1.
+
+---
+
+## Preserved previous drafts — historical, not current submission text
 
 # Revision-pinned reader drafts: sonic-mgmt #28850
 
