@@ -1,3 +1,5 @@
+**Freshness hold — target advanced to `a86b0c29a4cc59bbcab02ce15f1b07b57f55ac74`.** Previous findings and drafts are retained as history, not current-head clearance; changed-source assessment is incomplete.
+
 # Revision-pinned reader drafts: sonic-mgmt #28850
 
 Reviewed head: `463c9f28b087b61892182b59616c999a620300f2`
