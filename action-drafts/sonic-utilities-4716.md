@@ -1,6 +1,6 @@
 # Human-operated feedback drafts — sonic-utilities#4716
 
-Report: REPORT_PR_URL
+Report: https://github.com/yxieca/sonic-review-reports/pull/86
 
 ## Request changes with comments
 
@@ -10,7 +10,7 @@ Please update only the requested fields for existing rows, initialize missing de
 
 Optional: the new broad coverage tests check exit status only. Focused state/output assertions for PVST/MST interface enable and disabled-global cleanup with existing/missing STP_PORT rows would better protect these changes; this is a nonblocking test follow-up, not a second runtime defect.
 
-Static source review only; no reviewer tests, native imports, installed-image, hardware or CI retries. Reviewed HEAD: `de384f063f71aac047bd353c3f4b17e9ffa658ea`. Report: REPORT_PR_URL
+Static source review only; no reviewer tests, native imports, installed-image, hardware or CI retries. Reviewed HEAD: `de384f063f71aac047bd353c3f4b17e9ffa658ea`. Report: https://github.com/yxieca/sonic-review-reports/pull/86
 
 ## Comment as questions
 
@@ -18,4 +18,4 @@ Could the MST priority update preserve existing `edge_port` and `link_type` sett
 
 Could a stateful CLI regression preconfigure nondefault edge/link values and assert they survive a priority change? Optional coverage for disabled-global interface cleanup with an existing and missing row would also help; the added broad tests currently assert only exit status.
 
-Static source review only; no reviewer tests, native imports, installed-image, hardware or CI retries. Reviewed HEAD: `de384f063f71aac047bd353c3f4b17e9ffa658ea`. Report: REPORT_PR_URL
+Static source review only; no reviewer tests, native imports, installed-image, hardware or CI retries. Reviewed HEAD: `de384f063f71aac047bd353c3f4b17e9ffa658ea`. Report: https://github.com/yxieca/sonic-review-reports/pull/86
