@@ -1,3 +1,9 @@
+<!-- discussion-reconciliation-6122112545 -->
+
+**Historical drafts — inactive pending additional-evidence reconciliation.**
+
+**Needs Report Update — additional external evidence requires reconciliation.** Additional external review at unchanged covered HEAD `49c37d1f9e1ca01dea413769fa33678765640c6d`: External reviewer credits retry/import/firmware-control fixes but retains29725 rebase and common790 gitlink dependencies, reports a combined-rebase cpo_port_map fixture mismatch and CI import failures, and accepts byte26 locking only as a followup. Discussion: https://github.com/sonic-net/sonic-buildimage/pull/30430#pullrequestreview-6122112545 These are attributed external conclusions and test reports, not newly executed validation, accepted fixes or confirmed new blockers. Original completed coverage, findings, decisions and limits are retained; additional evidence requires source and discussion reconciliation before current drafts are actionable.
+
 # Current correction drafts
 
 ## questions
