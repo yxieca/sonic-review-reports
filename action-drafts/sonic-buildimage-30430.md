@@ -1,3 +1,9 @@
+<!-- source-evidence-hold-20261130-0130-49c37d1f9e1ca01dea413769fa33678765640c6d -->
+
+**Historical drafts — not actionable at the current head.**
+
+**Needs Report Update — current revision not yet qualified.** Target advanced from the covered revision `0504bfcfcc99947672e6d1fb622c565f1dff0a59` to `49c37d1f9e1ca01dea413769fa33678765640c6d`. Changed source and its reached dependency contracts require independent reconciliation. Prior completed full-panel and bounded follow-up evidence remain preserved; historical findings are not current-head qualification. The coverage gap is not a confirmed code defect. Do not submit historical feedback drafts.
+
 # Current evidence drafts
 
 ## questions
