@@ -1,0 +1,23 @@
+# Human-operated target feedback drafts
+
+No feedback has been submitted. Recheck target revision/replies and use the existing thread when appropriate.
+
+## request-changes
+
+Please fix the existing shell-flow test fixture before accepting this change.
+
+The new `stat` in `scripts/build_kvm_image.sh:45` requires a real installer. In `tools/ci/build_dashboard/test_image_timing.py::test_real_bios_uefi_shell_flow_and_boot_or_compression_failure` (lines375-425), `OUTPUT_ONIE_IMAGE=installer.bin` is never created in the fresh temporary directory. The test stubs `cp`, `fallocate` and `mkfs.ext2`, not `stat`, so the new call exits under bash-e before BIOS/UEFI boot or compression. Normal/broken-timing return1 instead of0, compression-failure returns1 instead of43, and the boot-failure case can pass for the wrong reason. The existing exact-head CI run46529775118 confirms three assertion failures.
+
+Create a small real `installer.bin` fixture before the invocation loop, for example `(self.cwd / "installer.bin").write_bytes(b"installer")`; retain the real production measurement. This corroborates the existing thread, not a new independent issue: https://github.com/sonic-net/sonic-buildimage/pull/31174#discussion_r4746573716 . Prefer replying there rather than duplicating it.
+
+Static source review and existing CI log inspection only; no reviewer execution. Full large-installer population/BIOS/UEFI build qualification remains pending. Reviewed HEAD: `51f1d57716b3f01f9b9a2f70fab157730233393b`. Report: https://github.com/yxieca/sonic-review-reports/pull/88
+
+## questions
+
+Could the existing shell-flow test create a real installer fixture before its invocation loop?
+
+The new `stat` in `scripts/build_kvm_image.sh:45` requires a real installer. In `tools/ci/build_dashboard/test_image_timing.py::test_real_bios_uefi_shell_flow_and_boot_or_compression_failure` (lines375-425), `OUTPUT_ONIE_IMAGE=installer.bin` is never created in the fresh temporary directory. The test stubs `cp`, `fallocate` and `mkfs.ext2`, not `stat`, so the new call exits under bash-e before BIOS/UEFI boot or compression. Normal/broken-timing return1 instead of0, compression-failure returns1 instead of43, and the boot-failure case can pass for the wrong reason. The existing exact-head CI run46529775118 confirms three assertion failures.
+
+Create a small real `installer.bin` fixture before the invocation loop, for example `(self.cwd / "installer.bin").write_bytes(b"installer")`; retain the real production measurement. This corroborates the existing thread, not a new independent issue: https://github.com/sonic-net/sonic-buildimage/pull/31174#discussion_r4746573716 . Prefer replying there rather than duplicating it.
+
+Static source review and existing CI log inspection only; no reviewer execution. Full large-installer population/BIOS/UEFI build qualification remains pending. Reviewed HEAD: `51f1d57716b3f01f9b9a2f70fab157730233393b`. Report: https://github.com/yxieca/sonic-review-reports/pull/88
