@@ -1,3 +1,9 @@
+<!-- discussion-reconciliation-6122108976 -->
+
+**Historical drafts — inactive pending additional-evidence reconciliation.**
+
+**Needs Report Update — additional external evidence requires reconciliation.** Additional external review at unchanged covered HEAD `7d75e3cc2ded6a1fefa0053a732e48685e0bd3fe`: External reviewer credits init/poll/retry fixes but retains ELS read-error pacing as unresolved, requests the30430 correction, accepts limited hardware assumptions/followups, and reports source-pin, zero-timeout and common790-or829 dependency qualifications. Discussion: https://github.com/sonic-net/sonic-buildimage/pull/29725#pullrequestreview-6122108976 These are attributed external conclusions and test reports, not newly executed validation, accepted fixes or confirmed new blockers. Original completed coverage, findings, decisions and limits are retained; additional evidence requires source and discussion reconciliation before current drafts are actionable.
+
 # Current changed-source drafts
 
 ## questions
