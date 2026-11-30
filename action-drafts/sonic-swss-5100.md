@@ -1,3 +1,9 @@
+<!-- source-evidence-hold-20261130-1330-8a829d3442e8fe3a68337c3d9227881a709d0148 -->
+
+**Historical drafts — not actionable at the current head.**
+
+**Needs Report Update — current revision not yet qualified.** Target advanced from the covered revision `ebb7de7807ecf97dc17c79f2aeeea3512087da9a` to `8a829d3442e8fe3a68337c3d9227881a709d0148`. Changed source and its reached dependency contracts require independent reconciliation. Prior completed full-panel and bounded follow-up evidence remain preserved; historical findings are not current-head qualification. The author reports correction of R1 in both hardware teardown loops and new regression tests, while N1/N2 remain unchanged (https://github.com/sonic-net/sonic-swss/pull/5100#issuecomment-7292225107). These claims require source verification; prior submitted questions remain recorded without duplication. The coverage gap is not a confirmed code defect. Do not submit historical feedback drafts.
+
 # Self-contained reader drafts
 
 Report: https://github.com/yxieca/sonic-review-reports/pull/56
