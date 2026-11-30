@@ -1,3 +1,15 @@
+# Current revision-pinned feedback
+
+## Approve
+Source review acceptable at HEAD `85661d61bfde1285ce38e062317cc65606fb8cca` within the declared IPv4 VLAN support boundary (/29 or larger address space). The reviewed BGP test bytes are unchanged from the completed original panel; independent current-claim/caller checks and grounding remain applicable.
+
+The existing small-prefix support discussion remains nonblocking and is not repeated here. The support explanation is not evidence that an unsupported-prefix skip was implemented.
+
+Validation is limited to source inspection and retained arithmetic controls. No native test, BGP runtime, DUT/PTF or CI retry was executed. Source acceptance does not certify runtime or CI readiness.
+
+Supporting report: https://github.com/yxieca/sonic-review-reports/pull/14. AI-assisted source review, reviewed with a human reviewer.
+
+## Preserved earlier draft history — not current approval text
 # Current report14 support-claim drafts
 
 ## Comment
