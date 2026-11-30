@@ -1,0 +1,21 @@
+# Human-operated target drafts
+
+Target: https://github.com/sonic-net/sonic-platform-daemons/pull/946
+Reviewed HEAD: `e89185031f1f169d8bf9725fe18f545ae2529856`
+Report: https://github.com/yxieca/sonic-review-reports/pull/82
+
+## Request changes with comments
+
+The unresolved failed-read discussion already explains the main concern: https://github.com/sonic-net/sonic-platform-daemons/pull/946#discussion_r4722485067. In `sonic-xcvrd/xcvrd/cpo/cpo_dom_mgr.py::_collect_and_publish_temperature` (lines394–413), a `None` read suppresses publication, preserving an old numeric temperature. The existing temperature-table consumer maps the string `None` to read failure but does not check row age. Please publish the cached failed read through the existing serializer for each affected sharing-group interface, preserving one read per device/pass, and change `test_none_temperature_read_is_skipped` to verify the failed value. A good-read → failed-read → recovery serialization test would protect this contract. This source concern remains unresolved; this is a reference to the existing discussion, not a new independent finding.
+
+Nonblocking follow-ups are already discussed for unsupported-method handling and daemon wiring: https://github.com/sonic-net/sonic-platform-daemons/pull/946#discussion_r4722485083 and https://github.com/sonic-net/sonic-platform-daemons/pull/946#discussion_r4722485101. Please consider documenting the thermal/failure contract and checking conditional unsupported-sentinel and inherited dynamic-remap behavior separately. No current deployed vendor outage or hardware qualification is claimed.
+
+Static source review only; no reviewer tests, native imports, installed-image, hardware or CI retry execution. Proposed CPO consumer reach is not released-image qualification. Reviewed HEAD: `e89185031f1f169d8bf9725fe18f545ae2529856`. Full report: https://github.com/yxieca/sonic-review-reports/pull/82
+
+## Comment as questions
+
+Could you address or clarify the existing failed-read thread https://github.com/sonic-net/sonic-platform-daemons/pull/946#discussion_r4722485067 before this new temperature publisher is accepted? `_collect_and_publish_temperature` retains an old numeric row when the module returns `None`, while the reached numeric consumer checks only the `None` string, not row age. Would publishing the cached failed read through the shared serializer, with good → failure → recovery coverage for all sharing siblings, preserve the intended contract?
+
+The unsupported-method and enabled daemon-wiring questions are already at https://github.com/sonic-net/sonic-platform-daemons/pull/946#discussion_r4722485083 and https://github.com/sonic-net/sonic-platform-daemons/pull/946#discussion_r4722485101; these are nonblocking compatibility/test notes, not claims of a current deployed outage. Can the HLD or description also specify thermal failure/unsupported-value semantics?
+
+Static source review only; no reviewer tests, native imports, installed-image, hardware or CI retry execution. Proposed CPO consumer reach is not released-image qualification. Reviewed HEAD: `e89185031f1f169d8bf9725fe18f545ae2529856`. Full report: https://github.com/yxieca/sonic-review-reports/pull/82
