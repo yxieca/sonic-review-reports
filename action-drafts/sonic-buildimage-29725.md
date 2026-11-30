@@ -1,3 +1,8 @@
+<!-- report22-target-question-receipt-7266611664 -->
+## 2026-11-29 — Verified target questions posted
+
+[Target comment](https://github.com/sonic-net/sonic-buildimage/pull/29725#issuecomment-7266611664) asks the media-notification lookup and requested-timeout questions (R4/R6) at HEAD `0ec5b497061d867ca92d7ca96389453ff8a3d4b6`. Exact retained prepared text and submission receipt match the public comment. This is plain question feedback, not a formal Changes Requested verdict or source approval. Existing discussions and fixes remain; author response is next, without duplicate posting. No new source review, native test or CI retry was performed in receipt reconciliation.
+
 # Current evidence drafts
 
 ## questions
