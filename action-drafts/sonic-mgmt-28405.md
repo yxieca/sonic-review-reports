@@ -1,3 +1,9 @@
+<!-- discussion-reconciliation-7293244864 -->
+
+**Retained drafts — inactive pending additional-evidence reconciliation.**
+
+**Needs Report Update — additional test-plan review evidence requires reconciliation.** A new external review at the unchanged covered HEAD `90125a5622a28de95d79c22d240fa1b887d33a8d` disputes test-plan compliance: TC6 fairness: loss/protocol-error acceptance, zero or absent live-rate samples and Tx/Rx selection, CNP counter validity, ACK/NAK priority, IB MTU, and mixed-priority/PFC/ECN/volume/T2 plan coverage. Discussion: https://github.com/sonic-net/sonic-mgmt/pull/28405#issuecomment-7293244864 These are attributed review claims, not newly verified findings. Some overlap with retained questions; others require comparison with the current and originally linked plan and the actual source/evaluator. Original completed panel coverage, findings, reasoning and validation limits remain preserved; no fresh panel or runtime validation has completed for this additional evidence. Historical drafts are inactive and must not be reposted. Existing submitted feedback remains recorded without duplication.
+
 > **Feedback already submitted:** https://github.com/sonic-net/sonic-mgmt/pull/28405#issuecomment-7177731221. The original revision-bound drafts below are retained as history; do not repost identical feedback.
 
 # Self-contained reader drafts
