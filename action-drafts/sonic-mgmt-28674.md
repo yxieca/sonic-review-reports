@@ -1,3 +1,9 @@
+<!-- discussion-reconciliation-7293346832 -->
+
+**Retained drafts — inactive pending additional-evidence reconciliation.**
+
+**Needs Report Update — additional test-plan review evidence requires reconciliation.** A new external review at the unchanged covered HEAD `babffe9faadeb0aefe7cad1129a5659e2ef9886f` disputes test-plan compliance: TC7 load balancing: uplink/congestion acceptance criteria, multi-QP stagger requirements, pair-count coverage, per-QP traffic/ordering/loss validation, ACK/NAK priority, and internal-fabric/T2 plan coverage. Discussion: https://github.com/sonic-net/sonic-mgmt/pull/28674#issuecomment-7293346832 These are attributed review claims, not newly verified findings. Some overlap with retained questions; others require comparison with the current and originally linked plan and the actual source/evaluator. Original completed panel coverage, findings, reasoning and validation limits remain preserved; no fresh panel or runtime validation has completed for this additional evidence. Historical drafts are inactive and must not be reposted. Existing submitted feedback remains recorded without duplication.
+
 # Human-operated target feedback drafts
 
 ## Comment without approval
