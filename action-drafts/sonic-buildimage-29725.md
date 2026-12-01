@@ -1,3 +1,9 @@
+<!-- report-monitor-evidence-20261201-22-bbec7f8673fd26490177d6e8a791c242ebe86ed5 -->
+
+**Historical drafts — inactive pending source/evidence reconciliation.**
+
+**Needs Report Update — current scope/evidence reconciliation incomplete.** Observed target HEAD `bbec7f8673fd26490177d6e8a791c242ebe86ed5`; retained reviewed HEAD `None`. The target advanced beyond the covered revision. The author reports cherry-picking a correction and defers the pure-forwarder/mixin cleanup to a follow-up. Those are attributed claims, not verified fixes or accepted deferrals. Approval coverage comments name an intermediate revision and do not establish current source clearance.
+
 <!-- discussion-reconciliation-6122108976 -->
 
 **Historical drafts — inactive pending additional-evidence reconciliation.**
