@@ -1,3 +1,9 @@
+<!-- changed-target-e292764595e5b6b61a5fb5cd4df9ad499f512baa -->
+
+**Historical drafts — inactive pending current-source and severity reconciliation.**
+
+**Needs Report Update — changed target and finding-severity reconciliation.** Target advanced from reviewed `51f1d57716b3f01f9b9a2f70fab157730233393b` to `e292764595e5b6b61a5fb5cd4df9ad499f512baa`. Current-source reconciliation is unfinished. The prior fixture finding is historical, not a confirmed blocker at the new head. The reader also questions whether prior R1 should block: https://github.com/yxieca/sonic-review-reports/pull/88#issuecomment-7295916035. No target review or comment is authorized by that question.
+
 # Human-operated target feedback drafts
 
 No feedback has been submitted. Recheck target revision/replies and use the existing thread when appropriate.
