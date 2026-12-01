@@ -1,3 +1,20 @@
+# Current state — 2026-12-01: no actionable target draft
+
+Report: https://github.com/yxieca/sonic-review-reports/pull/35  
+HEAD `90125a5622a28de95d79c22d240fa1b887d33a8d` · BASE `e79fc2631600dac338ea9bb4ecd88096eb5d476a`
+
+R1 remains open and already raised. Additional source-to-plan differences are now independently corroborated, but the external false-PASS assertions and P1 severities are not adopted without the actual evaluator. Complete evidence-record qualification remains pending; drafts stay inactive.
+
+R1 remains open/already raised; N1 metric wording and Q1/Q2 evaluator questions remain nonblocking. Q3 error policy, Q4 ACK/NAKQ6, Q5 IBMTU and Q6 mixed/scenario/counter/volume/T2 coverage are source-to-plan questions, not newly proven runtime failures. Do not copy the historical R1 request again. No additional target-facing draft is prepared while complete evidence qualification remains pending.
+
+Two independent general follow-up passes, a separate SME follow-up and coordinator grounding inspected the bounded additional-evidence scope. All three workers successfully read all34 small source packets; this is not an unread-source claim. Complete conclusions for two roles are retained, and the other conclusion is visible through exact sanitized history. Some exported public-source response text is elided, and complete canonical per-role response/final retention has not yet been established. Exact small-response history retrieval can recover content; that remaining collection task is not claimed impossible. No new full-coverage clearance or full-panel approval is asserted. The original completed source review and model/run evidence are preserved, not replayed.
+
+Existing target receipt: https://github.com/sonic-net/sonic-mgmt/pull/28405#issuecomment-7177731221. No target action was submitted by this update. All copy/submission controls remain inactive.
+
+---
+
+## Historical draft source — non-actionable, do not repost
+
 <!-- discussion-reconciliation-7293244864 -->
 
 **Retained drafts — inactive pending additional-evidence reconciliation.**
