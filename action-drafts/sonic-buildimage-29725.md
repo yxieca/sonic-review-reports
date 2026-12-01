@@ -1,3 +1,9 @@
+<!-- report-monitor-evidence-20261201-0730-22-f42a5e4a113fc239202497a12b0f72c91a737364 -->
+
+**Historical drafts — inactive pending source/evidence reconciliation.**
+
+**Needs Report Update — current scope/evidence reconciliation incomplete.** Observed target HEAD `f42a5e4a113fc239202497a12b0f72c91a737364`; retained reviewed HEAD `7d75e3cc2ded6a1fefa0053a732e48685e0bd3fe`. External reviewer now approves the unchanged observed head and reports ELS error pacing plus both nits corrected, with 633 branch-pin tests and 638 merge-commit tests passing. The reviewer accepts ASIC keys, ELS descriptor ownership, zero-timeout polling and forwarders as followups, while retaining ASIC-reset descriptor recovery and a platform-common829-or-later gitlink prerequisite. These are attributed review/test claims, not independently accepted fixes or newly executed validation. Review: https://github.com/sonic-net/sonic-buildimage/pull/29725#pullrequestreview-6133845573 . The build bot separately reports 0/40 changed files with qualified approval; this differs from the external source approval.
+
 <!-- report-monitor-evidence-20261201-22-f42a5e4a113fc239202497a12b0f72c91a737364 -->
 
 **Historical drafts — inactive pending source/evidence reconciliation.**
