@@ -1,3 +1,9 @@
+<!-- report-monitor-evidence-20261201-22-f42a5e4a113fc239202497a12b0f72c91a737364 -->
+
+**Historical drafts — inactive pending source/evidence reconciliation.**
+
+**Needs Report Update — current scope/evidence reconciliation incomplete.** Observed target HEAD `f42a5e4a113fc239202497a12b0f72c91a737364`; retained reviewed HEAD `7d75e3cc2ded6a1fefa0053a732e48685e0bd3fe`. The target advanced again. The author reports a first-poll regression test and existing restart-detection coverage. A reviewer newly raises ELS descriptor cleanup/re-registration across ASIC reset. These are attributed source/test claims and a review concern, not independently confirmed fixes or a newly confirmed blocking defect. Existing findings and original independent coverage remain preserved for changed-scope reconciliation.
+
 <!-- report-monitor-evidence-20261201-22-bbec7f8673fd26490177d6e8a791c242ebe86ed5 -->
 
 **Historical drafts — inactive pending source/evidence reconciliation.**
