@@ -1,3 +1,9 @@
+<!-- report-monitor-evidence-20261201-89-618c4f7ec437a8de70a134cdf55f5e776a48a23a -->
+
+**Historical drafts — inactive pending source/evidence reconciliation.**
+
+**Needs Report Update — current scope/evidence reconciliation incomplete.** Observed target HEAD `618c4f7ec437a8de70a134cdf55f5e776a48a23a`; retained reviewed HEAD `618c4f7ec437a8de70a134cdf55f5e776a48a23a`. A new external merge-risk assessment requests validation before merge and adds a comparable shutdown/changed-boot implementation reference and detailed CI coverage claims. Its asynchronous launch/completion and physical qualification concerns overlap the retained nonblocking review qualifications; its additional evidence has not yet been independently reconciled. This does not establish a new blocking source defect, revoke the existing approval or authorize any test or merge.
+
 <!-- decision-receipt-7302093537 -->
 
 # Current reader status — approval already submitted
