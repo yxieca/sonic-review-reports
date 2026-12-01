@@ -1,3 +1,9 @@
+<!-- source-evidence-hold-20261201-1430-9d115d0b812a9a6eda576e1e31392735c9bfc10a -->
+
+**Historical drafts — not actionable at the current head.**
+
+**Needs Report Update — current revision not yet qualified.** Target source remains at the previously covered revision `9d115d0b812a9a6eda576e1e31392735c9bfc10a`. A new external reviewer asks whether TestCenter can also have CRC checks (https://github.com/sonic-net/sonic-mgmt/pull/28776#discussion_r4761858729). This is an attributed scope/contract question, not a confirmed code defect or withdrawal of the retained source assessment. A bounded independent source/discussion reconciliation is required before actionable drafts are refreshed; original complete panel evidence and N1 remain historical evidence. The coverage gap is not a confirmed code defect. Do not submit historical feedback drafts.
+
 # Human-operated target feedback drafts
 
 ## Comment without approval
