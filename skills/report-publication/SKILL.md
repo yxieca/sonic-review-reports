@@ -5,6 +5,27 @@ description: Format and publish revision-pinned reports, deploy human-operated G
 
 # Report publication and lifecycle
 
+## Repository and website map
+
+Use the **target repository name and target PR number** for paths—not the report PR number. For example, target `sonic-net/sonic-utilities#4716` is report PR **#86**, but its files and page use **4716**:
+
+| Artifact | Repository path | Branch / lifetime |
+|---|---|---|
+| Permanent formatted report | `reports/sonic-utilities/4716.md` | Report branch while open; `main` after archival |
+| Editable feedback source | `action-drafts/sonic-utilities-4716.md` | Same report branch; retained as historical after archival |
+| Report-specific HTML source | `docs/sonic-utilities-4716.html` | Report branch while active; remove before archival |
+| **Live** HTML copy | `docs/sonic-utilities-4716.html` | **`site/action-pages` only**; remove at retirement |
+| **Live** website directory | `docs/index.html` | **`site/action-pages`**; one entry per active report page |
+
+Public URLs:
+- Formatted report: `https://github.com/yxieca/sonic-review-reports/blob/review/sonic-utilities-4716/reports/sonic-utilities/4716.md`.
+- Active page: `https://yxieca.github.io/sonic-review-reports/sonic-utilities-4716.html`.
+- Draft selection: append `#questions`, `#request-changes`, `#comment` or `#approve` only when that action exists on the page.
+- Website directory: `https://yxieca.github.io/sonic-review-reports/`.
+- Archived report: replace the branch in the GitHub blob URL with the verified immutable archive commit; do not move or rename the Markdown into a different archive directory.
+
+The published URL **does not contain `/docs/`**: GitHub Pages maps the configured `/docs` source directory to the project-site root. Markdown reports are read through GitHub's rendered blob view; these HTML pages are temporary feedback interfaces, not the permanent report archive. See [the complete trees, naming rules and lifecycle matrix](references/repository-contract.md#directory-trees-and-naming-rules).
+
 ## 1. Establish scope and ownership
 
 Use this skill **after a report's analysis and findings have been supplied**. It covers presentation, uploading, report PRs, editable drafts, Pages, maintenance and retirement. It does not prescribe how to review code, choose models, discover findings, assign technical severity or run tests. Do not invent missing analysis or label a partial assessment complete to publish it.

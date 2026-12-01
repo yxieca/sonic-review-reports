@@ -10,6 +10,8 @@ This repository is being piloted. Report analysis and repository-wide documentat
 
 Use [`skills/report-publication/SKILL.md`](skills/report-publication/SKILL.md) to format and upload reports, create report PRs and human-operated Pages, and archive terminal-target reports. It does **not** teach PR code review.
 
+The skill includes an explicit [directory and URL map](skills/report-publication/references/repository-contract.md#directory-trees-and-naming-rules): reports are organized by **target repository/target PR number**, while live HTML and its shared index are deployed separately from **`site/action-pages:/docs`**. The report PR number is not the target filename, and `/docs/` is not part of the hosted URL.
+
 **Anyone merging a report PR owns its page/branch cleanup until verified completion or an explicitly accepted handoff.** The live site uses a separate publishing branch: merging the report or deleting its branch does not retire the page. See the [archival runbook](skills/report-publication/references/archival.md), including cleanup after someone else has already merged, and the [handoff checklist](skills/report-publication/assets/publication-checklist.md).
 
 ## How to use a review report
