@@ -1,3 +1,9 @@
+<!-- report-monitor-evidence-20261201-20-2316154779b2f60ed93f636959f23a18b68d2c30 -->
+
+**Historical drafts — inactive pending source/evidence reconciliation.**
+
+**Needs Report Update — current scope/evidence reconciliation incomplete.** Observed target HEAD `2316154779b2f60ed93f636959f23a18b68d2c30`; retained reviewed HEAD `49c37d1f9e1ca01dea413769fa33678765640c6d`. The target head and base advanced beyond the previously observed revision. Rebase history and actual source changes must be separated before carrying conclusions forward; prior source and external approval qualifications do not establish current-head coverage.
+
 <!-- discussion-reconciliation-6122112545 -->
 
 **Historical drafts — inactive pending additional-evidence reconciliation.**
