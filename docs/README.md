@@ -1,4 +1,9 @@
-# Pilot draft-action page
+# Pages publishing documentation
+
+**Current procedure:** use the [report-publication skill](../skills/report-publication/SKILL.md), particularly deployment and [archival cleanup](../skills/report-publication/references/archival.md). Pages currently publishes named report pages from `site/action-pages:/docs`; inspect live settings before changes. Root fragments and report-branch preview hosting below describe the initial pilot only, not current deployment instructions. Do not switch publishing branches or overwrite the shared index to publish one report.
+
+## Historical initial pilot
+
 
 `sonic-mgmt-28850.html` is a report-specific standalone page with two deep-link fragments:
 - `#request-changes`
