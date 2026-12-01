@@ -1,3 +1,9 @@
+<!-- report-monitor-evidence-20261201-23-79fbd41bcd528140dae839a854e6c51fbdbf6df5 -->
+
+**Historical drafts — inactive pending source/evidence reconciliation.**
+
+**Needs Report Update — current scope/evidence reconciliation incomplete.** Observed target HEAD `79fbd41bcd528140dae839a854e6c51fbdbf6df5`; retained reviewed HEAD `a0bc2853254812985fd8c6deab84546dee61e834`. The target advanced again. The author states that the lock file is now created with mode `0o600` and cites a new owner-only access regression test. These are attributed fix/test claims, not independently verified source corrections or fresh test execution. The prior 0644 permission question and retained ELS pacing, dependency and image qualifications require reconciliation at this revision; original review history remains preserved.
+
 <!-- report-monitor-evidence-20261201-23-d09edbe90414170c7cfc12a0acc20213b9ff1436 -->
 
 **Historical drafts — inactive pending source/evidence reconciliation.**
