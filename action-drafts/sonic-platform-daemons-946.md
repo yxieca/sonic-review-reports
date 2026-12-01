@@ -1,3 +1,9 @@
+<!-- source-evidence-hold-20261201-1030-f25b549a8bfcff87920dcf3f7b52610b1c19c8f2 -->
+
+**Historical drafts — not actionable at the current head.**
+
+**Needs Report Update — current revision not yet qualified.** Target advanced from the covered revision `e89185031f1f169d8bf9725fe18f545ae2529856` to `f25b549a8bfcff87920dcf3f7b52610b1c19c8f2`. Changed source and its reached dependency contracts require independent reconciliation. Prior completed full-panel and bounded follow-up evidence remain preserved; historical findings are not current-head qualification. The author reports extended thread coverage (https://github.com/sonic-net/sonic-platform-daemons/pull/946#discussion_r4758749022), explains intentional NotImplementedError handling based on the CPO API contract (https://github.com/sonic-net/sonic-platform-daemons/pull/946#discussion_r4758830621), and promises an HLD thermal-task update (https://github.com/sonic-net/sonic-platform-daemons/pull/946#issuecomment-7320878754). These are attributed statements, not accepted corrections or independent test results. The prior external approval is now dismissed. Existing resolved-thread flags do not independently establish a source fix. The coverage gap is not a confirmed code defect. Do not submit historical feedback drafts.
+
 # Human-operated target drafts
 
 Target: https://github.com/sonic-net/sonic-platform-daemons/pull/946
