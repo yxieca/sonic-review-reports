@@ -1,3 +1,9 @@
+<!-- report-monitor-evidence-20261201-23-d09edbe90414170c7cfc12a0acc20213b9ff1436 -->
+
+**Historical drafts — inactive pending source/evidence reconciliation.**
+
+**Needs Report Update — current scope/evidence reconciliation incomplete.** Observed target HEAD `d09edbe90414170c7cfc12a0acc20213b9ff1436`; retained reviewed HEAD `a0bc2853254812985fd8c6deab84546dee61e834`. The target advanced beyond the previous observed revision and its base also changed. The prior external approval is now dismissed; that is an observed GitHub state change, not our action or proof of a new source defect. Previously retained ELS pacing, dependency and image qualifications remain unverified at this new revision.
+
 <!-- discussion-reconciliation-6122100553 -->
 
 **Historical drafts — inactive pending additional-evidence reconciliation.**
