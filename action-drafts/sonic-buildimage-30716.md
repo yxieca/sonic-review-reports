@@ -1,3 +1,9 @@
+<!-- evidence-qualification-hold-20261201-2330-report21-bb9507f33c9f0b0bceeb7657a61847b679c8ed23 -->
+
+**Historical drafts — inactive pending evidence qualification.**
+
+**Needs Report Update — evidence qualification incomplete.** A new author response explains that fault bits, clear timestamps and interrupt indicators are clear-on-read, so zero or deassertion does not prove recovery; xcvr_fault intentionally latches historical tokens for manual clearing while TRANSCEIVER flag/status tables represent current state (https://github.com/sonic-net/sonic-buildimage/pull/30716#discussion_r4765792736). This is an attributed contract explanation requiring independent source/dependency reconciliation before changing the retained findings or feedback. No correction, acceptance, new blocker or test result is inferred. Prior full-panel reasoning and decisions remain intact. Historical feedback drafts are not actionable until the required reconciliation is complete.
+
 # Current report21 source-claims drafts
 
 ## Questions
