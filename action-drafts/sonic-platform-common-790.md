@@ -1,3 +1,9 @@
+<!-- report-monitor-evidence-20261202-23-14129bf0754d882f782155ff4909973036d8c0ca -->
+
+**Historical drafts — inactive pending source/evidence reconciliation.**
+
+**Needs Report Update — current scope/evidence reconciliation incomplete.** Observed target HEAD `14129bf0754d882f782155ff4909973036d8c0ca`; retained reviewed HEAD `79fbd41bcd528140dae839a854e6c51fbdbf6df5`. Target source advanced to a new revision. The prior-head external approval is now dismissed. No correction, validation claim or source conclusion is accepted at this new head until changed-scope reconciliation is complete. Retained prior full panels, qualified source-response receipts, permission, dependency and image qualifications remain historical evidence.
+
 # Inactive historical drafts
 
 Target: https://github.com/sonic-net/sonic-platform-common/pull/790
