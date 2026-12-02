@@ -1,3 +1,15 @@
+# Current draft status — 2026-12-01
+
+**Inactive: canonical long-source audit remains incomplete.** R1 is fixed in inspected current source; no current blocker was found in the bounded correction. N1 oversized-installer/symlink/missing-input assertions are optional. The prior request-changes/questions drafts below are superseded and must not be submitted. No target feedback or approval was submitted.
+
+Reviewed target HEAD `e292764595e5b6b61a5fb5cd4df9ad499f512baa`; BASE `9ae0e03c883babf3929ce471d3647b69bd2c3ea1`.
+Report: https://github.com/yxieca/sonic-review-reports/pull/88
+Formatted report: https://github.com/yxieca/sonic-review-reports/blob/review/sonic-buildimage-31174/reports/sonic-buildimage/31174.md
+
+Static source review is distinct from oversized filesystem population, exact-head source-to-image provenance and BIOS/UEFI image qualification; those were not executed. External build/12-of-13-plan/t1-lag claims remain attributed, not automatic blockers. The existing target fixture concern is not repeated.
+
+<details><summary>Historical drafts — inactive and superseded</summary>
+
 <!-- report88-external-evidence-7330385118 -->
 
 **Historical drafts — inactive.**
@@ -33,3 +45,5 @@ The new `stat` in `scripts/build_kvm_image.sh:45` requires a real installer. In 
 Create a small real `installer.bin` fixture before the invocation loop, for example `(self.cwd / "installer.bin").write_bytes(b"installer")`; retain the real production measurement. This corroborates the existing thread, not a new independent issue: https://github.com/sonic-net/sonic-buildimage/pull/31174#discussion_r4746573716 . Prefer replying there rather than duplicating it.
 
 Static source review and existing CI log inspection only; no reviewer execution. Full large-installer population/BIOS/UEFI build qualification remains pending. Reviewed HEAD: `51f1d57716b3f01f9b9a2f70fab157730233393b`. Report: https://github.com/yxieca/sonic-review-reports/pull/88
+
+</details>
