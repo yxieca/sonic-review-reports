@@ -1,9 +1,3 @@
-<!-- evidence-qualification-hold-20261201-2330-report10-9f8dc11ea64dfa6b9e33afb58e71d25436238aee -->
-
-**Historical drafts — inactive pending evidence qualification.**
-
-**Needs Report Update — evidence qualification incomplete.** The latest bounded source correction is retained, but complete independent role finals and canonical source-read responses have not been retained and validated. Saved role summaries/display excerpts are capped; the separately recorded older Q3/Q5 receipt gap also remains. This is an evidence-retention limitation, not a new code defect or rejection of the credited correction. External review and startup/security gates remain separate. Historical feedback drafts are not actionable until the required reconciliation is complete.
-
 # Action drafts — sonic-platform-daemons #923
 
 Reviewed HEAD: `9f8dc11ea64dfa6b9e33afb58e71d25436238aee` (delta from `ea5e907b411a882410f06a31e3fb5fc1c219e22a`, base `31d94a8856e27d1d3a86a16e7cf5ef75dd744ae5`)
