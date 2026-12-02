@@ -3,7 +3,7 @@
 - **Target PR:** https://github.com/Azure/sonic-mgmt.msft/pull/1553
 - **Reviewed HEAD:** `70227aa818ae51e6a2b2331778761c40ad4d916e`
 - **Reviewed BASE:** `835e3d99468410f2e2fe1858c0bbb024ff30b16d` (`202608`)
-- **Report PR:** PENDING_REPORT_PR_URL
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/97
 - **Source Recommendation:** Request Changes (1 blocking finding `R1`; 4 non-blocking items `Q1`, `N1`–`N3`)
 - **Evidence limits:** Static-only multi-model source review (3 independent general lenses + 1 separate SME lens + coordinator source grounding, read-only). No pytest, `flake8`, `py_compile`, or `202608` testbed runs were executed; `/usr/bin/container_checker` is image-owned and absent from this repository.
 
@@ -29,7 +29,7 @@ Before finalizing review at HEAD `70227aa818ae`, a couple of questions on `recov
    - **Optional [N2, N3]:** Confirm whether a brief wait for `get_container_processes()` to clear is needed before `supervisorctl start`, and consider guarding `line.split(None, 1)` / `int(pid)` in `get_container_processes()` against malformed/empty `docker top` lines.
 
 Reviewed HEAD: `70227aa818ae51e6a2b2331778761c40ad4d916e` (static source review only; no testbed or command execution).
-Detailed report: PENDING_REPORT_PR_URL
+Detailed report: https://github.com/yxieca/sonic-review-reports/pull/97
 ```
 
 ---
@@ -55,5 +55,5 @@ One recovery regression needs to be addressed before approval at HEAD `70227aa81
 - **Optional hardening [N2, N3]:** Guard `line.split(None, 1)` / `int(pid)` in `get_container_processes()` (`tests/common/helpers/dut_utils.py:258-266`) against empty/malformed lines, and consider a short poll ensuring `get_container_processes()` is empty before `supervisorctl start`.
 
 Reviewed HEAD: `70227aa818ae51e6a2b2331778761c40ad4d916e` (static source review only; no testbed or command execution).
-Detailed report: PENDING_REPORT_PR_URL
+Detailed report: https://github.com/yxieca/sonic-review-reports/pull/97
 ```
