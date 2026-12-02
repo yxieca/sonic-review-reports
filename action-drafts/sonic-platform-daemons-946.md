@@ -1,3 +1,31 @@
+# Human-operated target drafts — current incremental source review
+
+Target: https://github.com/sonic-net/sonic-platform-daemons/pull/946  
+Reviewed HEAD: `f25b549a8bfcff87920dcf3f7b52610b1c19c8f2`  
+Report: https://github.com/yxieca/sonic-review-reports/pull/82
+
+Current source is favorable; target submission remains human-operated. These drafts do not submit automatically. Verify HEAD and repository permissions first. Historical R1 request-changes/questions drafts are superseded and must not be replayed.
+
+## Comment without approval
+
+Thank you for the update. At reviewed HEAD `f25b549a8bfcff87920dcf3f7b52610b1c19c8f2`, `sonic-xcvrd/xcvrd/cpo/cpo_dom_mgr.py::_collect_and_publish_temperature` now publishes returned-None temperatures through the shared serializer, replacing the stale numeric value with the failed-read sentinel. This fixes the concern already raised at https://github.com/sonic-net/sonic-platform-daemons/pull/946#discussion_r4722485067; no repeated request for that correction is needed.
+
+The enabled mixed-port daemon test now checks both thermal task names. The inspected CPO factories provide temperature implementations, so the intentional NotImplementedError handling is not a required correction. Optional follow-ups remain: a serialized good-read→failed-read→recovery test and explicit lifecycle assertions; the promised HLD thermal-task/table clarification; and the previously conditional unsupported-sentinel/inherited dynamic-remap limits. These are not blocking demands or claims of a current hardware failure.
+
+Static source review only; no reviewer tests/imports/native/hardware or CI retry execution. This is incremental correction coverage with the original review preserved, not a fresh full panel or installed-image qualification. No new blocker was established in this scope. Full report: https://github.com/yxieca/sonic-review-reports/pull/82
+
+## Approve with comment
+
+Thank you for the update. At reviewed HEAD `f25b549a8bfcff87920dcf3f7b52610b1c19c8f2`, `sonic-xcvrd/xcvrd/cpo/cpo_dom_mgr.py::_collect_and_publish_temperature` now publishes returned-None temperatures through the shared serializer, replacing the stale numeric value with the failed-read sentinel. This fixes the concern already raised at https://github.com/sonic-net/sonic-platform-daemons/pull/946#discussion_r4722485067; no repeated request for that correction is needed.
+
+The enabled mixed-port daemon test now checks both thermal task names. The inspected CPO factories provide temperature implementations, so the intentional NotImplementedError handling is not a required correction. Optional follow-ups remain: a serialized good-read→failed-read→recovery test and explicit lifecycle assertions; the promised HLD thermal-task/table clarification; and the previously conditional unsupported-sentinel/inherited dynamic-remap limits. These are not blocking demands or claims of a current hardware failure.
+
+Static source review only; no reviewer tests/imports/native/hardware or CI retry execution. This is incremental correction coverage with the original review preserved, not a fresh full panel or installed-image qualification. No new blocker was established in this scope. Full report: https://github.com/yxieca/sonic-review-reports/pull/82
+
+Approval, if selected and permitted, is the submitting reader's decision; this prepared text does not assert that another reviewer approved.
+
+<details><summary>Historical inactive drafts — superseded; do not submit</summary>
+
 <!-- source-evidence-hold-20261201-1030-f25b549a8bfcff87920dcf3f7b52610b1c19c8f2 -->
 
 **Historical drafts — not actionable at the current head.**
@@ -25,3 +53,5 @@ Could you address or clarify the existing failed-read thread https://github.com/
 The unsupported-method and enabled daemon-wiring questions are already at https://github.com/sonic-net/sonic-platform-daemons/pull/946#discussion_r4722485083 and https://github.com/sonic-net/sonic-platform-daemons/pull/946#discussion_r4722485101; these are nonblocking compatibility/test notes, not claims of a current deployed outage. Can the HLD or description also specify thermal failure/unsupported-value semantics?
 
 Static source review only; no reviewer tests, native imports, installed-image, hardware or CI retry execution. Proposed CPO consumer reach is not released-image qualification. Reviewed HEAD: `e89185031f1f169d8bf9725fe18f545ae2529856`. Full report: https://github.com/yxieca/sonic-review-reports/pull/82
+
+</details>
