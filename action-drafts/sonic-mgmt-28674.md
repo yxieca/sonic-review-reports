@@ -1,3 +1,37 @@
+# Current reader drafts — R3 only; Awaiting Reviewer
+
+R1/Q2 are already raised externally and must not be duplicated. R3 is a distinct, newly identified caller-contract blocker that has not been submitted to the target; human review of this new feedback remains pending. Therefore the controlling report state is Awaiting Reviewer, not Waiting Author Response. No target feedback is submitted by this correction.
+
+## Request changes
+
+R3 — New TC7 caller requires APIs missing from the restored baseline helper. At reviewed HEAD `6bb9a8e788c4b0585fa7b81a77e8bbc88b9c43f9`, `tests/snappi_tests/rocev2/test_rocev2_hashing_lb.py:123` calls `build_fabric_map`, which is not defined/exported by the restored `tests/snappi_tests/rocev2/files/helper.py`. The added test also passes `pre_traffic_hook` at line193 and `wait_convergence` at line251, absent from the corresponding baseline helper signatures (`collect_flow_queue_stats` at helper1001 and `start_stop` at helper308). A configured run reaching these calls cannot use the required interface. Please provide the complete TC7-support implementation/exports and compatible hook/cleanup signatures, or adapt the new test to the supported helper while preserving existing callers. The eight-QP cases also reach a seven-entry baseline default indexing limit, so include compatible QP handling. This is static source evidence, not an executed NameError/TypeError or device-test result. Credit: restoring the helper fixes the intermediate R2 deletion/collection regression; R2 is not a current blocker.
+
+Source: https://github.com/sonic-net/sonic-mgmt/blob/6bb9a8e788c4b0585fa7b81a77e8bbc88b9c43f9/tests/snappi_tests/rocev2/test_rocev2_hashing_lb.py#L119-L130
+
+Existing plan-acceptance and stagger questions are already raised at https://github.com/sonic-net/sonic-mgmt/pull/28674#issuecomment-7293346832 and are intentionally not repeated here.
+
+Reviewed HEAD: 6bb9a8e788c4b0585fa7b81a77e8bbc88b9c43f9
+Report: https://github.com/yxieca/sonic-review-reports/pull/42
+Static review only; no tests, imports or hardware operations were executed. Recheck the current target revision and replies before using this draft. Nothing is submitted automatically.
+
+## Questions without verdict
+
+Could you clarify or correct the new TC7 helper contract described below? This comment asks a question without a formal review verdict.
+
+R3 — New TC7 caller requires APIs missing from the restored baseline helper. At reviewed HEAD `6bb9a8e788c4b0585fa7b81a77e8bbc88b9c43f9`, `tests/snappi_tests/rocev2/test_rocev2_hashing_lb.py:123` calls `build_fabric_map`, which is not defined/exported by the restored `tests/snappi_tests/rocev2/files/helper.py`. The added test also passes `pre_traffic_hook` at line193 and `wait_convergence` at line251, absent from the corresponding baseline helper signatures (`collect_flow_queue_stats` at helper1001 and `start_stop` at helper308). A configured run reaching these calls cannot use the required interface. Please provide the complete TC7-support implementation/exports and compatible hook/cleanup signatures, or adapt the new test to the supported helper while preserving existing callers. The eight-QP cases also reach a seven-entry baseline default indexing limit, so include compatible QP handling. This is static source evidence, not an executed NameError/TypeError or device-test result. Credit: restoring the helper fixes the intermediate R2 deletion/collection regression; R2 is not a current blocker.
+
+Source: https://github.com/sonic-net/sonic-mgmt/blob/6bb9a8e788c4b0585fa7b81a77e8bbc88b9c43f9/tests/snappi_tests/rocev2/test_rocev2_hashing_lb.py#L119-L130
+
+Existing plan-acceptance and stagger questions are already raised at https://github.com/sonic-net/sonic-mgmt/pull/28674#issuecomment-7293346832 and are intentionally not repeated here.
+
+Reviewed HEAD: 6bb9a8e788c4b0585fa7b81a77e8bbc88b9c43f9
+Report: https://github.com/yxieca/sonic-review-reports/pull/42
+Static review only; no tests, imports or hardware operations were executed. Recheck the current target revision and replies before using this draft. Nothing is submitted automatically.
+
+---
+
+## Historical drafts and prior gate — superseded
+
 # Completed reconciliation — existing external feedback; no active submission draft
 
 Target HEAD `6bb9a8e788c4b0585fa7b81a77e8bbc88b9c43f9` · BASE `c7401d77a0d164a5ee2763b9f5522a4b847a0c00`  
