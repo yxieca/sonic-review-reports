@@ -1,3 +1,18 @@
+# Completed reconciliation — existing external feedback; no active submission draft
+
+Target HEAD `6bb9a8e788c4b0585fa7b81a77e8bbc88b9c43f9` · BASE `c7401d77a0d164a5ee2763b9f5522a4b847a0c00`  
+Report: https://github.com/yxieca/sonic-review-reports/pull/42
+
+Changes requested: R2 deletion is fixed, but new R3/P1 restored baseline helper lacks the TC7 APIs/signatures required by the added test. Changes also needed before claiming TC7 plan compliance. R1/P2 acceptance criteria and promoted Q2/P2 staggered multi-QP coverage also remain open and already raised externally. Q1 remains an unexecuted measurement-validity question; Q3 pair coverage, Q4 newer ACK/NAKQ6 and Q5 newer internal-T2 scope remain explicit qualifications. No target feedback submitted.
+
+The original three-general-plus-separate-SME review carries forward only over verified unchanged source/dependencies; the augmented helper is historical; the latest implementation is the original baseline. Two independent general follow-up passes and a separate SME follow-up, with narrowly bounded own-role missing-source/provenance corrections and coordinator grounding, complete the external-evidence scope. Independent intermediate deletion checks and latest restoration-contract checks verify only these newly changed scopes; no full source panel was restarted. All 143 required per-role source/proof packet response receipts are reconciled against pinned bytes through supported sanitized history or complete retained export text; complete visible role final texts are retained (literal sanitizer masking is preserved and disclosed, not guessed away). The initial Sonnet pass read17of37packets; only its20missing packets were repaired across two bounded own-role corrections. The helper deletion/restore sequence is recorded with R2 fixed and R3 current. Earlier plan-version misidentification was corrected, not silently carried into conclusions. No original full panel or source pass was replayed merely to retrieve records.
+
+No duplicate target-facing draft is prepared. Existing external concern: https://github.com/sonic-net/sonic-mgmt/pull/28674#issuecomment-7293346832. All old drafts below are historical/non-actionable, including the superseded comment-only recommendation. No test/evaluator/device/CI operation in this update.
+
+---
+
+## Historical drafts — superseded and inactive
+
 <!-- discussion-reconciliation-7293346832 -->
 
 **Retained drafts — inactive pending additional-evidence reconciliation.**
