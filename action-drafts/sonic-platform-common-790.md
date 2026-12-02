@@ -1,3 +1,13 @@
+# Inactive historical drafts
+
+Target: https://github.com/sonic-net/sonic-platform-common/pull/790
+Report: https://github.com/yxieca/sonic-review-reports/pull/23
+HEAD: `79fbd41bcd528140dae839a854e6c51fbdbf6df5`
+
+**Do not submit:** bounded creation-mode fix credited, but exact canonical response retention is incomplete (89/92 exact; one comment-word gap per role). Existing authority/integration/CI gates remain. No current approval or request-changes action is prepared.
+
+## Preserved historical draft source — not actionable
+
 <!-- report-monitor-evidence-20261201-23-79fbd41bcd528140dae839a854e6c51fbdbf6df5 -->
 
 **Historical drafts — inactive pending source/evidence reconciliation.**
