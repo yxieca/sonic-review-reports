@@ -1,3 +1,18 @@
+# Completed review — 2026-12-01; existing questions await author response
+
+Target HEAD `90125a5622a28de95d79c22d240fa1b887d33a8d` · BASE `e79fc2631600dac338ea9bb4ecd88096eb5d476a`  
+Report: https://github.com/yxieca/sonic-review-reports/pull/35
+
+Bounded additional-evidence review and required record collection are complete at the unchanged target revision. R1 remains open and already raised. N1 and Q1/Q2 retain their nonblocking qualifications; Q3–Q6 corroborate source-to-plan differences requiring scope clarification, not newly demonstrated P1 runtime defects. No approval or new target feedback is implied.
+
+Two independently executed general follow-up passes, a separately executed SME follow-up and coordinator grounding complete the additional-evidence scope. Each source worker successfully read all34 bounded packets. All102 per-role packet responses are now reconciled against pinned packet/source bytes using supported sanitized history or retained export evidence; complete original final text for each role is retained. The final-text audit distinguishes a complete visible final text block from an enclosing history response that flags truncation of other content. Export elisions were collection issues, not proof of unread source. No source worker or original panel was rerun to collect the records. Earlier full-panel coverage carries forward only over verified unchanged bytes and dependencies.
+
+R1 is already submitted; no duplicate feedback draft. N1 is nonblocking; Q1/Q2 remain unexecuted validation questions, Q3–Q6 source/plan scope clarification. No new target-facing draft is prepared. Historical drafts below must not be copied/reposted. Existing feedback: https://github.com/sonic-net/sonic-mgmt/pull/28405#issuecomment-7177731221. The source-record qualification hold is cleared; author/source gate remains. No tests or target action in this update.
+
+---
+
+## Historical drafts and intermediate collection hold — superseded/non-actionable
+
 # Current state — 2026-12-01: no actionable target draft
 
 Report: https://github.com/yxieca/sonic-review-reports/pull/35  
