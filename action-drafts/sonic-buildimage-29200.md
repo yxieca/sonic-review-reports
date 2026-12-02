@@ -3,7 +3,7 @@
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/29200
 - **Reviewed HEAD:** `931019f8f0cd7d6ad7cad5860238b686cfd1b353`
 - **Reviewed BASE:** `a636032e8c490cc167d18c68ae974f3740905600` (`master`)
-- **Report PR:** _pending publication bind_
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/95
 - **Source Recommendation:** Request Changes (3 blocking findings `R1`–`R3`; 4 non-blocking nits/questions `N1`–`N4`; 1 SWSS consumer integration gate)
 - **Evidence limits:** Static-only multi-model source review (2 general lenses + 1 separate SME lens + 1 escalation lens + coordinator grounding, all restricted to `read,ls`). No native builds, unit tests, or DUT runs were executed.
 
@@ -32,7 +32,7 @@ Thanks for the thorough work on the NHG-FIB design and for addressing the earlie
    - **Minor [N2–N4]:** Confirming whether the diagnostic `by_rib_id` multi-owner hole (`fpm_nhg.c:1904-1935`), `fpm_nhg_id_alloc()` wrap-around check (`fpm_nhg.c:266-274`), and moving `/tmp/test_fpm_nhg*` into `build/` (`Makefile:92-100`) can be cleaned up as well.
 
 Reviewed HEAD: `931019f8f0cd7d6ad7cad5860238b686cfd1b353` (static source review only; no native build/test execution).
-Detailed report: _pending publication bind_
+Detailed report: https://github.com/yxieca/sonic-review-reports/pull/95
 ```
 
 ---
@@ -69,5 +69,5 @@ Three source issues need to be addressed before approval at HEAD `931019f8f0cd`:
 - **Branch state:** PR currently has merge conflicts (`CONFLICTING`) against `master` and needs rebase.
 
 Reviewed HEAD: `931019f8f0cd7d6ad7cad5860238b686cfd1b353` (static source review only; no native build/test execution).
-Detailed report: _pending publication bind_
+Detailed report: https://github.com/yxieca/sonic-review-reports/pull/95
 ```
