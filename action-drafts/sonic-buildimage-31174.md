@@ -1,3 +1,9 @@
+<!-- report88-external-evidence-7330385118 -->
+
+**Historical drafts — inactive.**
+
+**Needs Report Update — additional external evidence, current coverage unchanged.** At unchanged target revision `e292764595e5b6b61a5fb5cd4df9ad499f512baa`, an external approval and the qualified-approval bot now report 2/2 changed files covered (https://github.com/sonic-net/sonic-buildimage/pull/31174#pullrequestreview-6142306184; https://github.com/sonic-net/sonic-buildimage/pull/31174#issuecomment-7329847204). These are external approval receipts, not an assistant-submitted approval or completed independent source reconciliation. An external merge-risk assessment (https://github.com/sonic-net/sonic-buildimage/pull/31174#issuecomment-7330385118) reports head-attached successful builds and 12/13 impacted plans complete at its cutoff, with the t1-lag retry unfinished. It identifies missing direct oversized-installer/symlink allocation assertions and an incomplete immutable source-to-image chain. These are attributed external evidence and qualification requests, not reviewer-reproduced test results or confirmed new code blockers. The existing current-source and R1 severity reconciliation remains pending; historical feedback must not be submitted.
+
 <!-- changed-target-e292764595e5b6b61a5fb5cd4df9ad499f512baa -->
 
 **Historical drafts — inactive pending current-source and severity reconciliation.**
