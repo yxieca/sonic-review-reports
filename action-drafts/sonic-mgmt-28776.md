@@ -1,3 +1,7 @@
+<!-- required-ci-green-20261202-0130-report37-b0dc8046d6f91cb9c339f122b5e503e26963a2c6 -->
+
+**Current remaining gate — Waiting External Review.** Required Azure.sonic-mgmt, Semgrep and EasyCLA checks are now green at the covered head. Source remains favorable with N1 nonblocking; Q1 has a source-reconciled author reply, but its external review thread remains unresolved. External reviewer disposition is the remaining gate; green CI does not resolve that discussion or establish a target approval.
+
 # Human-operated target feedback drafts
 
 **Reviewed HEAD:** `b0dc8046d6f91cb9c339f122b5e503e26963a2c6` (compared against `master` `9054124524da6d383a6f729ba43a5acee8bb3b70`)
