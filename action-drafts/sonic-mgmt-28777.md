@@ -1,3 +1,9 @@
+<!-- evidence-qualification-hold-20261201-2330-report48-919d1b292300ba25fa18c2367dc0cc6a0a42e3cf -->
+
+**Historical drafts — inactive pending evidence qualification.**
+
+**Needs Report Update — evidence qualification incomplete.** The identical-tree DCO correction and current-base source assessment are retained. All three saved independent report files contain capped run summaries ending in literal elision, rather than complete original final reports. Canonical full-final and source-read response validation remain missing. Prior source evidence and nonblocking N1/N2 remain preserved; no new code defect is inferred. CI and qualified review remain separate gates. Historical feedback drafts are not actionable until the required reconciliation is complete.
+
 # Human-operated target feedback drafts
 
 Target: https://github.com/sonic-net/sonic-mgmt/pull/28777
