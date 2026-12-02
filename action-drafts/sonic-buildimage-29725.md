@@ -1,3 +1,9 @@
+<!-- report22-external-evidence-7332892760 -->
+
+**Historical drafts — inactive.**
+
+**Needs Report Update — additional external evidence, current coverage unchanged.** At unchanged target revision `f42a5e4a113fc239202497a12b0f72c91a737364`, the author credits the media-settings lookup correction through the current merge-preview daemon pin while explicitly distinguishing the older branch pin and declining to claim new cold-start hardware validation (https://github.com/sonic-net/sonic-buildimage/pull/29725#issuecomment-7332403715). The same reply and https://github.com/sonic-net/sonic-buildimage/pull/29725#discussion_r4763740304 explicitly leave quiet-stream zero/long timeout behavior and stale ELS descriptor recreation after ASIC/control-mode transitions unfixed, deferred to a dedicated follow-up. Read-error backoff is not claimed to fix those contracts. A new external merge-risk assessment (https://github.com/sonic-net/sonic-buildimage/pull/29725#issuecomment-7332892760) alleges a selected Common API/pin mismatch and CPO/SFP ASIC-event routing limitations, and reports build/test counts plus missing exact-head hardware qualification. Those assertions and pin/provenance claims remain attributed pending independent source reconciliation, not accepted new findings or reviewer-executed tests. Qualified external approval coverage now reports 40/40 files (https://github.com/sonic-net/sonic-buildimage/pull/29725#issuecomment-7332135003); that is neither our approval receipt nor clearance of source/dependency/coverage holds. Existing historical feedback remains inactive.
+
 <!-- report-monitor-evidence-20261201-0730-22-f42a5e4a113fc239202497a12b0f72c91a737364 -->
 
 **Historical drafts — inactive pending source/evidence reconciliation.**
