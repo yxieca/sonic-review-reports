@@ -1,3 +1,9 @@
+<!-- report85-author-response-7334101820 -->
+
+**Historical drafts — inactive pending additional-evidence review.**
+
+**Needs Report Update — author response requires bounded reconciliation.** The author responds at the unchanged reviewed head (https://github.com/sonic-net/sonic-mgmt/pull/29103#issuecomment-7334101820): LogAnalyzer is disabled for this new module because a BMC activation power cycle reportedly wipes its tmpfs marker, while firmware success/rejection logs are checked directly; the paired Switch-Host check is intentionally omitted when unreachable before the test and reportedly fails the test when a reachable host cannot reboot; newest-firmware teardown is claimed to restore the initial version under the deployed testbed's package-list policy. The author reports eight tests and eight activation power cycles on an AST2700 SONiC BMC 202608 image using an EARLIER revision, with logs unavailable publicly. These are attributed explanations and prior-revision hardware claims, not independently verified current-head results, accepted fixes, or clearance of R1/R2/R3. The earlier external risk assessment and missing wrong-device coverage remain available in history for bounded source/discussion reconciliation. Required-green CI, qualified approval and a manual-merge request do not establish exact-head physical qualification or grant merge authority. Existing findings, original independent panel, inactive drafts and owned serial follow-up remain preserved; no duplicate target feedback.
+
 <!-- report85-external-evidence-7333920929 -->
 
 **Historical drafts — inactive pending additional-evidence review.**
