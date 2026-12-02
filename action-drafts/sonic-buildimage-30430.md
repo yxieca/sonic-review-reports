@@ -1,3 +1,13 @@
+# Inactive historical feedback drafts
+
+Target: https://github.com/sonic-net/sonic-buildimage/pull/30430
+Report: https://github.com/yxieca/sonic-review-reports/pull/20
+Reviewed HEAD: `2316154779b2f60ed93f636959f23a18b68d2c30`
+
+**Do not submit historical drafts.** Physical-index, bank-zero ownership, legacy first-poll and modular aggregation corrections are credited. All required bounded role reads are retained, but executable constant-value sanitization and explicit canonical visibility qualifications remain; this is not unrestricted current-evidence clearance. R2/R3 deferrals, selected Common/daemon integration and image/repository qualification remain separate. No current approval or request-changes action is prepared.
+
+## Preserved historical drafts — not actionable
+
 <!-- report-monitor-evidence-20261201-0730-20-2316154779b2f60ed93f636959f23a18b68d2c30 -->
 
 **Historical drafts — inactive pending source/evidence reconciliation.**
