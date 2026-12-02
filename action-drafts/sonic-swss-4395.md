@@ -3,7 +3,7 @@
 - **Target PR:** https://github.com/sonic-net/sonic-swss/pull/4395
 - **Reviewed HEAD:** `5142d1c92d003f2d80a6119f1c9395228acb598e`
 - **Reviewed BASE:** `c0dea03e36502f4dfce42c6315970369c91a7de9` (`master`)
-- **Report PR:** https://github.com/yxieca/sonic-review-reports/pulls
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/96
 - **Source Recommendation:** Request Changes (5 blocking findings `R1`–`R5`; 6 non-blocking nits/questions `N1`–`N6`; 1 integration/activation gate)
 - **Evidence limits:** Static-only multi-model source review (2 general lenses + 1 separate SME lens + 1 escalation lens + coordinator grounding, all restricted to `read,ls`). No native builds, unit tests, or DUT runs were executed.
 
@@ -37,7 +37,7 @@ Thanks for the clean immutable-ID refactor and for addressing the earlier review
    - **Minor [N1–N6]:** Multi-hop SRv6 `SonicNHGObjectKey` keying on raw `ribID`s (`nhgmgr.cpp:1294-1311`), `num_segs > 0` guard before `seg[0]` (`nhgmgr.cpp:779-780`), `SonicIDAllocator::allocateID()` wrap-to-0 edge case (`nhgmgr.cpp:1243-1263`), and unchecked `inet_pton(AF_INET6, ...)` in `ut_helpers_fpmsyncd.cpp:659-660`.
 
 Reviewed HEAD: `5142d1c92d003f2d80a6119f1c9395228acb598e` (static source review only; no build/test execution).
-Detailed report: https://github.com/yxieca/sonic-review-reports/pulls
+Detailed report: https://github.com/yxieca/sonic-review-reports/pull/96
 ```
 
 ---
@@ -81,5 +81,5 @@ Five source issues in `fpmsyncd/nhgmgr.cpp` need to be addressed before approval
 - **Non-blocking [N1–N6]:** Multi-hop shared SRv6 key uses raw `ribID`s (`nhgmgr.cpp:1294-1311`); add `num_segs > 0` check before `seg[0]` (`nhgmgr.cpp:284-286,779-780`); fix `SonicIDAllocator::allocateID()` wrap-to-0 check (`nhgmgr.cpp:1243-1263`); zero-initialize and check `inet_pton` in `ut_helpers_fpmsyncd.cpp:659-660` (and drop `#define private public` in `nhgmgr_ut.cpp`); plan reconnect/epoch cleanup (`cleanUp()`).
 
 Reviewed HEAD: `5142d1c92d003f2d80a6119f1c9395228acb598e` (static source review only; no build/test execution).
-Detailed report: https://github.com/yxieca/sonic-review-reports/pulls
+Detailed report: https://github.com/yxieca/sonic-review-reports/pull/96
 ```
