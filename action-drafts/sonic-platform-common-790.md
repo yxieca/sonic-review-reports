@@ -1,3 +1,15 @@
+# Inactive draft status
+
+Target: https://github.com/sonic-net/sonic-platform-common/pull/790
+Report: https://github.com/yxieca/sonic-review-reports/pull/23
+HEAD `14129bf0754d882f782155ff4909973036d8c0ca`
+
+R4 P2 correction recommended: NVIDIA page12/13 exclusions leave inherited power/loopback getters looking up absent fields, raising KeyError before EEPROM I/O. Add unsupported-result guards/overrides and real-map API tests. No ordinary DOM outage asserted.
+
+**Not actionable:** historical canonical comment-word gap remains; Coverage Incomplete. No current copy/submission action is prepared.
+
+## Preserved historical source — inactive
+
 <!-- report-monitor-evidence-20261202-23-14129bf0754d882f782155ff4909973036d8c0ca -->
 
 **Historical drafts — inactive pending source/evidence reconciliation.**
