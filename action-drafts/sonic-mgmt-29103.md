@@ -1,3 +1,9 @@
+<!-- report85-external-evidence-7333920929 -->
+
+**Historical drafts — inactive pending additional-evidence review.**
+
+**Needs Report Update — new external evidence requires bounded reconciliation.** A new external assessment at the unchanged reviewed head (https://github.com/sonic-net/sonic-mgmt/pull/29103#issuecomment-7333920929) raises paired Switch-Host reachability/recovery prerequisites, module-wide LogAnalyzer suppression, newest-versus-original firmware restoration, missing wrong-device coverage, and the absence of an independently retained exact-head physical BMC run. It reports successful KVM CI without executed BMC-topology cases. These are attributed external assertions pending independent source and discussion reconciliation, not newly accepted defects, reproduced hardware failures, or tests executed by this review. Existing R1/R2/R3 and N1/N2/Q1, original full-panel evidence and history remain retained at the unchanged head; overlapping concerns must be reconciled rather than reposted. Qualified external approval and required-green CI do not establish physical BMC qualification or clear source concerns.
+
 # Human-operated target drafts
 
 Target: https://github.com/sonic-net/sonic-mgmt/pull/29103
