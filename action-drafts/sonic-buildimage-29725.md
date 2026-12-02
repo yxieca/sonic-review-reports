@@ -1,3 +1,17 @@
+<!-- report22-source-contract-reconciliation-20261201-f42a5e4a -->
+
+# Historical drafts — inactive
+
+Current source reconciliation credits R9 pacing and R4 media correction in the merge-preview only. R2/R6/R7 and Q5 selected dependency gates remain distinct. Canonical evidence qualification remains explicit; no target action is prepared or authorized by this update.
+
+Target HEAD `f42a5e4a113fc239202497a12b0f72c91a737364`.
+
+Four canonical source responses—one per independent lens—retain a sanitizer replacement in the same nonsecret source comment (cpo_device.py line40); those bytes do not exactly match the pinned source and were neither restored nor substituted. The final missing-only Sonnet addendum retains a complete-looking visible conclusion but its anchored history still reports truncation, so completeness of that final is not certified. Private SME guidance responses also remain display-capped, and ancillary supporting responses are not all materialized. All required bounded source-packet receipts and eight certified complete visible finals are retained alongside that qualified ninth final; canonical evidence qualification remains explicit rather than claiming unrestricted full-content clearance.
+
+[Current report](https://github.com/yxieca/sonic-review-reports/pull/22).
+
+## Preserved inactive draft history
+
 <!-- report22-external-evidence-7332892760 -->
 
 **Historical drafts — inactive.**
