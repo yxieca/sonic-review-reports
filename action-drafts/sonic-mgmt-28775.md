@@ -1,3 +1,7 @@
+<!-- required-ci-green-20261202-0130-report38-2fc07add58fc6ef901c97a351d926432ab0a35f7 -->
+
+**Current remaining gate — Awaiting Reviewer.** Required Azure.sonic-mgmt, Semgrep and EasyCLA checks are now green at the covered head. The retained source assessment remains favorable with no blockers or grounded nits. No qualifying target approval is recorded, so reviewer action remains pending; this is not Ready to Merge and does not authorize any target feedback or merge.
+
 # Human-operated target feedback drafts
 
 ## Comment without approval
