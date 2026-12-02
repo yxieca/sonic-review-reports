@@ -2,7 +2,7 @@
 
 Target: https://github.com/sonic-net/sonic-mgmt/pull/25656
 Reviewed HEAD: `5694cab1cb341565beb389f2e767ca243ae07b1e`
-Report: Pending report PR creation
+Report: https://github.com/yxieca/sonic-review-reports/pull/93
 
 ## Approve with comment
 
@@ -16,7 +16,7 @@ Source review of `5694cab1cb341565beb389f2e767ca243ae07b1e` looks good — appro
 
 Source anchor: https://github.com/sonic-net/sonic-mgmt/blob/5694cab1cb341565beb389f2e767ca243ae07b1e/tests/system_health/test_system_status.py#L1-L21
 
-Static source review only; no reviewer pytest/hardware/BMC execution or CI retries. Required checks passed on HEAD (`Azure.sonic-mgmt`, `Semgrep`, `EasyCLA`), with KVM/VS skipping the test per #25737; physical/BMC runs are author-reported. Reviewed HEAD: `5694cab1cb341565beb389f2e767ca243ae07b1e`. Full report: Pending report PR creation
+Static source review only; no reviewer pytest/hardware/BMC execution or CI retries. Required checks passed on HEAD (`Azure.sonic-mgmt`, `Semgrep`, `EasyCLA`), with KVM/VS skipping the test per #25737; physical/BMC runs are author-reported. Reviewed HEAD: `5694cab1cb341565beb389f2e767ca243ae07b1e`. Full report: https://github.com/yxieca/sonic-review-reports/pull/93
 
 ## Comment without approval
 
@@ -32,4 +32,4 @@ Static source review of `5694cab1cb341565beb389f2e767ca243ae07b1e` found no bloc
 
 Source anchor: https://github.com/sonic-net/sonic-mgmt/blob/5694cab1cb341565beb389f2e767ca243ae07b1e/tests/system_health/test_system_status.py#L1-L21
 
-Static source review only; no reviewer pytest/hardware/BMC execution or CI retries. Required checks passed on HEAD (`Azure.sonic-mgmt`, `Semgrep`, `EasyCLA`), with KVM/VS skipping the test per #25737; physical/BMC runs are author-reported. Reviewed HEAD: `5694cab1cb341565beb389f2e767ca243ae07b1e`. Full report: Pending report PR creation
+Static source review only; no reviewer pytest/hardware/BMC execution or CI retries. Required checks passed on HEAD (`Azure.sonic-mgmt`, `Semgrep`, `EasyCLA`), with KVM/VS skipping the test per #25737; physical/BMC runs are author-reported. Reviewed HEAD: `5694cab1cb341565beb389f2e767ca243ae07b1e`. Full report: https://github.com/yxieca/sonic-review-reports/pull/93
