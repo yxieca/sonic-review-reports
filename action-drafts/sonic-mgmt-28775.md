@@ -1,9 +1,3 @@
-<!-- evidence-qualification-hold-20261201-2330-report38-2fc07add58fc6ef901c97a351d926432ab0a35f7 -->
-
-**Historical drafts — inactive pending evidence qualification.**
-
-**Needs Report Update — evidence qualification incomplete.** The identical-tree DCO correction and current-base source assessment are retained. All three saved independent run summaries are capped at 2001 characters with literal elision; complete original finals and canonical source-read response validation remain missing. Successful job status, coordinator synthesis and byte-equivalent target scope do not supply the missing independent evidence. This coverage limitation is not a new code defect. Required CI remains pending separately. Historical feedback drafts are not actionable until the required reconciliation is complete.
-
 # Human-operated target feedback drafts
 
 ## Comment without approval
