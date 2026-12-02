@@ -1,9 +1,3 @@
-<!-- evidence-qualification-hold-20261201-2330-report85-345363d6911c8d73e775d791a7fec88dbc7bdd92 -->
-
-**Historical drafts — inactive pending evidence qualification.**
-
-**Needs Report Update — evidence qualification incomplete.** The prior full-panel R1/R2/R3 findings and latest source/discussion reconciliation are preserved. Complete visible final files are retained, but the new role read-receipt lists record tool calls without complete canonical response hashes and full source-range validation. Thus the latest bounded follow-up is not yet fully evidence-qualified; this is a coverage gap, not a newly discovered defect. Existing blocking concerns are not cleared by qualified approvals, KVM-only CI, or attributed earlier physical-test claims. Historical feedback drafts are not actionable until the required reconciliation is complete.
-
 # Human-operated target drafts
 
 Target: https://github.com/sonic-net/sonic-mgmt/pull/29103
