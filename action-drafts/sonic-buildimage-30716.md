@@ -1,3 +1,9 @@
+<!-- report21-external-evidence-20261202-1030 -->
+
+**Historical drafts — inactive pending Q2 evidence reconciliation.**
+
+**Needs Report Update — Q2 hardware-semantics evidence contested.** A subsequent external reply (https://github.com/sonic-net/sonic-buildimage/pull/30716#discussion_r4773735265) disputes the earlier COR interpretation, quoting CMIS 5.0 section 8.1.4.2 that flags reassert while the condition persists. It also reiterates the non-COR lane-code distinction and requests token removal on source clear, or a public history/lifetime/reset/current-state contract. The CMIS quotation and persistent-condition interpretation are attributed external evidence, not independently verified by this monitoring update. Q2 remains an open nonblocking question; the earlier COR/current-state conclusion is contested and must not be used as settled clearance. R1–R5 remain retained open; no new code defect or fix is asserted. The target HEAD is unchanged.
+
 # Current report21 reconciled drafts
 
 ## Questions
