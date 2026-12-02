@@ -1,26 +1,23 @@
-<!-- source-evidence-hold-20261201-2130-2fc07add58fc6ef901c97a351d926432ab0a35f7 -->
-
-**Historical drafts — not actionable at the current head.**
-
-**Needs Report Update — current revision not yet qualified.** Target advanced from the covered revision `10253dda32a36ef5bc1042c86d672d44f20cef1b` to `2fc07add58fc6ef901c97a351d926432ab0a35f7`. Changed source and its reached dependency contracts require independent reconciliation. Prior completed full-panel and bounded follow-up evidence remain preserved; historical findings are not current-head qualification. The current base also advanced; upstream/rebase history and the actual current base-to-head scope must be compared separately before concluding source equivalence. Automated pipeline commands are observation only, not new source evidence or retry authorization. Existing source findings and human discussion remain preserved, including the prior CRC/TestCenter scope question for report37 where applicable. Changed-scope work remains owned in the serial follow-up queue; no new code defect or test result is inferred. The coverage gap is not a confirmed code defect. Do not submit historical feedback drafts.
-
 # Human-operated target feedback drafts
 
 ## Comment without approval
 
-Source review observations: The new MACsec predicate correctly avoids unrelated counter clearing in ordinary Snappi runs while preserving MACsec clearing order and failures. No code nit/blocker was retained. DCO and failed CI remain separate readiness gates; source acceptance does not waive them.
+Source review observations (`2fc07add58fc6ef901c97a351d926432ab0a35f7`): Gating `clear_macsec_counters(duthost)` behind `if ptype:` in `tests/common/snappi_tests/traffic_generation.py` (`run_traffic`) correctly avoids invoking `sonic-clear macsec` during ordinary Snappi runs while preserving MACsec counter clearing order and failure propagation when `--snappi_macsec` is set. No blocking defect or grounded code nit was retained.
 
-Completed three-general plus separate SME source review and coordinator grounding are reused at the same head. No new source panel/test or DUT/HW operation is performed by this publication.
-Reviewed HEAD: 10253dda32a36ef5bc1042c86d672d44f20cef1b
+Reconciled against current `master` (`9054124524da6d383a6f729ba43a5acee8bb3b70`): the `2fc07add` update adds the DCO `Signed-off-by` trailer with an identical Git tree to `10253dda`, and the guard remains semantically compatible and cleanly mergeable with recent upstream Snappi/MACsec changes (PR #28329, PR #28985). DCO is now green; Azure impacted-area CI (build `1294236`) is currently in progress and remains a separate readiness gate.
+
+Reviewed HEAD: `2fc07add58fc6ef901c97a351d926432ab0a35f7`
+Compared current BASE: `9054124524da6d383a6f729ba43a5acee8bb3b70`
 Report: https://github.com/yxieca/sonic-review-reports/pull/38
-Check the current target head/replies before using this edited draft. Nothing is submitted automatically.
+Evidence limits: static-only current-base reconciliation plus preserved inert differential controls from the identical tree; no live Snappi/DUT/hardware execution. Check current target head, CI, and replies before submitting. Nothing is submitted automatically.
 
 ## Approve with comment
 
-Source approval draft, subject to independent reader review and current gates: The new MACsec predicate correctly avoids unrelated counter clearing in ordinary Snappi runs while preserving MACsec clearing order and failures. No code nit/blocker was retained. DCO and failed CI remain separate readiness gates; source acceptance does not waive them.
+Source approval draft, subject to independent reader review and current CI gates (`2fc07add58fc6ef901c97a351d926432ab0a35f7`): Gating `clear_macsec_counters(duthost)` behind `if ptype:` in `tests/common/snappi_tests/traffic_generation.py` (`run_traffic`) correctly avoids invoking `sonic-clear macsec` during ordinary Snappi runs while preserving MACsec counter clearing order and failure propagation when `--snappi_macsec` is set. No blocking defect or grounded code nit was retained.
 
-Completed three-general plus separate SME source review and coordinator grounding are reused at the same head. No new source panel/test or DUT/HW operation is performed by this publication.
-Reviewed HEAD: 10253dda32a36ef5bc1042c86d672d44f20cef1b
+Reconciled against current `master` (`9054124524da6d383a6f729ba43a5acee8bb3b70`): `2fc07add` adds the DCO `Signed-off-by` trailer with an identical Git tree to `10253dda`, and the guard remains compatible and cleanly mergeable with recent upstream Snappi/MACsec changes (PR #28329, PR #28985). DCO is green; Azure impacted-area CI (build `1294236`) is currently in progress and remains a separate readiness gate.
+
+Reviewed HEAD: `2fc07add58fc6ef901c97a351d926432ab0a35f7`
+Compared current BASE: `9054124524da6d383a6f729ba43a5acee8bb3b70`
 Report: https://github.com/yxieca/sonic-review-reports/pull/38
-Check the current target head/replies before using this edited draft. Nothing is submitted automatically.
-
+Evidence limits: static-only current-base reconciliation plus preserved inert differential controls from the identical tree; no live Snappi/DUT/hardware execution. Check current target head, CI, and replies before submitting. Nothing is submitted automatically.
