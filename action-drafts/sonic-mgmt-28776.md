@@ -1,3 +1,9 @@
+<!-- evidence-qualification-hold-20261201-2330-report37-b0dc8046d6f91cb9c339f122b5e503e26963a2c6 -->
+
+**Historical drafts — inactive pending evidence qualification.**
+
+**Needs Report Update — evidence qualification incomplete.** The identical-tree DCO correction and bounded source assessment are retained, but saved independent run summaries are capped and canonical full-final/source-read validation remains missing. A new author reply explains that the IxNetwork-specific CRC view is unavailable on the TestCenter backend and standard OTG port metrics do not expose a CRC counter (https://github.com/sonic-net/sonic-mgmt/pull/28776#discussion_r4766073797). This is an attributed scope explanation pending bounded independent reconciliation, not proof of backend-wide compatibility or acceptance of the external question. CI remains pending separately. Historical feedback drafts are not actionable until the required reconciliation is complete.
+
 # Human-operated target feedback drafts
 
 **Reviewed HEAD:** `b0dc8046d6f91cb9c339f122b5e503e26963a2c6` (compared against `master` `9054124524da6d383a6f729ba43a5acee8bb3b70`)
