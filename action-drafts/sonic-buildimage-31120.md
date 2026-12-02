@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/31120
 - **Reviewed HEAD:** `5d079102d7ee63983b210eb551529e5d5a2a5450`
-- **Report PR:** TBD_REPORT_PR_URL
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/94
 - **Formatted report:** https://github.com/yxieca/sonic-review-reports/blob/review/sonic-buildimage-31120/reports/sonic-buildimage/31120.md
 - **Hosted action page:** https://yxieca.github.io/sonic-review-reports/sonic-buildimage-31120.html
 
@@ -22,7 +22,7 @@ Source review of `5d079102d7ee` looks good — approving.
 - (N2) The PR description still states `6 passed` from before commit `5d079102d7`; HEAD has 4 test functions.
 - (N4) For the requested `202608` backport, note `Cherry Pick Conflict_msft-202608` (`ms_conflict` failing) and the blank tracking work item / unchecked `master` tested-branch box.
 
-Static source review only (no reviewer pytest/hardware/BMC execution; required `master` CI checks passed on `5d079102d7ee` and BMC hardware test results are author-reported). Reviewed HEAD: `5d079102d7ee63983b210eb551529e5d5a2a5450`. Full report: TBD_REPORT_PR_URL (https://github.com/yxieca/sonic-review-reports/blob/review/sonic-buildimage-31120/reports/sonic-buildimage/31120.md)
+Static source review only (no reviewer pytest/hardware/BMC execution; required `master` CI checks passed on `5d079102d7ee` and BMC hardware test results are author-reported). Reviewed HEAD: `5d079102d7ee63983b210eb551529e5d5a2a5450`. Full report: https://github.com/yxieca/sonic-review-reports/pull/94 (https://github.com/yxieca/sonic-review-reports/blob/review/sonic-buildimage-31120/reports/sonic-buildimage/31120.md)
 ```
 
 ## Comment without approval (`#comment`)
@@ -37,5 +37,5 @@ A few grounded non-blocking notes/questions:
 3. **Malformed-input / CRC policy (N3):** `TlvInfoDecoder.visit_eeprom()` stops at `0xFE` without verifying the CRC-32 checksum and does not clear visited TLVs if a trailing TLV is truncated (matching Mellanox's `EepromContentVisitor` and Nexthop Broadcom's `_parse_raw_buffer`). Confirming whether raw-walk behavior without CRC rejection is the intended contract (or noting it in the docstring) would make the behavior explicit.
 4. **202608 backport metadata (N4):** `Request for msft-202608 Branch` currently has `Cherry Pick Conflict_msft-202608` (`ms_conflict` failing), `master` is unchecked under `Tested branch`, and the tracking issue/ADO field is blank.
 
-Static source review only (no reviewer pytest/hardware/BMC execution; required `master` CI checks passed on `5d079102d7ee` and BMC hardware test results are author-reported). Reviewed HEAD: `5d079102d7ee63983b210eb551529e5d5a2a5450`. Full report: TBD_REPORT_PR_URL (https://github.com/yxieca/sonic-review-reports/blob/review/sonic-buildimage-31120/reports/sonic-buildimage/31120.md)
+Static source review only (no reviewer pytest/hardware/BMC execution; required `master` CI checks passed on `5d079102d7ee` and BMC hardware test results are author-reported). Reviewed HEAD: `5d079102d7ee63983b210eb551529e5d5a2a5450`. Full report: https://github.com/yxieca/sonic-review-reports/pull/94 (https://github.com/yxieca/sonic-review-reports/blob/review/sonic-buildimage-31120/reports/sonic-buildimage/31120.md)
 ```
