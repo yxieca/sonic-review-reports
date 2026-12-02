@@ -1,3 +1,9 @@
+<!-- evidence-qualification-hold-20261202-0130-report92-1f23c3c8906dbe109074ba7e104e19e6c57d5287 -->
+
+**Historical drafts — inactive pending evidence qualification.**
+
+**Needs Report Update — evidence qualification incomplete.** The retained issue-intake contract requires three independent general source passes, a separate independent SME pass and coordinator grounding. The published artifacts currently establish two general passes plus the separate SME, not the third general pass. Existing source findings and complete retained role evidence remain valid within their stated coverage, but full intake completion is not yet established. This is a review-coverage discrepancy, not a new code defect. Target feedback remains held. Historical feedback drafts are not actionable until the required reconciliation is complete.
+
 # Editable target feedback drafts: sonic-net/sonic-mgmt #28936
 
 - **Target PR:** https://github.com/sonic-net/sonic-mgmt/pull/28936
