@@ -1,3 +1,9 @@
+<!-- source-evidence-hold-20261201-2130-b0dc8046d6f91cb9c339f122b5e503e26963a2c6 -->
+
+**Historical drafts — not actionable at the current head.**
+
+**Needs Report Update — current revision not yet qualified.** Target advanced from the covered revision `9d115d0b812a9a6eda576e1e31392735c9bfc10a` to `b0dc8046d6f91cb9c339f122b5e503e26963a2c6`. Changed source and its reached dependency contracts require independent reconciliation. Prior completed full-panel and bounded follow-up evidence remain preserved; historical findings are not current-head qualification. The current base also advanced; upstream/rebase history and the actual current base-to-head scope must be compared separately before concluding source equivalence. Automated pipeline commands are observation only, not new source evidence or retry authorization. Existing source findings and human discussion remain preserved, including the prior CRC/TestCenter scope question for report37 where applicable. Changed-scope work remains owned in the serial follow-up queue; no new code defect or test result is inferred. The coverage gap is not a confirmed code defect. Do not submit historical feedback drafts.
+
 <!-- source-evidence-hold-20261201-1430-9d115d0b812a9a6eda576e1e31392735c9bfc10a -->
 
 **Historical drafts — not actionable at the current head.**
