@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/sonic-mgmt/pull/28936
 - **Reviewed HEAD:** `1f23c3c8906dbe109074ba7e104e19e6c57d5287`
-- **Report PR:** PENDING_REPORT_PR_URL
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/92
 - **Evidence limits:** Static-only source review (no pytest, BMC, or hardware execution). Verify current target head and recent replies before posting. Nothing is submitted automatically.
 
 ---
@@ -30,7 +30,7 @@ One blocking testbed-isolation issue remains before approval:
 - **Pre-powered-off `SWITCH-HOST` (`tests/bmc/conftest.py:29-32`)** [N2]: `switch_host` calls `duthost.get_bmc_host()` (which gathers running `config_facts` over SSH) before `_ensure_switch_host_on` can run. Inherited from existing BMC tests, so fine to handle separately if needed.
 
 Reviewed HEAD: `1f23c3c8906dbe109074ba7e104e19e6c57d5287` (static source review only; no live BMC/hardware execution).  
-Detailed report: PENDING_REPORT_PR_URL
+Detailed report: https://github.com/yxieca/sonic-review-reports/pull/92
 
 ---
 
@@ -50,4 +50,4 @@ Thanks for the updates on this PR — the `SSHConsoleConn(console_only=True)` in
    - Is starting with `SWITCH-HOST` powered off out of scope for `switch_host` (`duthost.get_bmc_host()` gathers `config_facts` over SSH before `_ensure_switch_host_on` runs)?
 
 Reviewed HEAD: `1f23c3c8906dbe109074ba7e104e19e6c57d5287` (static source review only; no live BMC/hardware execution).  
-Detailed report: PENDING_REPORT_PR_URL
+Detailed report: https://github.com/yxieca/sonic-review-reports/pull/92
