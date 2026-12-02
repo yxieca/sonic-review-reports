@@ -1,32 +1,33 @@
-<!-- source-evidence-hold-20261201-2130-b0dc8046d6f91cb9c339f122b5e503e26963a2c6 -->
-
-**Historical drafts — not actionable at the current head.**
-
-**Needs Report Update — current revision not yet qualified.** Target advanced from the covered revision `9d115d0b812a9a6eda576e1e31392735c9bfc10a` to `b0dc8046d6f91cb9c339f122b5e503e26963a2c6`. Changed source and its reached dependency contracts require independent reconciliation. Prior completed full-panel and bounded follow-up evidence remain preserved; historical findings are not current-head qualification. The current base also advanced; upstream/rebase history and the actual current base-to-head scope must be compared separately before concluding source equivalence. Automated pipeline commands are observation only, not new source evidence or retry authorization. Existing source findings and human discussion remain preserved, including the prior CRC/TestCenter scope question for report37 where applicable. Changed-scope work remains owned in the serial follow-up queue; no new code defect or test result is inferred. The coverage gap is not a confirmed code defect. Do not submit historical feedback drafts.
-
-<!-- source-evidence-hold-20261201-1430-9d115d0b812a9a6eda576e1e31392735c9bfc10a -->
-
-**Historical drafts — not actionable at the current head.**
-
-**Needs Report Update — current revision not yet qualified.** Target source remains at the previously covered revision `9d115d0b812a9a6eda576e1e31392735c9bfc10a`. A new external reviewer asks whether TestCenter can also have CRC checks (https://github.com/sonic-net/sonic-mgmt/pull/28776#discussion_r4761858729). This is an attributed scope/contract question, not a confirmed code defect or withdrawal of the retained source assessment. A bounded independent source/discussion reconciliation is required before actionable drafts are refreshed; original complete panel evidence and N1 remain historical evidence. The coverage gap is not a confirmed code defect. Do not submit historical feedback drafts.
-
 # Human-operated target feedback drafts
+
+**Reviewed HEAD:** `b0dc8046d6f91cb9c339f122b5e503e26963a2c6` (compared against `master` `9054124524da6d383a6f729ba43a5acee8bb3b70`)
+**Report:** https://github.com/yxieca/sonic-review-reports/pull/37
+**Open gates:** Unresolved external reviewer question (`sdszhang`, https://github.com/sonic-net/sonic-mgmt/pull/28776#discussion_r4761858729) and in-progress Azure Pipelines CI. Verify current replies and CI before submitting any feedback.
 
 ## Comment without approval
 
-Source review observations: The capability guard fixes the CRC helper/non-IMIX collector without weakening supported IxNetwork CRC failures. Please narrow the complete run_traffic compatibility claim: the earlier unchanged statistics logger still dereferences _ixnetwork. That inherited path can be a separate correction; this useful guard remains source-acceptable.
+Source review observations on `b0dc8046d6f91cb9c339f122b5e503e26963a2c6`:
 
-Completed three-general plus separate SME source review and coordinator grounding are reused at the same head. No new source panel/test or DUT/HW operation is performed by this publication.
-Reviewed HEAD: 9d115d0b812a9a6eda576e1e31392735c9bfc10a
+- **Guard check:** The four-line `if not hasattr(api, '_ixnetwork'): return` guard in `tests/common/snappi_tests/traffic_generation.py` (`check_for_crc_errors`) safely avoids the IxNetwork-only `StatViewAssistant` lookup on non-IxNetwork (`GrpcApi`) backends without weakening IxNetwork CRC failure detection, and merges cleanly with current `master` (`90541245`).
+- **Nonblocking scope note (N1):** Please narrow the PR description's claim that this fixes `run_traffic()` end-to-end for `GrpcApi` backends. `_log_in_flight_stats()` in `tests/common/snappi_tests/traffic_generation.py` still unconditionally dereferences `api._ixnetwork` on the non-MACsec path before `check_for_crc_errors()` is reached (unchanged from base). Describing this patch as fixing `check_for_crc_errors()` / the non-IMIX `run_traffic_and_collect_stats()` path—or handling `_log_in_flight_stats()` in a follow-up—keeps the scope accurate.
+- **Open scope question (Q1):** Please also respond to @sdszhang's open question on `tests/common/snappi_tests/traffic_generation.py:639` ("Can TestCenter have CRC checks too?", https://github.com/sonic-net/sonic-mgmt/pull/28776#discussion_r4761858729) — in-repo `snappi` helpers currently do not read a generic `port_metrics` CRC counter, so clarifying whether TestCenter/OTG exposes a usable CRC metric or whether CRC checking remains IxNetwork-only for now will help resolve that thread.
+
+Evidence limits: Prior full-panel source review and inert controls are carried forward for the unchanged Git tree (`b0dc8046` amended DCO sign-off only); current-head, upstream-base (`90541245`), and discussion reconciliation was static-only (no live testbed or hardware run).
+Reviewed HEAD: b0dc8046d6f91cb9c339f122b5e503e26963a2c6
 Report: https://github.com/yxieca/sonic-review-reports/pull/37
-Check the current target head/replies before using this edited draft. Nothing is submitted automatically.
+Check the current target head, author replies, and CI before using this edited draft. Nothing is submitted automatically.
 
 ## Approve with comment
 
-Source approval draft, subject to independent reader review and current gates: The capability guard fixes the CRC helper/non-IMIX collector without weakening supported IxNetwork CRC failures. Please narrow the complete run_traffic compatibility claim: the earlier unchanged statistics logger still dereferences _ixnetwork. That inherited path can be a separate correction; this useful guard remains source-acceptable.
+Source approval draft (hold until @sdszhang's open thread and CI checks are addressed, subject to independent reader review):
 
-Completed three-general plus separate SME source review and coordinator grounding are reused at the same head. No new source panel/test or DUT/HW operation is performed by this publication.
-Reviewed HEAD: 9d115d0b812a9a6eda576e1e31392735c9bfc10a
+The four-line `if not hasattr(api, '_ixnetwork'): return` guard in `tests/common/snappi_tests/traffic_generation.py` (`check_for_crc_errors`) is a narrow, source-acceptable fix that avoids the IxNetwork-only `StatViewAssistant` crash on non-IxNetwork (`GrpcApi`) backends while preserving IxNetwork CRC error detection, and it merges cleanly against current `master` (`90541245`).
+
+Nonblocking follow-ups:
+- **N1 (`_log_in_flight_stats` scope):** Please narrow the PR description's `run_traffic()` compatibility claim (or address `_log_in_flight_stats()` in a follow-up PR), since `_log_in_flight_stats()` still dereferences `api._ixnetwork` on non-MACsec traffic before `check_for_crc_errors()` is called.
+- **Q1 (TestCenter CRC scope):** Pending your reply to @sdszhang's question at https://github.com/sonic-net/sonic-mgmt/pull/28776#discussion_r4761858729 on whether TestCenter/OTG can support CRC checks or if skipping remains intended for now.
+
+Evidence limits: Prior full-panel source review and inert controls are carried forward for the unchanged Git tree (`b0dc8046` amended DCO sign-off only); current-head, upstream-base (`90541245`), and discussion reconciliation was static-only (no live testbed or hardware run).
+Reviewed HEAD: b0dc8046d6f91cb9c339f122b5e503e26963a2c6
 Report: https://github.com/yxieca/sonic-review-reports/pull/37
-Check the current target head/replies before using this edited draft. Nothing is submitted automatically.
-
+Check the current target head, author replies, and CI before using this edited draft. Nothing is submitted automatically.
