@@ -1,3 +1,11 @@
+<!-- report10-qualified-reconcile-4779232388-4779345427-20261202 -->
+
+**Status: Waiting External Review (HELD — qualifying reconciliation of author replies `4779232388` + `4779345427` complete at unchanged HEAD `b5bc2d4b`; no target feedback posted).**
+
+Author replies corroborate that Switch-Host gNMI server certificates use a random name and propose fixed IP (`169.254.100.2`), fixed hostname (`switch-host.bmc-link.sonic`), or skipping hostname/IP verification, plus optional configurability. No code change or bypass has been adopted at `b5bc2d4b`. Skipping hostname/IP verification is flagged as a security red flag on privileged HALT RPCs; configurable `server_name` preserving strict TLS verification is the recommended direction. `Q6` and `Q5` remain Open; drafts remain inactive.
+
+---
+
 <!-- report10-coverage-hold-4779232388-4779345427-20261202 -->
 
 **Status: Needs Report Update — drafts inactive.**
