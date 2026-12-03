@@ -1,3 +1,11 @@
+<!-- report10-reconcile-b5bc2d4b-20261202 -->
+
+**Status: Waiting External Review (HELD — no target feedback posted).**
+
+Delta `9f8dc11e -> b5bc2d4b` (`[bmcctld]: Restore the clean-up of a previous run`) cleanly restores the exact `ea5e907b` tree (`abe5ccba8eff55ff343de5d610afa6dc0c9b8ca8`, 0 changed files vs `ea5e907b`) with no new code defect. Existing external human gates (`5633988976`, `Q1`–`Q5`) and the newly raised `GNOI_SERVER_NAME` TLS server-name contract question (`Q6`, `4779069520`) remain open between author and external reviewers; no duplicate target feedback is staged.
+
+---
+
 <!-- report10-hourly1830-20261202 -->
 
 **Historical drafts — inactive pending current evidence reconciliation.**
