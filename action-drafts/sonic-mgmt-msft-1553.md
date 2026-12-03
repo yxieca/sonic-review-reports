@@ -1,3 +1,9 @@
+<!-- report97-hourly1830-discussion-20261202 -->
+
+**Historical drafts — inactive to avoid repeating existing R1 feedback.**
+
+**Waiting Author Response — existing R1 discussion, no duplicate feedback needed.** R1 is already raised by an external reviewer in both the upstream source PR (https://github.com/sonic-net/sonic-mgmt/pull/28145#issuecomment-7364483901) and this backport (https://github.com/Azure/sonic-mgmt.msft/pull/1553#issuecomment-7364498700). Both comments describe strict docker top aborting recover_cert_config before Supervisor restoration and common-name cleanup, and request a master fix followed by a separate backport. The current backport HEAD remains unchanged. This establishes existing discussion ownership, not that a fix has landed, that all branch differences were audited, or that R1 is accepted by the original author. R1 remains open P2; Q1 and N1–N3 remain nonblocking with their original limits. Waiting Author Response is now the controlling gate; duplicate R1 feedback is not needed. No assistant target comment/review has been submitted.
+
 # Action Drafts — `Azure/sonic-mgmt.msft#1553`
 
 - **Target PR:** https://github.com/Azure/sonic-mgmt.msft/pull/1553
