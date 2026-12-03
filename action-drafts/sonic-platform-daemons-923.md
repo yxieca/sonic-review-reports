@@ -1,3 +1,9 @@
+<!-- report10-hourly1830-20261202 -->
+
+**Historical drafts — inactive pending current evidence reconciliation.**
+
+**Needs Report Update — current evidence reconciliation pending.** The target advanced from covered 9f8dc11ea64dfa6b9e33afb58e71d25436238aee to b5bc2d4b717f919976fc01ece7f599456af7acf6. Current source and reached contracts require changed-scope reconciliation; the prior favorable delta is historical, not current-head clearance. The external reviewer asks to restore prior-run cleanup (https://github.com/sonic-net/sonic-platform-daemons/pull/923#issuecomment-7364494178) and questions whether the configured server name matches the switch-host gNMI certificate (https://github.com/sonic-net/sonic-platform-daemons/pull/923#discussion_r4779069520). These are attributed review questions, not independently confirmed defects or accepted fixes. Existing startup/guard/security discussions, dismissed prior approval and the isolated historical Q3/Q5 receipt qualification remain preserved.
+
 # Action drafts — sonic-platform-daemons #923
 
 Reviewed HEAD: `9f8dc11ea64dfa6b9e33afb58e71d25436238aee` (delta from `ea5e907b411a882410f06a31e3fb5fc1c219e22a`, base `31d94a8856e27d1d3a86a16e7cf5ef75dd744ae5`)
