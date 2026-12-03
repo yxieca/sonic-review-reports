@@ -1,8 +1,8 @@
-<!-- report10-restriction-hold-4779232388-4779345427-20261202 -->
+<!-- report10-coverage-hold-4779232388-4779345427-20261202 -->
 
-**Historical / non-qualifying drafts — INACTIVE (Coverage Hold on replies `4779232388` + `4779345427`).**
+**Status: Needs Report Update — drafts inactive.**
 
-The `35e882a5` reconciliation of author replies [4779232388](https://github.com/sonic-net/sonic-platform-daemons/pull/923#discussion_r4779232388) and [4779345427](https://github.com/sonic-net/sonic-platform-daemons/pull/923#discussion_r4779345427) at HEAD `b5bc2d4b` is **retracted as authorized completed independent coverage** because native `sessions_spawn` runs (`fe2893cd`, `c2d5d5da`) lacked enforced `toolsAllow` (`read`/`ls`-only) restriction, and no enforced `read`/`ls`-only one-shot job tool (`cron` / `toolsAllow`) is available in this session. `Q6`, `Q5`, and all historical evidence remain preserved; no target action is staged.
+Required independent source-review coverage for author replies [4779232388](https://github.com/sonic-net/sonic-platform-daemons/pull/923#discussion_r4779232388) and [4779345427](https://github.com/sonic-net/sonic-platform-daemons/pull/923#discussion_r4779345427) at unchanged HEAD `b5bc2d4b717f919976fc01ece7f599456af7acf6` remains incomplete. The earlier completion description is withdrawn; existing findings and dated history remain preserved, and drafts remain inactive.
 
 ---
 
