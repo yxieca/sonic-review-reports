@@ -1,3 +1,26 @@
+# Archived source review — target MERGED
+
+<!-- terminal-archive-report24-20261203 -->
+Target: https://github.com/sonic-net/sonic-platform-daemons/pull/937 · Report: https://github.com/yxieca/sonic-review-reports/pull/24
+
+The target merged at `2026-12-03T16:22:13Z` with merge commit `4a2097311e192f8270ccb40f16ba925b77ddc0e2` and terminal target HEAD `554b76a22e4af30a35ba39b63df40f02bff47f84`. No assistant-submitted target approval exists in the retained target reviews. Merged Without Our Approval records that receipt fact, not that the report was ignored. No new target action was performed during archival.
+
+## Terminal finding outcomes
+
+| ID | Outcome |
+|---|---|
+| R1 | Corrected bank-aware reader credited; compatible selected integration remains unverified, not fixed by merge. |
+| N1 / Q1 | Post-power metadata retry and shared-OE ownership questions remain unverified at terminal state. |
+| N2 / Q2 / Q2-E1 | Previously verified optional-hook, VDM API/wrapper and unknown-factory corrections retained; no new terminal re-review. |
+| N3 | External test-quality suggestion retained as nonblocking and attributed. |
+| N4 | Conditional optional PM-port-method compatibility follow-up retained; no universal supported-vendor failure proved and no new hardware qualification. |
+| Q3 | Companion selection and conditional daemon946 dependency/rebase sequencing remain separate integration/documentation qualifications. |
+| Coverage | Completed original full independent panels and bounded current-head evidence preserved, with recorded sanitizer/envelope and static-only limits; archival is not new source or integration clearance. |
+
+The completed original independent review and its dissent, existing feedback receipts, static-source limits and historical conclusions are preserved below. Any newer target corrections and author claims not covered by the retained reviewed revision remain unverified. Target merge retires actionable follow-up without claiming source reconciliation was performed or that open findings were fixed. Temporary actions are retired; earlier readiness states and drafts below are historical, not submission instructions. No new tests, hardware qualification, target feedback, target merge or CI retry occurred during archival.
+
+## Historical drafts — not actionable
+
 # Source follow-up complete — retained drafts, no duplicate submission
 
 Reviewed HEAD `554b76a22e4af30a35ba39b63df40f02bff47f84` · BASE `ec2f48525155da2ac061b131fda665b8458b3976`  
