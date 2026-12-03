@@ -1,3 +1,9 @@
+<!-- report87-hourly1830-20261202 -->
+
+**Historical drafts — inactive pending current evidence reconciliation.**
+
+**Needs Report Update — current evidence reconciliation pending.** At unchanged target 43abdd7bc7c9e5118d69d4d43174b0caf398ca25, an external reviewer identifies additional Bookworm inventory outside the named directories: Makefile.work SLAVE_DIR, docker-ptf Dockerfile/patch, version-freeze files and docker-sonic-mgmt slave copies (https://github.com/sonic-net/SONiC/pull/2465#discussion_r4778718034). The claimed counts, version staleness and proposed correction are attributed external evidence pending bounded independent source reconciliation, not a confirmed new finding. R1, N1–N4 and Q1–Q3 and original completed coverage remain preserved; no existing finding is cleared.
+
 # SONiC #2465 — editable target feedback drafts
 
 Report: https://github.com/yxieca/sonic-review-reports/pull/87
