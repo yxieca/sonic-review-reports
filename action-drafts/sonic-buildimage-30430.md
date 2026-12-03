@@ -1,3 +1,11 @@
+<!-- report20-reconcile-15fe46b8-20261203 -->
+
+**Status: Awaiting Reviewer (source-clean at `15fe46b8`; external dependency gate `R1` + in-progress CI remain; no target feedback posted).**
+
+Rebase onto `master` (`0b4959b9`, after `#29725` merged) is clean: 18 of 19 files are byte-identical to `23161547`, and `rules/docker-platform-monitor.mk` cleanly preserves the Mellanox `/var/lock/nvidia-cpo` mount alongside master's VS-only Bazel block. `R5` is retired (`src/sonic-platform-daemons` @ `3a3c5e78` includes `#945`); `Q5` is resolved. `R1` remains an external blocking dependency gate (`src/sonic-platform-common` @ `abf04bcd` still lacks open `#790` and merged `#829`).
+
+---
+
 <!-- report-monitor-20261202-2330-20 -->
 
 ## 2026-12-03 — Current revision and evidence status
