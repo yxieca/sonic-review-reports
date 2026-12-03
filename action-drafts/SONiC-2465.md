@@ -1,3 +1,11 @@
+<!-- report87-reconcile-4778718034-20261202 -->
+
+**Status: Waiting Author Response (reconciled at unchanged HEAD `43abdd7b`; no target feedback posted).**
+
+External suggestion [4778718034](https://github.com/sonic-net/SONiC/pull/2465#discussion_r4778718034) (additional 202705 Bookworm removal inventory: `docker-ptf` Bookworm branch/patch, 27 `files/build/versions-public/` freeze files, 4 nested `dockers/docker-sonic-mgmt/files/` `sonic-slave-bookworm` copies) is verified against immutable `sonic-buildimage@c272cdd1` and recorded as additive non-blocking completeness note `N5`. Prior findings `R1`, `N1`–`N4`, and `Q1`–`Q3` remain preserved and unchanged.
+
+---
+
 <!-- report87-hourly1830-20261202 -->
 
 **Historical drafts — inactive pending current evidence reconciliation.**
