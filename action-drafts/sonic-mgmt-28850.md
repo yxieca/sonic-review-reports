@@ -1,3 +1,24 @@
+# Archived source review — target MERGED
+
+<!-- terminal-archive-report1-20261202 -->
+Target: https://github.com/sonic-net/sonic-mgmt/pull/28850 · Report: https://github.com/yxieca/sonic-review-reports/pull/1
+
+The target merged at `2026-12-03T03:06:32Z` with merge commit `7c8a62cf9e027f39166a220a3760904c0e147d38` and terminal target HEAD `a86b0c29a4cc59bbcab02ce15f1b07b57f55ac74`. No assistant-submitted target approval exists in the retained target reviews. Merged Without Our Approval records that receipt fact, not that the report was ignored. No new target action was performed during archival.
+
+## Terminal finding outcomes
+
+| ID | Outcome |
+|---|---|
+| R1 | Previously verified fixed; outcome retained. |
+| R2 | Narrowed conditional P2 remains unresolved in the review; merge is not a verified correction. |
+| R3 | Previously verified fixed; outcome retained. |
+| R4 | Conditional P2 remains unresolved in the review; no target feedback was submitted. |
+| N1 / Q1 | Nonblocking documentation/platform qualifications retained. |
+
+The completed original independent review and its dissent, approval receipt, static-source limits and historical conclusions are preserved below. Any newer target corrections and author claims not covered by the retained reviewed revision remain unverified. Target merge retires actionable follow-up without claiming source reconciliation was performed or that open findings were fixed. Temporary actions are retired; earlier readiness states and drafts below are historical, not submission instructions. No new tests, hardware qualification, target feedback, target merge or CI retry occurred during archival.
+
+## Historical drafts — not actionable
+
 # Current reader drafts: sonic-mgmt #28850
 
 Reviewed `a86b0c29a4cc59bbcab02ce15f1b07b57f55ac74`. R1/R3 fixed; R2 narrowed; distinct R4 conditional recovery gap. These are unsubmitted self-contained texts.
