@@ -1,7 +1,7 @@
 # Action Drafts — sonic-buildimage #30410
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/30410
-- **Report PR:** Pending PR creation
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/99
 - **Reviewed HEAD:** `c7c5e76489e768e38397f79e7243938f9369fa17`
 - **Source Recommendation:** REQUEST CHANGES (2 P1 blocking findings `R1`–`R2`; 1 P2 schema concern `R3`; 2 minor nits `N1`–`N2`)
 
@@ -30,7 +30,7 @@ Requesting changes on `c7c5e76489e7` — two blocking issues remain:
 3. **Flat-hash schema convention (`src/system-health/health_checker/bmc_checker.py:60-68`, `src/system-health/scripts/healthd:121-127`):** `BMC:BMC-LastUpdate` and `BMC:BMC-RefreshInterval` store non-empty strings in `SYSTEM_HEALTH_INFO` for `OK` entries, whereas all other `OK` objects store `''` (and `BmcChecker` itself treats non-empty non-meta values as `Not OK`). Consider storing these under dedicated metadata fields or excluding them from the flat object error map while keeping `show system-health` output intact.
 4. **Minor nits:** guard `if chassis is None:` before `chassis.get_bmc_if_link_status()` (`bmc_checker.py:33`), and consider re-querying `device_info.get_bmc_address()` in `check()` if `self._bmc_addr` was empty at `__init__` (`bmc_checker.py:18`).
 
-*(Static source review only; no local pytest or hardware BMC tests executed. Full review notes: Pending PR creation)*
+*(Static source review only; no local pytest or hardware BMC tests executed. Full review notes: https://github.com/yxieca/sonic-review-reports/pull/99)*
 ```
 
 ---
@@ -51,5 +51,5 @@ Completed a static source review of `c7c5e76489e7` and have two blocking questio
    - `BMC:BMC-LastUpdate` and `BMC:BMC-RefreshInterval` write non-empty strings into `SYSTEM_HEALTH_INFO` for `OK` entries (`healthd:121-127`), unlike other `OK` objects which write `''`. Would dedicated metadata fields avoid breaking Redis consumers that treat non-empty values as errors?
    - `bmc_checker.py:33` calls `chassis.get_bmc_if_link_status()` even though `chassis=None` is the default parameter; a `None` guard and retrying `device_info.get_bmc_address()` when empty at `__init__` would be safer.
 
-*(Static source review only; no local pytest or hardware BMC tests executed. Full review notes: Pending PR creation)*
+*(Static source review only; no local pytest or hardware BMC tests executed. Full review notes: https://github.com/yxieca/sonic-review-reports/pull/99)*
 ```
