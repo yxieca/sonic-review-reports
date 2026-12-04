@@ -1,7 +1,7 @@
 # Action Drafts — sonic-mgmt #29556
 
 - **Target PR:** https://github.com/sonic-net/sonic-mgmt/pull/29556
-- **Report PR:** (pending PR creation)
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/101
 - **Reviewed HEAD:** `96f3356d643e1dd16f95368b862fa97a4ca15ec0`
 - **Source Recommendation:** APPROVE (0 blocking findings; 2 optional non-blocking notes `N1`–`N2`)
 
@@ -20,7 +20,7 @@ Optional non-blocking notes (no action required to merge):
 1. `firmware_operations.py:193`: if `before_banks.get(FW_INACTIVE)` is already `"N/A"`, `allowed_inactive` is `("N/A", "N/A")` and formats as `!= expected N/A or N/A` on mismatch; deduplicating (e.g. `dict.fromkeys(allowed_inactive)`) avoids the cosmetic duplicate.
 2. `firmware_operations.py:642-647`: now that TC 6a permits an `"N/A"` inactive bank, note that unlike TC 6b it does not restore a valid image in `finally:` (fine in full suite order / module teardown, though a standalone TC 6a run can leave the inactive bank `"N/A"`).
 
-Review report: (pending PR creation) (reviewed HEAD `96f3356d643e`; static source review, no hardware tests executed by reviewer).
+Review report: https://github.com/yxieca/sonic-review-reports/pull/101 (reviewed HEAD `96f3356d643e`; static source review, no hardware tests executed by reviewer).
 ```
 
 ---
@@ -38,5 +38,5 @@ Optional non-blocking notes:
 1. `firmware_operations.py:193`: if `before_banks.get(FW_INACTIVE)` is already `"N/A"`, the failure message formats as `!= expected N/A or N/A`; deduplicating `allowed_inactive` avoids this cosmetic repetition.
 2. `firmware_operations.py:642-647`: unlike TC 6b, TC 6a does not restore a valid inactive-bank image in `finally:`, so a standalone TC 6a run on a module that invalidates the inactive bank at Complete Firmware Download will leave that bank `"N/A"` until module teardown.
 
-Review report: (pending PR creation) (reviewed HEAD `96f3356d643e`; static source review, no hardware tests executed by reviewer).
+Review report: https://github.com/yxieca/sonic-review-reports/pull/101 (reviewed HEAD `96f3356d643e`; static source review, no hardware tests executed by reviewer).
 ```
