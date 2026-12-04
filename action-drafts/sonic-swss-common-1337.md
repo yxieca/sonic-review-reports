@@ -1,7 +1,7 @@
 # Action Drafts — sonic-swss-common #1337
 
 - **Target PR:** https://github.com/sonic-net/sonic-swss-common/pull/1337
-- **Report PR:** Pending PR creation
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/100
 - **Reviewed HEAD:** `ef2f6b726f5afa6d59f0ba765ed19cc2db77c7f1`
 - **Source Recommendation:** APPROVE (0 blocking findings; 3 minor non-blocking nits/notes `N1`–`N3`)
 
@@ -20,7 +20,7 @@ Optional non-blocking notes (no action required to merge):
 2. `tests/zmq_state_ut.cpp:1025-1042`: an RAII scope guard for `unpauseWrites(db)` would avoid a 10-second teardown stall if an assertion fails while `CLIENT PAUSE 10000 WRITE` is active.
 3. `tests/zmq_state_ut.cpp:1046-1145`: optional extra coverage for unknown-op preservation, `> 1024`-key multi-batch splitting, and caller `shared_ptr` immutability after `HSET` merge.
 
-*(Static source review only; all 32 CI checks green. Full review notes: Pending PR creation)*
+*(Static source review only; all 32 CI checks green. Full review notes: https://github.com/yxieca/sonic-review-reports/pull/100)*
 ```
 
 ---
@@ -34,5 +34,5 @@ Completed a static source review of `ef2f6b726f5a` — no blocking issues found.
 2. **Test cleanup (`tests/zmq_state_ut.cpp:1025-1042`):** Wrapping `unpauseWrites(db)` in a small RAII guard avoids a 10-second `~AsyncDBUpdater()` join stall if an assertion fails during `CLIENT PAUSE 10000 WRITE`.
 3. **Optional edge-case tests (`tests/zmq_state_ut.cpp:1046-1145`):** Unknown-op preservation (`SET` followed by unknown op), multi-batch flushing (`> 1024` distinct keys), and caller `shared_ptr` immutability after `HSET` merge.
 
-*(Static source review only; all 32 CI checks green. Full review notes: Pending PR creation)*
+*(Static source review only; all 32 CI checks green. Full review notes: https://github.com/yxieca/sonic-review-reports/pull/100)*
 ```
