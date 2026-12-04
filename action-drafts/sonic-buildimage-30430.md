@@ -4,7 +4,7 @@
 
 **Needs Report Update / Coverage Incomplete for exact retained role evidence. Historical target-action drafts are inactive.** Target HEAD `15fe46b85c3748e35dba8292cb1da77e8099ed33`. The published bounded rebase/dependency conclusions at this head are preserved, and all three restricted independent roles have terminal substantive results. However, the retained per-role summary files are capped at approximately 2,000 characters, while supported session-history retrieval also truncates each final response with a display-cap marker. Complete per-pass evidence collection is not verified. This is an evidence-retention qualification, not a new code defect or a withdrawal of credited source corrections. R1 remains the previously identified external dependency gate; R5 and Q5 retain their published corrections. Original full-panel history and precise earlier canonical qualifications remain preserved.
 
-[Published bounded reconciliation](https://github.com/sonic-net/sonic-buildimage/pull/30430#pullrequestreview-6183413894). Original completed panel coverage remains retained; no new native validation or target action was performed.
+[Published bounded reconciliation](https://github.com/yxieca/sonic-review-reports/pull/20#issuecomment-7390311413). Original completed panel coverage remains retained; no new native validation or target action was performed.
 
 ## Retained prior drafts — historical, not actionable
 
