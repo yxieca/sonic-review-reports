@@ -1,3 +1,22 @@
+# Archived source review — target MERGED
+
+<!-- terminal-archive-report101-20261204 -->
+Target: https://github.com/sonic-net/sonic-mgmt/pull/29556 · Report: https://github.com/yxieca/sonic-review-reports/pull/101
+
+The target merged at `2026-12-05T02:18:23Z` with merge commit `84bbff235486d0abe68b041bea978f165dba6f64` and terminal target HEAD `96f3356d643e1dd16f95368b862fa97a4ca15ec0`. No assistant-submitted target approval is established by the retained provenance receipts. Merged Without Our Approval records that receipt fact, not that the report was ignored. No new target action was performed during archival.
+
+## Terminal finding outcomes
+
+| ID | Outcome |
+|---|---|
+| N1 | Optional duplicate diagnostic formatting note remains historical; target merge does not demonstrate a correction. |
+| N2 | Optional standalone TC 6a inactive-bank recovery note remains historical; no new native or hardware qualification claimed. |
+| Coverage | Completed two independent general passes, separate SME and coordinator grounding preserved for the unchanged terminal target head; no fresh review or tests run during archival. |
+
+The completed original independent review and its dissent, existing feedback receipts, static-source limits and historical conclusions are preserved below. Any newer target corrections and author claims not covered by the retained reviewed revision remain unverified. Target merge retires actionable follow-up without claiming source reconciliation was performed or that open findings were fixed. Temporary actions are retired; earlier readiness states and drafts below are historical, not submission instructions. No new tests, hardware qualification, target feedback, target merge or CI retry occurred during archival.
+
+## Historical drafts — not actionable
+
 # Action Drafts — sonic-mgmt #29556
 
 - **Target PR:** https://github.com/sonic-net/sonic-mgmt/pull/29556
