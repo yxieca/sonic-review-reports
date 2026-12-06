@@ -1,3 +1,35 @@
+<!-- report23-disposition-sync-20261206-0630 -->
+## Current changed-scope disposition — 2026-12-06
+
+Target: https://github.com/sonic-net/sonic-platform-common/pull/790 · HEAD `571243d28516a426370b807f1798285336f8f956` · BASE `2bd3cec87e8a862af8d54e699795e747bfb77c85` · inspected upstream master `942c7bef211d49dff1c975de9fc33b8af097a770` (includes #778).
+
+**Needs Report Update / Coverage Incomplete. Target-action drafts remain inactive.** The retained static changed-scope inspection and independent bounded read-only cross-check credit the author's first-registration sorting fix. This is not a new full panel, completed canonical-artifact recovery, or native test run.
+
+### Current issue index
+
+| ID | Current disposition |
+|---|---|
+| R4 | Retained P2, unresolved: removed NVIDIA OE page fields remain reachable through inherited power/loopback APIs; unsupported-result guards remain needed. The narrow sorting delta does not change this scope. |
+| R5 (refines Q3) | Retained P1 merge-integration blocker: composing the target's unchanged ELS mirror-page override with master containing #778 adjusts a sub128 offset twice and raises `ValueError`. This is a composition issue, not a failure reproduced on the isolated PR head. |
+| N5 | **Resolved in `571243d2`: first registration now sorts field contributions by offset before constructing the group.** The earlier nonblocking lane-status ordering concern is no longer an open correction request. A missing dedicated regression test is an optional follow-up, not a new blocker. |
+| Q7 | Prior new-lock-file mode0600 correction retained; existing-file permission migration remains unverified and nonblocking. |
+| R1/R2/R3; Q1/Q2/Q4/Q5/Q8; N1/N2/N3/N4 | Earlier corrections and qualifications preserved in dated history; no new disposition asserted. |
+| Coverage | Earlier general lenses2/3 and SME finals remain display-capped; historical canonical-artifact qualifications remain. This bounded cross-check does not repair or clear those gaps. |
+
+### Correction credit and discussion reconciliation
+
+**N5 resolved:** [`CmisPage.register_fields()` at this head](https://github.com/sonic-net/sonic-platform-common/blob/571243d28516a426370b807f1798285336f8f956/sonic_platform_base/sonic_xcvr/mem_maps/public/cmis/pages/page.py#L64-L85) sorts first-registration contributions by `get_offset()`, matching the existing merge-path ordering and the smallest-offset-first group invariant. This credits [the author's fix reply](https://github.com/sonic-net/sonic-platform-common/pull/790#discussion_r4816870020) to [the original N5 discussion](https://github.com/sonic-net/sonic-platform-common/pull/790#discussion_r4806104781). No newly introduced defect was identified in that narrow delta; no dedicated regression test was added or executed.
+
+**R5 remains:** The delta leaves [`NvidiaCpoElsB0MirrorPage.getaddr()`](https://github.com/sonic-net/sonic-platform-common/blob/571243d28516a426370b807f1798285336f8f956/sonic_platform_base/sonic_xcvr/mem_maps/nvidia/cpo_els.py#L70-L82) unchanged. The retained integration assessment against master containing #778 therefore remains unresolved. [The existing external discussion](https://github.com/sonic-net/sonic-platform-common/pull/790#pullrequestreview-6197001857) already raises it; its former formal approval is now dismissed, not a current approval receipt. No duplicate target feedback is needed for N5 or R5.
+
+**Scanner annotation:** [CodeQL inline4816874748](https://github.com/sonic-net/sonic-platform-common/pull/790#discussion_r4816874748) refers to `assert result is 'OK'` in the merged `tests/sonic_xcvr/test_cmis.py`. Retained merge-tree grounding identifies that line as pre-existing on inspected master, not introduced by this PR. It is not a new PR finding or a fresh CI/test result.
+
+[Report discussion](https://github.com/yxieca/sonic-review-reports/pull/23) · [Named status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-platform-common-790.html).
+
+No target comment/review, approval, merge, native tests or CI retries were performed. Earlier assessments below are preserved history, not competing current recommendations.
+
+## Preserved earlier assessments and drafts — historical, inactive
+
 <!-- report23-grounded-integration-20261204 -->
 ## Current grounded integration disposition — 2026-12-04
 
