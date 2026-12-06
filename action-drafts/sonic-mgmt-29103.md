@@ -1,5 +1,7 @@
 # Human-operated target drafts
 
+> 2026-12-06: Questions were posted as a plain target comment (no formal verdict): https://github.com/sonic-net/sonic-mgmt/pull/29103#issuecomment-7467063683. Waiting Author Response; R1–R3 remain unresolved. Do not repost the same feedback. Drafts below are retained for history/reference, not a pending decision.
+
 Target: https://github.com/sonic-net/sonic-mgmt/pull/29103
 Reviewed HEAD: `345363d6911c8d73e775d791a7fec88dbc7bdd92`
 Report: https://github.com/yxieca/sonic-review-reports/pull/85
