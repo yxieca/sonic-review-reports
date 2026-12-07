@@ -1,3 +1,15 @@
+# Inactive historical drafts — revision changed
+
+<!-- changed-target-29719-be8fac0499c5 -->
+Target: https://github.com/sonic-net/sonic-mgmt/pull/29719
+Report: https://github.com/yxieca/sonic-review-reports/pull/104
+Current target: `be8fac0499c5c6688e5742d2677240ece4d05508`
+Previously reviewed: `4b8c39abc5f24df98bd5aad6ee64bcf5cb4c7a1f`
+
+**Do not submit these historical drafts.** Current changed-scope coverage is incomplete. Original source coverage and all hardware/metadata gates remain preserved; author-fix claims are not verification. No current approval or comment draft is active.
+
+<details><summary>Historical drafts at the prior reviewed revision (inactive)</summary>
+
 # Human-operated target drafts
 
 Target: https://github.com/sonic-net/sonic-mgmt/pull/29719
@@ -31,3 +43,6 @@ Static source review of `4b8c39abc5f2` looks clean — approving the source impl
 - Optional nits: guard `psutil.Process(worker.pid)` / `root.suspend()` inside `try ... finally: worker.join(timeout=10)` (`bmc_utils.py:113-116`), add a comment on `unit_test_bmcctld_startup.py:275` (`except psutil.NoSuchProcess: pass`), and update the stale `os.killpg` assertion at line 305.
 
 Static source review only; no reviewer pytest or hardware BMC execution performed. Reviewed HEAD: `4b8c39abc5f24df98bd5aad6ee64bcf5cb4c7a1f`. Detailed report: https://github.com/yxieca/sonic-review-reports/pull/104
+
+
+</details>
