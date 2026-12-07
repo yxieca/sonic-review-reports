@@ -1,5 +1,7 @@
 # Editable target feedback drafts: sonic-net/sonic-mgmt #28936
 
+> 2026-12-06: Questions were posted as a plain target comment (no formal verdict): https://github.com/sonic-net/sonic-mgmt/pull/28936#issuecomment-7467112345. Waiting Author Response; R1–R2 remain unresolved. Do not repost the same feedback. Drafts below are retained for history/reference, not a pending decision.
+
 - **Target PR:** https://github.com/sonic-net/sonic-mgmt/pull/28936
 - **Reviewed HEAD:** `1f23c3c8906dbe109074ba7e104e19e6c57d5287`
 - **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/92
