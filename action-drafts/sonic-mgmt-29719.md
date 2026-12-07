@@ -2,7 +2,7 @@
 
 Target: https://github.com/sonic-net/sonic-mgmt/pull/29719
 Reviewed HEAD: `4b8c39abc5f24df98bd5aad6ee64bcf5cb4c7a1f`
-Report: TBD
+Report: https://github.com/yxieca/sonic-review-reports/pull/104
 
 ## Comment without approval
 
@@ -17,7 +17,7 @@ Before approval, two readiness/metadata items and a few minor nits to clarify:
    - `tests/common/unit_tests/unit_test_bmcctld_startup.py:18, 275, 305` & `README.md`: Add a short comment on `except psutil.NoSuchProcess: pass` (line 275, CodeQL `#4821520303`), replace the stale `os.killpg` assertion (line 305) with `_cancel_psu_command_tree`, and note that `psutil` is imported unconditionally at collection time (or import lazily).
    - Also worth responding to `@sdszhang`'s suggestion on a per-SKU handler map (`PSU_POWER_CYCLE_HANDLERS`) for future multi-vendor extensibility.
 
-Static source review only; no reviewer pytest or hardware BMC execution performed. Reviewed HEAD: `4b8c39abc5f24df98bd5aad6ee64bcf5cb4c7a1f`. Detailed report: TBD
+Static source review only; no reviewer pytest or hardware BMC execution performed. Reviewed HEAD: `4b8c39abc5f24df98bd5aad6ee64bcf5cb4c7a1f`. Detailed report: https://github.com/yxieca/sonic-review-reports/pull/104
 
 ## Approve with comment
 
@@ -30,4 +30,4 @@ Static source review of `4b8c39abc5f2` looks clean — approving the source impl
 - Physical no-PDU `Arista-7060XE7-64PRS` validation of `test_bmcctld_power_on_delay` and reconciliation of the contradictory `202608` backport/tested checkboxes remain outstanding before merge/backport.
 - Optional nits: guard `psutil.Process(worker.pid)` / `root.suspend()` inside `try ... finally: worker.join(timeout=10)` (`bmc_utils.py:113-116`), add a comment on `unit_test_bmcctld_startup.py:275` (`except psutil.NoSuchProcess: pass`), and update the stale `os.killpg` assertion at line 305.
 
-Static source review only; no reviewer pytest or hardware BMC execution performed. Reviewed HEAD: `4b8c39abc5f24df98bd5aad6ee64bcf5cb4c7a1f`. Detailed report: TBD
+Static source review only; no reviewer pytest or hardware BMC execution performed. Reviewed HEAD: `4b8c39abc5f24df98bd5aad6ee64bcf5cb4c7a1f`. Detailed report: https://github.com/yxieca/sonic-review-reports/pull/104
