@@ -1,3 +1,24 @@
+# Archived source review — target MERGED
+
+<!-- terminal-archive-report94-20261207 -->
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31120 · Report: https://github.com/yxieca/sonic-review-reports/pull/94
+
+The target merged at `2026-12-07T17:33:02Z` with merge commit `755a3f3fa556896240b3580d38cc3309892acd88` and terminal target HEAD `5d079102d7ee63983b210eb551529e5d5a2a5450`. No assistant-submitted target approval is established by the retained provenance receipts. Merged Without Our Approval records that receipt fact, not that the report was ignored. No new target action was performed during archival.
+
+## Terminal finding outcomes
+
+| ID | Outcome |
+|---|---|
+| N1 | Package-test discovery note retained as nonblocking history; merge does not demonstrate test collection was changed. |
+| N2 | Stale test-count description note retained as history; merge does not establish correction. |
+| N3 | Malformed-input/CRC diagnostic behavior remains a nonblocking clarification, not a confirmed defect. |
+| N4 | Requested 202608 backport qualification and conflict remain separate from this master merge; no release qualification claimed. |
+| Coverage | Completed three independent general source passes, separate SME and coordinator grounding preserved at unchanged terminal target head; no fresh review/tests during archival. |
+
+The completed original independent review and its dissent, existing feedback receipts, static-source limits and historical conclusions are preserved below. Any newer target corrections and author claims not covered by the retained reviewed revision remain unverified. Target merge retires actionable follow-up without claiming source reconciliation was performed or that open findings were fixed. Temporary actions are retired; earlier readiness states and drafts below are historical, not submission instructions. No new tests, hardware qualification, target feedback, target merge or CI retry occurred during archival.
+
+## Historical drafts — not actionable
+
 # Action drafts: sonic-net/sonic-buildimage #31120
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/31120
