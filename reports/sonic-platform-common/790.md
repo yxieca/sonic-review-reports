@@ -1,3 +1,16 @@
+<!-- report23-stale-revision-20261206-2330 -->
+## Current revision and coverage warning — 2026-12-07 UTC
+
+Target: https://github.com/sonic-net/sonic-platform-common/pull/790 · current HEAD `a4b63ac8dcbe71c4e22be6377ba93a3925209aba` · current BASE `942c7bef211d49dff1c975de9fc33b8af097a770`.
+
+**Needs Report Update / Coverage Incomplete — target actions inactive.** Both head and base have changed since the preceding bounded assessment at `571243d28516a426370b807f1798285336f8f956`. Earlier findings, correction credits and integration assumptions below are retained as historical evidence, not current-head verdicts. In particular, the prior R4/R5 dispositions have not been independently requalified at this revision. N5's prior correction credit remains historical; no regression is inferred from this update.
+
+The new scanner annotations ([super() argument](https://github.com/sonic-net/sonic-platform-common/pull/790#discussion_r4821918665), [pages attribute](https://github.com/sonic-net/sonic-platform-common/pull/790#discussion_r4821918701)) are inputs requiring source grounding, not confirmed new review findings. Previous canonical-artifact collection limitations remain; no full-review completion, approval or new test execution is asserted. Do not submit historical target-facing drafts.
+
+[Read the report discussion](https://github.com/yxieca/sonic-review-reports/pull/23) · [Named status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-platform-common-790.html).
+
+## Preserved prior assessments and drafts — historical, inactive
+
 <!-- report23-disposition-sync-20261206-0630 -->
 ## Current changed-scope disposition — 2026-12-06
 
