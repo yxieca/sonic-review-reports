@@ -1,3 +1,35 @@
+<!-- report23-qualified-reconciliation-20261207-0030 -->
+## Current bounded source reconciliation — 2026-12-07 UTC
+
+Target: https://github.com/sonic-net/sonic-platform-common/pull/790 · HEAD `a4b63ac8dcbe71c4e22be6377ba93a3925209aba` · BASE `942c7bef211d49dff1c975de9fc33b8af097a770`.
+
+**Needs Report Update / Coverage Incomplete — target actions inactive.** The author's rebase and redundant-offset removal are credited below by bounded coordinator source inspection. The necessary independent changed-scope cross-check has not completed; earlier canonical per-pass artifact gaps remain. This is not a full-panel completion, approval or native test result.
+
+### Current issue index and qualification
+
+| ID | Current disposition |
+|---|---|
+| R4 | Retained unresolved P2 concern: removed NVIDIA OE page fields remain reachable through inherited power/loopback APIs. The ELS-only delta does not address this; current independent qualification remains pending. |
+| R5 (refines Q3) | **Coordinator-grounded correction credited; independent confirmation pending.** The rebased base already supplies the lower-memory offset shift; removing the redundant subclass eliminates the previously identified double shift in the inspected source. Do not treat the old pre-rebase P1 composition failure as reproduced on this head, or this bounded assessment as final full-coverage clearance. |
+| N5 | Prior resolved sorting correction preserved identically in rebased commit `32063fbb9c`; no regression identified in this delta. |
+| Q7 | New-lock-file mode0600 correction preserved; existing-file permission migration remains unverified and nonblocking. |
+| R1/R2/R3; Q1/Q2/Q4/Q5/Q8; N1/N2/N3/N4 | Earlier corrections and qualifications preserved in dated history; no new disposition asserted. |
+| Coverage | Independent read-only cross-check of this rebase/offset delta is missing. Prior full canonical-artifact collection limitations remain; no completed roles were rerun. |
+
+### Source evidence and correction credit
+
+The 33 previous code patches rebase unchanged onto `942c7bef211d49dff1c975de9fc33b8af097a770` (apart from sign-off metadata); the additional commit is [`a4b63ac8`](https://github.com/sonic-net/sonic-platform-common/commit/a4b63ac8dcbe71c4e22be6377ba93a3925209aba). Its post-rebase code delta is one file, +1/-17: it removes `NvidiaCpoElsB0MirrorPage` and registers [`CmisAdministrativeLowerPage(codes, page=NVIDIA_ELS_MODULE_STATUS_PAGE)` directly](https://github.com/sonic-net/sonic-platform-common/blob/a4b63ac8dcbe71c4e22be6377ba93a3925209aba/sonic_platform_base/sonic_xcvr/mem_maps/nvidia/cpo_els.py#L132-L156). The inspected base's [`getaddr()`](https://github.com/sonic-net/sonic-platform-common/blob/942c7bef211d49dff1c975de9fc33b8af097a770/sonic_platform_base/sonic_xcvr/mem_maps/public/cmis/pages/page00_lower.py#L135-L145) already shifts a remapped lower page by128 once. The removed override previously applied that shift a second time. No remaining reference to the removed subclass was found. This supports the author's fix claim and updates the historical [R5 integration discussion](https://github.com/sonic-net/sonic-platform-common/pull/790#pullrequestreview-6197001857), subject to independent confirmation.
+
+The scanner annotations on [`super()`](https://github.com/sonic-net/sonic-platform-common/pull/790#discussion_r4821918665) and [`self.pages`](https://github.com/sonic-net/sonic-platform-common/pull/790#discussion_r4821918701) are not adopted as new findings: the source explicitly documents bypassing the flat-map initializer to avoid registering default page00h, and the invoked `XcvrMemMap.__init__` initializes `codes` and `_fields`, not `pages`. This is bounded source grounding, not a scanner execution or test result.
+
+### Remaining review gate
+
+The supported restricted independent-review admission path is unavailable in this run. No unconstrained replacement was used. The required independent changed-scope cross-check and prior canonical-artifact gaps remain open, so target-facing drafts remain disabled and the report must not be used for approval. R4 remains retained; no target feedback was submitted and no deferral was accepted.
+
+[Report discussion](https://github.com/yxieca/sonic-review-reports/pull/23) · [Named status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-platform-common-790.html).
+
+## Preserved prior assessments and drafts — historical, inactive
+
 <!-- report23-stale-revision-20261206-2330 -->
 ## Current revision and coverage warning — 2026-12-07 UTC
 
