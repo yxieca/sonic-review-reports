@@ -1,3 +1,7 @@
+# Historical drafts — INACTIVE
+
+CURRENT REVISION NOT YET QUALIFIED: target advanced from ad1cab6671165f0116c25b607cec16517ea752d7 to 84bcab7f8284c59f140c5cfbb4f958a99b2c6d38. The retained report and drafts below describe the previous revision, not a current blocking verdict. R1/N1 history and submitted questions https://github.com/sonic-net/sonic-mgmt/pull/29421#issuecomment-7466994250 are preserved. Do not copy or repost historical feedback. Current source coverage is incomplete.
+
 # Human-operated target drafts
 
 > 2026-12-06: Questions were posted as a plain target comment (no formal verdict): https://github.com/sonic-net/sonic-mgmt/pull/29421#issuecomment-7466994250. Waiting Author Response; R1 (P1) remain unresolved. Do not repost the same feedback. Drafts below are retained for history/reference, not a pending decision.
