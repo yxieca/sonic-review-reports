@@ -1,6 +1,6 @@
 # Target feedback drafts — sonic-buildimage #31193
 
-Report PR: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-buildimage-31193
+Report PR: https://github.com/yxieca/sonic-review-reports/pull/108
 Reviewed HEAD: `a8c0d65d8aca443f23d3960dedd2ad86839a212a`
 
 Freshness warning: recheck target revision/discussion before submission. No action submitted by preparing these drafts.
@@ -16,7 +16,7 @@ Two optional wording improvements (not approval conditions):
 
 Runtime consumption/CLI/template prerequisites remain separately coordinated in buildimage #31194 and utilities #5132; this schema alone does not establish all daemon implementations are available. Static source review only: no reviewer-executed native tests, YANG/XPath evaluator, build, DUT/hardware operations or CI retries. Author validation remains attributed rather than independently reproduced.
 
-Reviewed HEAD: `a8c0d65d8aca443f23d3960dedd2ad86839a212a`. Detailed report: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-buildimage-31193
+Reviewed HEAD: `a8c0d65d8aca443f23d3960dedd2ad86839a212a`. Detailed report: https://github.com/yxieca/sonic-review-reports/pull/108
 
 ## Approve with comment
 
@@ -29,6 +29,6 @@ Two optional wording improvements (not approval conditions):
 
 Runtime consumption/CLI/template prerequisites remain separately coordinated in buildimage #31194 and utilities #5132; this schema alone does not establish all daemon implementations are available. Static source review only: no reviewer-executed native tests, YANG/XPath evaluator, build, DUT/hardware operations or CI retries. Author validation remains attributed rather than independently reproduced.
 
-Reviewed HEAD: `a8c0d65d8aca443f23d3960dedd2ad86839a212a`. Detailed report: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-buildimage-31193
+Reviewed HEAD: `a8c0d65d8aca443f23d3960dedd2ad86839a212a`. Detailed report: https://github.com/yxieca/sonic-review-reports/pull/108
 
 Approved from a schema-source perspective; integration and repository landing gates remain separate.
