@@ -2,7 +2,7 @@
 
 Target: https://github.com/sonic-net/sonic-buildimage/pull/30876
 Reviewed HEAD: `623b3a5ad0ffe15576fcdf8042799892e8035712`
-Report: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-buildimage-30876
+Report: https://github.com/yxieca/sonic-review-reports/pull/106
 
 Recheck freshness and existing discussion. No target action was submitted by publication.
 
@@ -14,7 +14,7 @@ Optional N1, comment precision only: at https://github.com/sonic-net/sonic-build
 
 Static source review only; no native tests, Redis/BMC execution, builds or CI retries were performed. Author-reported202608 hardware checks were not independently reproduced; exact-image/master/backport-tracking evidence remains separate from source acceptance.
 
-Reviewed HEAD: `623b3a5ad0ffe15576fcdf8042799892e8035712`. Report: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-buildimage-30876
+Reviewed HEAD: `623b3a5ad0ffe15576fcdf8042799892e8035712`. Report: https://github.com/yxieca/sonic-review-reports/pull/106
 
 ## Approve with comment
 
@@ -26,6 +26,6 @@ Optional N1, comment precision only: at https://github.com/sonic-net/sonic-build
 
 Static source review only; no native tests, Redis/BMC execution, builds or CI retries were performed. Author-reported202608 hardware checks were not independently reproduced; exact-image/master/backport-tracking evidence remains separate from source acceptance.
 
-Reviewed HEAD: `623b3a5ad0ffe15576fcdf8042799892e8035712`. Report: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-buildimage-30876
+Reviewed HEAD: `623b3a5ad0ffe15576fcdf8042799892e8035712`. Report: https://github.com/yxieca/sonic-review-reports/pull/106
 
 Qualified approval, repository checks and release/backport validation remain independent gates.
