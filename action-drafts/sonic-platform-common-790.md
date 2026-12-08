@@ -1,3 +1,12 @@
+<!-- report23-discussion-20261208-1430 -->
+## Current external discussion — 2026-12-08 UTC
+
+**Needs Report Update / Coverage Incomplete remains controlling; target-action drafts remain inactive.** A [substantive external current-head approval](https://github.com/sonic-net/sonic-platform-common/pull/790#pullrequestreview-6250497642) now independently *reports* successful bank-0–3 address comparison and regression checks at `a4b63ac8dcbe71c4e22be6377ba93a3925209aba`. The [inline reply](https://github.com/sonic-net/sonic-platform-common/pull/790#discussion_r4848543515) credits the byte-128/page-11h correction. This corroborates the existing R5 correction credit as external evidence; it does not supply the missing assigned independent changed-scope pass or canonical original-role artifacts, and does not resolve retained R4.
+
+The review reports 2312 platform-common tests, 504 xcvrd tests and 3523 Azure tests; all remain attributed, not reviewer-executed. It says the page-B0h nit and existing API question can follow separately and retains before-merge documentation work (HLD section 7.4.5, DOM polling and SN6810-LD description steps). That external acceptance does not silently defer this report's other unresolved concerns. The [latest qualified-approval bot receipt](https://github.com/sonic-net/sonic-platform-common/pull/790#issuecomment-7533052411) remains 0 of 38 files; source correction, approval coverage and merge readiness are distinct.
+
+R4 remains retained unresolved; R5 remains coordinator-grounded correction credited with external corroboration and assigned independent confirmation pending. N5/Q7 and all prior issue histories are preserved. No new source-review completion, target feedback, native test or merge is claimed. Existing parked ownership and missing-only recovery obligations remain intact.
+
 <!-- report23-external-approval-6240656760 -->
 ## External discussion update — 2026-12-08 UTC
 
