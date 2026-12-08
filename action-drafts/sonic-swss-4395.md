@@ -1,3 +1,11 @@
+<!-- report96-bounded-e8e70856-20261208 -->
+
+# Current report status — incomplete changed-scope coverage
+
+Current target HEAD: `e8e70856e8d0c3f4a373506579a7a7efdeae5640`. Report PR: https://github.com/yxieca/sonic-review-reports/pull/96. **Needs Report Update / Coverage Incomplete; target-action drafts inactive.** The dated current issue table below credits verified local corrections without accepting unresolved integration contracts or clearing incomplete independent coverage. Earlier tables, recommendations and drafts are preserved as historical reasoning only. No target feedback or native validation was performed.
+
+## Historical inactive drafts
+
 <!-- monitor-disposition-sync-20261204-0930-report96 -->
 ## Current coverage-qualified disposition — 2026-12-04
 
