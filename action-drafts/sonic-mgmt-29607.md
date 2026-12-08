@@ -1,6 +1,6 @@
 # Feedback drafts — sonic-mgmt #29607
 
-Report: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-mgmt-29607
+Report: https://github.com/yxieca/sonic-review-reports/pull/115
 Reviewed HEAD: `16d2ece2898b2a38616ecbe7902110f55e5d6057`
 
 Freshness warning: recheck target revision/discussion and submission gates. Preparing a draft submits nothing.
@@ -13,7 +13,7 @@ Source review of the new PMON_DAEMON CLI/GCU test at `16d2ece2898b2a38616ecbe790
 
 Evidence limits: static source review only; no native tests/imports/builds, regex evaluator, DUT/container/service/hardware actions or CI retries were performed. Author KVM/mutation results are attributed, not independently reproduced. Cleanup restores configuration and restarts PMON, which applies any previously pending choice; it does not recreate an unapplied runtime/config split. Empty reporting can still take the legacy/unsupported skip path; no supported-platform failure is asserted. Companion image integration and actual process/physical qualification remain separate.
 
-Reviewed HEAD: `16d2ece2898b2a38616ecbe7902110f55e5d6057`. Detailed report: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-mgmt-29607
+Reviewed HEAD: `16d2ece2898b2a38616ecbe7902110f55e5d6057`. Detailed report: https://github.com/yxieca/sonic-review-reports/pull/115
 
 ## Approve with comment
 
@@ -23,6 +23,6 @@ Source review of the new PMON_DAEMON CLI/GCU test at `16d2ece2898b2a38616ecbe790
 
 Evidence limits: static source review only; no native tests/imports/builds, regex evaluator, DUT/container/service/hardware actions or CI retries were performed. Author KVM/mutation results are attributed, not independently reproduced. Cleanup restores configuration and restarts PMON, which applies any previously pending choice; it does not recreate an unapplied runtime/config split. Empty reporting can still take the legacy/unsupported skip path; no supported-platform failure is asserted. Companion image integration and actual process/physical qualification remain separate.
 
-Reviewed HEAD: `16d2ece2898b2a38616ecbe7902110f55e5d6057`. Detailed report: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-mgmt-29607
+Reviewed HEAD: `16d2ece2898b2a38616ecbe7902110f55e5d6057`. Detailed report: https://github.com/yxieca/sonic-review-reports/pull/115
 
 Approved from the inspected test-source perspective, with the validation and integration limits above.
