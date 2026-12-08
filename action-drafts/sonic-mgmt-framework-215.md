@@ -1,0 +1,24 @@
+# Feedback drafts — sonic-mgmt-framework #215
+
+Report: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-mgmt-framework-215-20261208
+Reviewed HEAD: `18be8a668552b63b47c4d9a111570cfdc6f0bf95`
+
+Freshness warning: verify current target revision and discussion before any submission.
+
+## Comment without approval
+
+Static source review at `18be8a668552b63b47c4d9a111570cfdc6f0bf95` found no introduced blocking defect. The merge-group result requires the reused native Bazel workflow to succeed, preserving existing source/test/consumer/runtime/debugger/TAR checks. Azure maps the queue companion-repository ref to master and acknowledges queue refs without legacy builds; Semgrep is intentionally skipped on queue events, not claimed executed. Administrator setup and a first combined-SHA queue pilot remain separate deployment prerequisites.
+
+Optional documentation nit, not an approval condition: the new `README.md` Merge queue CI rollout section (https://github.com/sonic-net/sonic-mgmt-framework/blob/18be8a668552b63b47c4d9a111570cfdc6f0bf95/README.md#L96-L129) omits the PR description’s “Queue-ref ruleset prerequisite” for broad ruleset27604305. Consider carrying over the exclusion of temporary `refs/heads/gh-readonly-queue/master/**` refs from unrelated development/ref-lifecycle rulesets, or confirmation of sufficient queue-service bypass, while preserving master PR protections. Readers following only the README otherwise miss that already acknowledged activation check. No live settings change or merge action is requested by this review.
+
+Reviewed HEAD: `18be8a668552b63b47c4d9a111570cfdc6f0bf95`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-mgmt-framework-215-20261208
+
+## Approve with comment
+
+Static source review at `18be8a668552b63b47c4d9a111570cfdc6f0bf95` found no introduced blocking defect. The merge-group result requires the reused native Bazel workflow to succeed, preserving existing source/test/consumer/runtime/debugger/TAR checks. Azure maps the queue companion-repository ref to master and acknowledges queue refs without legacy builds; Semgrep is intentionally skipped on queue events, not claimed executed. Administrator setup and a first combined-SHA queue pilot remain separate deployment prerequisites.
+
+Optional documentation nit, not an approval condition: the new `README.md` Merge queue CI rollout section (https://github.com/sonic-net/sonic-mgmt-framework/blob/18be8a668552b63b47c4d9a111570cfdc6f0bf95/README.md#L96-L129) omits the PR description’s “Queue-ref ruleset prerequisite” for broad ruleset27604305. Consider carrying over the exclusion of temporary `refs/heads/gh-readonly-queue/master/**` refs from unrelated development/ref-lifecycle rulesets, or confirmation of sufficient queue-service bypass, while preserving master PR protections. Readers following only the README otherwise miss that already acknowledged activation check. No live settings change or merge action is requested by this review.
+
+Reviewed HEAD: `18be8a668552b63b47c4d9a111570cfdc6f0bf95`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-mgmt-framework-215-20261208
+
+Source changes are acceptable within the stated scope; deployment qualification and repository merge authority remain separate.
