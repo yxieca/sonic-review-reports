@@ -1,3 +1,12 @@
+<!-- decision7506533668-receipt -->
+
+## Current target submission status — 2026-12-08
+
+The prepared source approval was submitted once at `ee92d6a3d289183bae46854a419a4bbb31ee1af2`: [verified target approval](https://github.com/sonic-net/sonic-mgmt/pull/28507#pullrequestreview-6235041852). **Waiting CI.** Current non-green checks: Azure.sonic-mgmt (Test impacted-area-kvmtest-t0-csonic by Elastictest [OPTIONAL]). Formal source approval is separate from those CI/readiness gates. Optional source notes remain nonblocking. Earlier source/publication gate statements below are historical snapshots, not instructions to repeat feedback. No target merge was performed.
+
+
+**Historical prepared draft — approval already submitted; do not repeat it.**
+
 # Human-operated target feedback drafts
 
 ## Comment without approval
