@@ -1,3 +1,7 @@
+<!-- coverage-gate-report112-20261208 -->
+
+> **Coverage incomplete — actions inactive.** The existing single-model source assessment below is preserved, not a completed independent multi-model review. Report-repository monitoring now owns lifecycle maintenance; the earlier pending-handoff text is historical. Required independent general/SME coverage and coordinator reconciliation remain outstanding. This report is **Needs Report Update**, not awaiting a reader decision. Source drafts are retained for history only; no hosted action page is deployed and no target feedback is authorized by this maintenance update.
+
 # Editable feedback: sonic-mgmt #25287
 
 **Target:** https://github.com/sonic-net/sonic-mgmt/pull/25287  
