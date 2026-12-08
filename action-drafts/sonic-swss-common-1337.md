@@ -1,3 +1,12 @@
+<!-- decision7506508169-receipt -->
+
+## Current target submission status — 2026-12-08
+
+The prepared source approval was submitted once at `ef2f6b726f5afa6d59f0ba765ed19cc2db77c7f1`: [verified target approval](https://github.com/sonic-net/sonic-swss-common/pull/1337#pullrequestreview-6235044354). **Waiting External Review.** Qualified approval coverage is 0/3 in the latest repository bot receipt (https://github.com/sonic-net/sonic-swss-common/pull/1337#issuecomment-7507551300); required CI is green. Formal approval alone does not satisfy that mapped-review gate. Optional source notes remain nonblocking. Earlier source/publication gate statements below are historical snapshots, not instructions to repeat feedback. No target merge was performed.
+
+
+**Historical prepared draft — approval already submitted; do not repeat it.**
+
 # Action Drafts — sonic-swss-common #1337
 
 - **Target PR:** https://github.com/sonic-net/sonic-swss-common/pull/1337
