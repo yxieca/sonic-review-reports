@@ -1,3 +1,11 @@
+> Historical drafts: prior questions already submitted; do not repeat feedback. Latest attributed validation evidence below does not change issue dispositions.
+
+## 2026-12-08 — additional author-reported branch evidence
+
+At unchanged target HEAD `c7c5e76489e768e38397f79e7243938f9369fa17`, the [target description](https://github.com/sonic-net/sonic-buildimage/pull/30410) now includes a **202605** Switch-Host `SYSTEM_HEALTH_INFO` sample with `summary: OK`, BMC component rows, and freshness-display metadata, alongside the retained 202608 sample. The [branch-label notice](https://github.com/sonic-net/sonic-buildimage/pull/30410#issuecomment-7512088020) records Tested/Request for 202605 Branch labels. These are author-supplied output and bot metadata, not independently executed or revision/image-pinned branch qualification; no exact tested image version is supplied in the added 202605 section.
+
+This healthy snapshot does not exercise BMC producer failure, stale-data expiry/recovery, constructor-time Redis timeout, or prerequisite propagation. It therefore does not close R1/R2, accept the proposed R2 deferral, or resolve R3's distinct metadata-schema concern. The prior questions were already submitted and must not be repeated. **Waiting Author Response** remains the current finding-disposition gate. Original completed source coverage and the later intake's separate additional-general obligation remain unchanged; no new source pass, native test, target feedback, backport or CI retry is claimed.
+
 # Action Drafts — sonic-buildimage #30410
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/30410
