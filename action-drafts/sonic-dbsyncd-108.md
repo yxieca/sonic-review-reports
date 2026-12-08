@@ -1,6 +1,6 @@
 # Feedback drafts — sonic-dbsyncd #108
 
-Report: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-dbsyncd-108-20261208
+Report: https://github.com/yxieca/sonic-review-reports/pull/119
 Reviewed HEAD: `19d177218d4e4d5ce46dbe51cc1d88f15a5a54a0`
 
 Freshness warning: verify current target revision and discussion before any submission.
@@ -15,7 +15,7 @@ The existing shared-SHA concerns remain applicable to the reviewed source; pleas
 
 The documented separately trusted reporter and administrator-activation holds remain in force. No new feedback is needed while those existing threads await the author.
 
-Reviewed HEAD: `19d177218d4e4d5ce46dbe51cc1d88f15a5a54a0`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-dbsyncd-108-20261208
+Reviewed HEAD: `19d177218d4e4d5ce46dbe51cc1d88f15a5a54a0`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/pull/119
 
 ## Request changes with comments
 
@@ -27,6 +27,6 @@ The existing shared-SHA concerns remain applicable to the reviewed source; pleas
 
 The documented separately trusted reporter and administrator-activation holds remain in force. No new feedback is needed while those existing threads await the author.
 
-Reviewed HEAD: `19d177218d4e4d5ce46dbe51cc1d88f15a5a54a0`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-dbsyncd-108-20261208
+Reviewed HEAD: `19d177218d4e4d5ce46dbe51cc1d88f15a5a54a0`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/pull/119
 
 Changes are requested for the unresolved policy conditions described above; repository settings and merge authority remain separate.
