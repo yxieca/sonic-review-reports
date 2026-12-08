@@ -2,7 +2,7 @@
 
 Target: https://github.com/sonic-net/sonic-buildimage/pull/31203
 Reviewed HEAD: `dda4718bdc27ba1f5863614d49c284f16170ebeb`
-Report: PENDING_REPORT_URL
+Report: https://github.com/yxieca/sonic-review-reports/pull/139
 Updated: 2026-12-08
 
 ## Approve (`#approve`)
@@ -16,7 +16,7 @@ Looks good — clean, minimal Aspeed-only fix:
 
 *(Nonblocking note: built-image verification output is already requested in `#6124738279`, and pre-existing `os.path.exists()` symlink handling in `mask_services_in_filesystem()` can be hardened separately if needed.)*
 
-Detailed review report: PENDING_REPORT_URL
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/139
 ```
 
 ## Comment without approval (`#comment`)
@@ -30,5 +30,5 @@ Optional nonblocking notes:
 - Built-image verification of `systemctl is-enabled smartmontools` and `show system-health sysready-status` (already requested in `#6124738279`) will close the minor gap between runtime `systemctl disable/mask` and `mask_services_in_filesystem()`.
 - Pre-existing `os.path.exists(mask_file)` in `aspeed_bmc_filter_services.py:193-208` could be hardened to `os.path.lexists()` in a separate follow-up (does not affect `smartmontools.service`).
 
-Detailed review report: PENDING_REPORT_URL
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/139
 ```
