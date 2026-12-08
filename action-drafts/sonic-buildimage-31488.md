@@ -1,3 +1,11 @@
+> Current status: Needs Report Update. Earlier drafts are historical, not instructions to repeat feedback. See the latest report discussion below.
+
+## 2026-12-08 — author response, unpublished follow-up
+
+At unchanged target HEAD `4ee9ca60115f00f0891d1d0b09d0ab9912e180f7`, the [author response](https://github.com/sonic-net/sonic-buildimage/pull/31488#issuecomment-7510537910) accepts the bitarray producer and documentation concerns and links the proposed source-built producer release [sonic-bazel-registry #57](https://github.com/sonic-net/sonic-bazel-registry/pull/57). The author reports local producer/lock controls and upstream tests, and explicitly says the buildimage follow-up is not published pending registry review/publication. These are attributed author claims, not validation performed or independently qualified by this report.
+
+**R1 remains open at the published HEAD; N1 remains open pending a published documentation correction.** No unpublished candidate is treated as reviewed, no fix is credited as landed, and the dependency is not treated as merged. Required compliant general coverage, exact BASE provenance and full-source/lockfile reconciliation remain incomplete under the original review owner. The current action remains **Needs Report Update / Coverage Incomplete**, with no submit-ready draft or duplicate target feedback. All prior source reasoning and history remain preserved below. No new source panel, native test, target write or CI retry was performed.
+
 > **INACTIVE — required compliant coverage and exact BASE/source qualification are incomplete. Do not submit the historical drafts below.** Report: https://github.com/yxieca/sonic-review-reports/pull/116
 
 # Human-operated target drafts
