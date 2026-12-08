@@ -1,3 +1,5 @@
+> Approval already submitted at reviewed HEAD: https://github.com/sonic-net/sonic-mgmt/pull/29103#pullrequestreview-6235765283. Do not repeat this draft. Retained for history and possible later discussion only.
+
 # Human-operated target drafts
 
 Target: https://github.com/sonic-net/sonic-mgmt/pull/29103
