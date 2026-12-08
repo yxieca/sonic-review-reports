@@ -1,3 +1,12 @@
+<!-- decision7506785608-receipt -->
+
+## Current target submission status — 2026-12-08
+
+The prepared source approval was submitted once at `84bcab7f8284c59f140c5cfbb4f958a99b2c6d38`: [verified target approval](https://github.com/sonic-net/sonic-mgmt/pull/29421#pullrequestreview-6235043473). **Ready to Merge.** Required checks and observed checks are green, current approval is verified and GitHub reports APPROVED / CLEAN; no unresolved review thread or source blocker was found. This is report metadata only, not merge authority. Optional source notes remain nonblocking. Earlier source/publication gate statements below are historical snapshots, not instructions to repeat feedback. No target merge was performed.
+
+
+**Historical prepared draft — approval already submitted; do not repeat it.**
+
 # Current human-operated target drafts
 
 Target: https://github.com/sonic-net/sonic-mgmt/pull/29421
