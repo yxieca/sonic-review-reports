@@ -1,3 +1,5 @@
+> **INACTIVE — required compliant coverage and exact BASE/source qualification are incomplete. Do not submit the historical drafts below.** Report: https://github.com/yxieca/sonic-review-reports/pull/116
+
 # Human-operated target drafts
 
 Target: https://github.com/sonic-net/sonic-buildimage/pull/31488
