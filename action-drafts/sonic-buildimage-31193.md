@@ -5,7 +5,7 @@ Reviewed HEAD: `a8c0d65d8aca443f23d3960dedd2ad86839a212a`
 
 
 
-Submission status: [schema-source approval already submitted](https://github.com/sonic-net/sonic-buildimage/pull/31193#pullrequestreview-6234897622) at `a8c0d65d8aca443f23d3960dedd2ad86839a212a`. These drafts are retained for history/reference, not a request to repeat that approval. Required CI is green; GitHub still reports APPROVED / UNSTABLE. Qualifying approval/protection clearance is not established by this submitted source approval.
+Submission status: [schema-source approval already submitted](https://github.com/sonic-net/sonic-buildimage/pull/31193#pullrequestreview-6234897622) at `a8c0d65d8aca443f23d3960dedd2ad86839a212a`. These drafts are retained for history/reference, not a request to repeat that approval. Required checks are green and the schema-source approval is verified. The current head still has a failing ms_conflict check; GitHub reports APPROVED / UNSTABLE, not a clean merge-ready state. Waiting CI describes that red-check gate, not a source objection or a claimed Git merge conflict.
 
 Freshness warning: recheck target revision/discussion before submission. No action submitted by preparing these drafts.
 
