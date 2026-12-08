@@ -1,6 +1,6 @@
 # Feedback drafts — sonic-dhcp-relay #186
 
-Report: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-dhcp-relay-186-20261208
+Report: https://github.com/yxieca/sonic-review-reports/pull/120
 Reviewed HEAD: `1340e7284869ba6d33c911125782c7ea67723176`
 
 Freshness warning: verify current target revision and discussion before any submission.
@@ -11,7 +11,7 @@ A distinct conditional queue/PR collision remains in .github/scripts/merge_readi
 
 The separate shared-head discovery issue is already raised at https://github.com/sonic-net/sonic-dhcp-relay/pull/186#discussion_r4816771986 and https://github.com/sonic-net/sonic-dhcp-relay/pull/186#discussion_r4816872789 ; continue those threads instead of duplicating them. Per-SHA serialization and the metadata-only resolver correction are credited, but do not expand the evaluated PR set. The separately trusted reporter and administrator-activation holds remain in force.
 
-Reviewed HEAD: `1340e7284869ba6d33c911125782c7ea67723176`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-dhcp-relay-186-20261208
+Reviewed HEAD: `1340e7284869ba6d33c911125782c7ea67723176`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/pull/120
 
 ## Request changes with comments
 
@@ -19,6 +19,6 @@ A distinct conditional queue/PR collision remains in .github/scripts/merge_readi
 
 The separate shared-head discovery issue is already raised at https://github.com/sonic-net/sonic-dhcp-relay/pull/186#discussion_r4816771986 and https://github.com/sonic-net/sonic-dhcp-relay/pull/186#discussion_r4816872789 ; continue those threads instead of duplicating them. Per-SHA serialization and the metadata-only resolver correction are credited, but do not expand the evaluated PR set. The separately trusted reporter and administrator-activation holds remain in force.
 
-Reviewed HEAD: `1340e7284869ba6d33c911125782c7ea67723176`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-dhcp-relay-186-20261208
+Reviewed HEAD: `1340e7284869ba6d33c911125782c7ea67723176`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/pull/120
 
 Changes are requested for the unresolved policy conditions described above; repository settings and merge authority remain separate.
