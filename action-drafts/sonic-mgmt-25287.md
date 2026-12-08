@@ -3,7 +3,7 @@
 **Target:** https://github.com/sonic-net/sonic-mgmt/pull/25287  
 **Reviewed head:** `12d3808c1db9552099fe4c8488387a45e0e1fd85`  
 **Reviewed base:** `e5d8481c7d4c973a30c0ba99db5f44542e1e25e6`  
-**Report PR:** REPORT_PR_URL
+**Report PR:** https://github.com/yxieca/sonic-review-reports/pull/112
 
 Drafts only; nothing has been submitted. Recheck that the target is open at the reviewed head/base and no equivalent feedback has appeared. R1/R2 are open P2 findings from a single-model static review, not executed reproductions. No approval draft is available. The BSL sanity/log checks are intentionally disabled by the change and remain a coverage limitation. HTML is not deployed; browser interaction is unverified.
 
@@ -17,7 +17,7 @@ Review note (questions only, no verdict):
 
 Source anchors: https://github.com/sonic-net/sonic-mgmt/blob/12d3808c1db9552099fe4c8488387a45e0e1fd85/tests/run_tests.sh#L489-L497 and https://github.com/sonic-net/sonic-mgmt/blob/12d3808c1db9552099fe4c8488387a45e0e1fd85/tests/run_tests.sh#L369-L374
 
-Reviewed head: `12d3808c1db9552099fe4c8488387a45e0e1fd85`. Report: REPORT_PR_URL
+Reviewed head: `12d3808c1db9552099fe4c8488387a45e0e1fd85`. Report: https://github.com/yxieca/sonic-review-reports/pull/112
 
 AI-assisted draft for human editing; no independent consensus or submitted review.
 
@@ -31,6 +31,6 @@ Review note (request-changes draft; human-selected verdict required):
 
 Source anchors: https://github.com/sonic-net/sonic-mgmt/blob/12d3808c1db9552099fe4c8488387a45e0e1fd85/tests/run_tests.sh#L489-L497 and https://github.com/sonic-net/sonic-mgmt/blob/12d3808c1db9552099fe4c8488387a45e0e1fd85/tests/run_tests.sh#L369-L374
 
-Reviewed head: `12d3808c1db9552099fe4c8488387a45e0e1fd85`. Report: REPORT_PR_URL
+Reviewed head: `12d3808c1db9552099fe4c8488387a45e0e1fd85`. Report: https://github.com/yxieca/sonic-review-reports/pull/112
 
 AI-assisted draft for human editing; no independent consensus or submitted review.
