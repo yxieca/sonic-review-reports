@@ -1,3 +1,13 @@
+# Current draft status — inactive; do not submit
+
+## 2026-12-08 — existing target discussion; author response is next
+
+At unchanged HEAD `453343423b58ab4194b7ae3d165542919bad3486`, the [new external startup-race comment](https://github.com/sonic-net/sonic-buildimage/pull/30438#issuecomment-7529379421) already raises R1 and the N1 start-limit suggestion. Its [follow-up](https://github.com/sonic-net/sonic-buildimage/pull/30438#issuecomment-7529401664) explicitly links this report and asks the author to check. R2's architecture-owner/lifecycle-evidence hold already exists in [the prior target review](https://github.com/sonic-net/sonic-buildimage/pull/30438#pullrequestreview-5985240908), with [backport metadata guidance](https://github.com/sonic-net/sonic-buildimage/pull/30438#issuecomment-6982876642). All retained concerns therefore have existing target discussion: **Waiting Author Response**, with no distinct new feedback to duplicate.
+
+This is discussion reconciliation, not an additional source pass, author acceptance, verified fix or hardware reproduction. Original R1/R2/N1 and Q1/Q2 reasoning remains below; the larger original intake coverage receipt is still parked with its existing owner, and is not satisfied by this update. No target feedback or CI retry was submitted. Historical drafts are inactive pending a substantive author response and exact-revision reconciliation.
+
+## Historical drafts — superseded for submission, retained for audit
+
 # Action Drafts: sonic-net/sonic-buildimage#30438
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/30438
