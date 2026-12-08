@@ -1,3 +1,32 @@
+<!-- report92-r3-fixture-ownership-20261208 -->
+
+# Current issue update — 2026-12-08
+
+Target: https://github.com/sonic-net/sonic-mgmt/pull/28936 · reviewed HEAD unchanged: `1f23c3c8906dbe109074ba7e104e19e6c57d5287`. **Waiting Author Response.** Current source concerns R1/R2 remain; R3 below is a newly grounded concern already raised by another reviewer. Existing assistant questions remain at https://github.com/sonic-net/sonic-mgmt/pull/28936#issuecomment-7467112345. No duplicate target feedback or new formal verdict is needed or submitted.
+
+## Current issue index
+
+| ID | Priority / disposition | Next action |
+|---|---|---|
+| R1 | P2, open: unconditional persistent console-disable/save | Author response/fix to existing questions |
+| R2 | P2, open: UART observation starts after reboot-ID wait | Author response/fix to existing questions |
+| R3 | P2, open: standalone BMC test startup lacks matching platform-API server/firewall cleanup | Author response/fix in [existing external thread](https://github.com/sonic-net/sonic-mgmt/pull/28936#discussion_r4834970137); do not duplicate |
+| N1–N3 | Prior grounded nonblocking notes retained | Optional; not additional approval conditions |
+
+## R3 — Scope platform-API server and firewall cleanup to the new BMC consumers
+
+**Introduced, P2; already externally raised.** The new [BMC conftest imports startup/client fixtures](https://github.com/sonic-net/sonic-mgmt/blob/1f23c3c8906dbe109074ba7e104e19e6c57d5287/tests/bmc/conftest.py#L7-L10), and the new [power/reset tests request `platform_api_conn`](https://github.com/sonic-net/sonic-mgmt/blob/1f23c3c8906dbe109074ba7e104e19e6c57d5287/tests/bmc/test_serial_console_auto_switch.py#L472-L502). When port8000 is initially unavailable, [the complete startup helper](https://github.com/sonic-net/sonic-mgmt/blob/1f23c3c8906dbe109074ba7e104e19e6c57d5287/tests/common/platform/device_utils.py#L1193-L1250) copies an autostart/autorestart server and supervisor configuration into pmon, inserts an IPv4 or IPv6 INPUT ACCEPT rule, then reloads Supervisor. [The client finalizer](https://github.com/sonic-net/sonic-mgmt/blob/1f23c3c8906dbe109074ba7e104e19e6c57d5287/tests/common/platform/device_utils.py#L1253-L1264) only closes HTTPConnection.
+
+For a standalone run of the new BMC module, the entire84-line BMC conftest registers no corresponding cleanup. The available [module-scoped server/firewall cleanup](https://github.com/sonic-net/sonic-mgmt/blob/1f23c3c8906dbe109074ba7e104e19e6c57d5287/tests/platform_tests/api/conftest.py#L19-L81) is in a sibling conftest, not automatically imported by BMC tests. Countercheck: [root plugin registration](https://github.com/sonic-net/sonic-mgmt/blob/1f23c3c8906dbe109074ba7e104e19e6c57d5287/tests/conftest.py#L138-L160) loads the `tests.platform_tests.api` package; [that package](https://github.com/sonic-net/sonic-mgmt/blob/1f23c3c8906dbe109074ba7e104e19e6c57d5287/tests/platform_tests/api/__init__.py) only registers an option and does not export the sibling cleanup fixture. Thus a standalone BMC run that starts the server can leave its autostarting process/configuration and port8000 rule for later tests. This is not a claim that every combined test selection necessarily leaks; an independently collected API module can have its own cleanup.
+
+Provide matching scoped cleanup/finalization for the resources this test run creates, including setup-failure paths, while preserving any pre-existing server/rules. Reuse an appropriately scoped existing cleanup helper or factor common ownership-aware cleanup rather than relying on a sibling module being selected. Continue the [existing reviewer thread](https://github.com/sonic-net/sonic-mgmt/pull/28936#discussion_r4834970137); no second identical question is requested.
+
+## Evidence and retained coverage
+
+This bounded same-head discussion reconciliation read the complete BMC conftest, complete startup/client fixture symbols, their actual test consumers, the sibling cleanup and package plugin, and the relevant root plugin-registration list. Both BMC files are newly added by the PR, confirmed via its live file inventory. Original full-panel current-head coverage and R1/R2 reasoning are carried forward; this is not a new whole-head panel. The separate CodeQL annotations were not adopted as findings. No pytest, imports, service/DUT operations, native tests, build or CI retry was run. No target write was performed.
+
+## Historical inactive drafts — do not repeat already-posted feedback
+
 # Editable target feedback drafts: sonic-net/sonic-mgmt #28936
 
 > 2026-12-06: Questions were posted as a plain target comment (no formal verdict): https://github.com/sonic-net/sonic-mgmt/pull/28936#issuecomment-7467112345. Waiting Author Response; R1–R2 remain unresolved. Do not repost the same feedback. Drafts below are retained for history/reference, not a pending decision.
