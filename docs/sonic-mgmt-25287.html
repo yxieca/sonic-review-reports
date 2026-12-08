@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Human feedback drafts: sonic-mgmt #25287</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+    textarea { box-sizing: border-box; width: 100%; min-height: 34rem; font: 14px/1.5 monospace; }
+    code { overflow-wrap: anywhere; }
+    .notice { border-left: 4px solid #986300; padding: .7rem 1rem; background: #fff6df; }
+    button, select { padding: .5rem; margin: .6rem 0; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <h1>sonic-mgmt #25287: editable feedback</h1>
+  <p><a href="https://github.com/sonic-net/sonic-mgmt/pull/25287" target="_blank" rel="noopener noreferrer">Target PR</a> |
+    <a href="REPORT_PR_URL" target="_blank" rel="noopener noreferrer">Report PR</a></p>
+  <p>Reviewed head: <code>12d3808c1db9552099fe4c8488387a45e0e1fd85</code><br>
+    Reviewed base: <code>e5d8481c7d4c973a30c0ba99db5f44542e1e25e6</code><br>Review date: 2026-12-08</p>
+  <p class="notice"><strong>Source recommendation: request changes for R1/R2 (P2).</strong> BSL dispatch bypasses debug mode and drops extra pytest arguments, including <code>--collect-only</code>. Runtime consequences assume usable BSL setup and successful collection. Single-model Copilot CLI, gpt-6-astra; no runtime test or independent consensus. Approval is unavailable.</p>
+  <p class="notice"><strong>HTML source only; page_deployed: false.</strong> Browser interaction is unverified. These are drafts, not submitted reviews. Publication-owner handoff is pending.</p>
+  <p>Freshness warning: verify that the live target remains open at this head/base and has no equivalent feedback. If revisions changed, the target is terminal, or feedback was already submitted, do not use these drafts; request refreshed analysis. The change intentionally suppresses BSL sanity/log checks; green CI does not establish these command combinations work.</p>
+  <label for="action">Draft action</label>
+  <select id="action">
+    <option value="questions">Questions only: no verdict</option>
+    <option value="request-changes">Request changes: select verdict manually on GitHub</option>
+    <option disabled>Approval unavailable: R1/R2 remain open</option>
+  </select>
+  <section id="questions">
+    <h2>Question-only draft</h2>
+    <label for="questions-text">Edit before copying</label>
+    <textarea id="questions-text" spellcheck="false">Review note (questions only, no verdict):
+
+- R1: In `tests/run_tests.sh:489-492`, could debug mode take precedence over the new BSL dispatch, or could the combination be rejected explicitly? With valid environment arguments and `-B -m debug`, the current code calls `run_bsl_tests` instead of `run_debug_tests`, while the guards at lines 468-485 and 495-497 still skip validation and utility preparation/cleanup. This can execute DUT fixtures rather than only print BSL settings.
+- R2: Could `run_bsl_tests` at `tests/run_tests.sh:369-374` forward the extra pytest arguments parsed by `-e`? Unlike group/individual and utility invocations, it omits `EXTRA_PARAMETERS`. With otherwise valid arguments, `-B -u -e --collect-only` therefore launches pytest without `--collect-only` and can execute marked tests. Please preserve supported parameters or reject them explicitly rather than silently dropping them.
+- These are static traces, not executed reproductions; a working BSL environment and successful collection are assumed for the runtime consequences. Please verify the two combinations with an isolated command-capture harness, not the real wrapper in a shared environment. No equivalent target review thread was present when inspected.
+
+Source anchors: https://github.com/sonic-net/sonic-mgmt/blob/12d3808c1db9552099fe4c8488387a45e0e1fd85/tests/run_tests.sh#L489-L497 and https://github.com/sonic-net/sonic-mgmt/blob/12d3808c1db9552099fe4c8488387a45e0e1fd85/tests/run_tests.sh#L369-L374
+
+Reviewed head: `12d3808c1db9552099fe4c8488387a45e0e1fd85`. Report: REPORT_PR_URL
+
+AI-assisted draft for human editing; no independent consensus or submitted review.</textarea>
+  </section>
+  <section id="request-changes">
+    <h2>Request-changes draft</h2>
+    <label for="request-changes-text">Edit before copying; choose verdict yourself on GitHub</label>
+    <textarea id="request-changes-text" spellcheck="false">Review note (request-changes draft; human-selected verdict required):
+
+- R1 (P2): Preserve the settings-only test dispatch for `-B -m debug` in `tests/run_tests.sh:489-492`. The new BSL-first branch invokes pytest instead of `run_debug_tests`, yet debug mode still suppresses validation and utility preparation/cleanup. With a valid BSL environment this can run DUT fixtures unexpectedly. Give debug mode precedence or reject the combination explicitly before test dispatch. Existing host-side startup effects are not part of this finding.
+- R2 (P2): Forward `EXTRA_PARAMETERS` in `run_bsl_tests` at `tests/run_tests.sh:369-374`, or reject unsupported parameters explicitly. The parser accepts `-e`, but the BSL command discards it. Consequently `-B -u -e --collect-only` can execute tests instead of only collecting them. The group/individual and utility paths already forward the extra arguments; the BSL path needs consistent treatment.
+- Please cover both combinations using an isolated command-capture harness. These findings are grounded in the pinned source, not a completed runtime reproduction; successful collection in a usable BSL environment is the condition for the execution consequences. Green existing checks and the historical upstream basic-run claim do not cover these combinations. No equivalent target review thread was present when inspected.
+
+Source anchors: https://github.com/sonic-net/sonic-mgmt/blob/12d3808c1db9552099fe4c8488387a45e0e1fd85/tests/run_tests.sh#L489-L497 and https://github.com/sonic-net/sonic-mgmt/blob/12d3808c1db9552099fe4c8488387a45e0e1fd85/tests/run_tests.sh#L369-L374
+
+Reviewed head: `12d3808c1db9552099fe4c8488387a45e0e1fd85`. Report: REPORT_PR_URL
+
+AI-assisted draft for human editing; no independent consensus or submitted review.</textarea>
+  </section>
+  <p><label><input type="checkbox" id="verified"> I checked that the target is open at the reviewed head/base, inspected existing feedback, and edited this draft to avoid duplicates.</label></p>
+  <button type="button" id="copy" disabled>Copy selected draft</button>
+  <p><a id="open" href="https://github.com/sonic-net/sonic-mgmt/pull/25287" target="_blank" rel="noopener noreferrer">Open GitHub manually</a></p>
+  <p id="status" role="status" aria-live="polite">Manual fallback: select the desired text and copy it yourself. Open the conversation for questions, or Files changed to choose Request changes manually. This page never selects a verdict on GitHub, authenticates, submits or merges, and GitHub prefilling is not guaranteed.</p>
+  <noscript><p>JavaScript is disabled. Both drafts remain editable. Copy manually after checking freshness; use the target link and choose any verdict yourself. Nothing is sent by this page.</p></noscript>
+  <script>
+    "use strict";
+    const actions = ["questions", "request-changes"];
+    const selector = document.getElementById("action");
+    const verified = document.getElementById("verified");
+    const copy = document.getElementById("copy");
+    const status = document.getElementById("status");
+    function update() {
+      for (const action of actions) {
+        document.getElementById(action).hidden = action !== selector.value;
+      }
+      document.getElementById("open").href = selector.value === "request-changes"
+        ? "https://github.com/sonic-net/sonic-mgmt/pull/25287/files"
+        : "https://github.com/sonic-net/sonic-mgmt/pull/25287";
+      copy.disabled = !verified.checked;
+    }
+    function manualCopy(area) {
+      area.focus();
+      area.select();
+      status.textContent = "Clipboard unavailable. Draft selected; copy manually, then open GitHub and choose any verdict yourself. Nothing was submitted.";
+    }
+    selector.addEventListener("change", () => {
+      history.replaceState(null, "", "#" + selector.value);
+      update();
+    });
+    verified.addEventListener("change", update);
+    copy.addEventListener("click", async () => {
+      const area = document.getElementById(selector.value + "-text");
+      if (!navigator.clipboard) {
+        manualCopy(area);
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(area.value);
+        status.textContent = "Draft copied. Open GitHub and decide manually whether to submit and which verdict to choose. Nothing was submitted.";
+      } catch {
+        manualCopy(area);
+      }
+    });
+    const fragment = location.hash.slice(1);
+    if (actions.includes(fragment)) selector.value = fragment;
+    update();
+  </script>
+</body>
+</html>
