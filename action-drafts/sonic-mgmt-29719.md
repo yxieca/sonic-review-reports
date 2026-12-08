@@ -1,3 +1,9 @@
+# Inactive historical drafts — current-head source coverage pending
+
+Current target HEAD: `02035a2657f29dfb19760666d978fec09e72df09`. Do not submit the preserved prior-revision drafts below.
+
+<details><summary>Historical drafts — inactive</summary>
+
 # Target feedback drafts — sonic-mgmt #29719
 
 Report: https://github.com/yxieca/sonic-review-reports/pull/104
@@ -36,3 +42,5 @@ Review limits: carried-forward original source coverage plus bounded static upda
 Reviewed HEAD: `df3995516da9b9e6ee9a37eec3cea39f2f7f36af`. Detailed report: https://github.com/yxieca/sonic-review-reports/pull/104
 
 Human-reviewed AI-assisted source assessment; submitted feedback requires the reader's own review.
+
+</details>
