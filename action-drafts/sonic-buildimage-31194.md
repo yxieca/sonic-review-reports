@@ -1,6 +1,6 @@
 # Feedback drafts — sonic-buildimage #31194
 
-Report PR: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-buildimage-31194
+Report PR: https://github.com/yxieca/sonic-review-reports/pull/113
 Reviewed HEAD: `62787dfad8def18081ef16e961b3ece2968ecb22`
 
 Freshness warning: recheck the target head, discussions and applicable gates before submission. No feedback is submitted by preparing these drafts.
@@ -16,7 +16,7 @@ Two optional wording/test-oracle notes, not approval conditions:
 
 The earlier real-template and failed-selection/stale-state concerns were reconciled rather than reposted. No native tests, build, imports, Jinja/regex evaluator, Redis/DUT/container operations or CI retry were executed by this review. Author validation is attributed, not independently reproduced. Schema/CLI/GCU/package integration and repository readiness remain separate. The observed `ms_conflict` check is failed despite a MERGEABLE target; its cause has not been diagnosed, so this is not a clean-CI or merge-readiness claim.
 
-Reviewed HEAD: `62787dfad8def18081ef16e961b3ece2968ecb22`. Detailed report: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-buildimage-31194
+Reviewed HEAD: `62787dfad8def18081ef16e961b3ece2968ecb22`. Detailed report: https://github.com/yxieca/sonic-review-reports/pull/113
 
 ## Approve with comment
 
@@ -29,6 +29,6 @@ Two optional wording/test-oracle notes, not approval conditions:
 
 The earlier real-template and failed-selection/stale-state concerns were reconciled rather than reposted. No native tests, build, imports, Jinja/regex evaluator, Redis/DUT/container operations or CI retry were executed by this review. Author validation is attributed, not independently reproduced. Schema/CLI/GCU/package integration and repository readiness remain separate. The observed `ms_conflict` check is failed despite a MERGEABLE target; its cause has not been diagnosed, so this is not a clean-CI or merge-readiness claim.
 
-Reviewed HEAD: `62787dfad8def18081ef16e961b3ece2968ecb22`. Detailed report: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-buildimage-31194
+Reviewed HEAD: `62787dfad8def18081ef16e961b3ece2968ecb22`. Detailed report: https://github.com/yxieca/sonic-review-reports/pull/113
 
 Approved from the inspected source perspective; the optional notes and separate integration/CI gates remain as described.
