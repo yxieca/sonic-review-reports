@@ -1,3 +1,12 @@
+<!-- report23-external-approval-6240656760 -->
+## External discussion update — 2026-12-08 UTC
+
+Target HEAD remains `a4b63ac8dcbe71c4e22be6377ba93a3925209aba`. A [new external current-head approval](https://github.com/sonic-net/sonic-platform-common/pull/790#pullrequestreview-6240656760) was submitted without a review body. The same reviewer [asks whether the PR can proceed to merge](https://github.com/sonic-net/sonic-platform-common/pull/790#issuecomment-7517207134). These are external discussion events, not new source evidence, a report decision, or permission to submit feedback or merge.
+
+**Needs Report Update / Coverage Incomplete remains controlling; target-action drafts remain inactive.** The approval does not independently confirm the rebase/offset correction, resolve retained R4, or repair the missing canonical artifacts and independent changed-scope cross-check. R5 remains coordinator-grounded correction credited with independent confirmation pending; N5 and Q7 correction history is unchanged. No new source review or test result is asserted.
+
+The [latest qualified-approval bot receipt](https://github.com/sonic-net/sonic-platform-common/pull/790#issuecomment-7517185135) separately reports **0 of 38 changed files** qualified at this head. Formal approval, source acceptance, repository readiness and permission to act are distinct. No target action was submitted by this update.
+
 <!-- report23-qualified-reconciliation-20261207-0030 -->
 ## Current bounded source reconciliation — 2026-12-07 UTC
 
