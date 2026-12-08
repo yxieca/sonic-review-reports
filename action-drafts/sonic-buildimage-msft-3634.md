@@ -1,6 +1,6 @@
 # Feedback drafts — sonic-buildimage-msft #3634
 
-Report: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-buildimage-msft-3634
+Report: https://github.com/yxieca/sonic-review-reports/pull/143
 Reviewed HEAD: `67459aea288e0dc3c6f4ee22baeff0efeca747a3`
 
 Freshness warning: verify current target revision and discussion before any submission.
@@ -11,7 +11,7 @@ Source review of the BMC ZTP backport at `67459aea288e0dc3c6f4ee22baeff0efeca747
 
 Nonblocking clarification: `files/build_templates/sonic_debian_extension.j2:307-322` says eth0-only provisioning, while the sonic-ztp engine pinned at `036c8eaad345102e92d085bf36f30e4585934135` retains the literal `eth.*` interface selector in its non-inband branch (`src/usr/lib/ztp/ztp-engine.py:140-175`). Can the image documentation confirm whether all eligible management-style interfaces are intended, or clarify the wording as OOB/no-front-panel discovery? If strict eth0-only operation is required, please point to the enforcing image policy. This is a follow-up clarification, not an asserted runtime regex result, demonstrated unintended interface path or approval condition. Native default/opt-in/upgrade qualification remains separate.
 
-Reviewed HEAD: `67459aea288e0dc3c6f4ee22baeff0efeca747a3`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-buildimage-msft-3634
+Reviewed HEAD: `67459aea288e0dc3c6f4ee22baeff0efeca747a3`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/pull/143
 
 ## Approve with comment
 
@@ -19,6 +19,6 @@ Source review of the BMC ZTP backport at `67459aea288e0dc3c6f4ee22baeff0efeca747
 
 Nonblocking clarification: `files/build_templates/sonic_debian_extension.j2:307-322` says eth0-only provisioning, while the sonic-ztp engine pinned at `036c8eaad345102e92d085bf36f30e4585934135` retains the literal `eth.*` interface selector in its non-inband branch (`src/usr/lib/ztp/ztp-engine.py:140-175`). Can the image documentation confirm whether all eligible management-style interfaces are intended, or clarify the wording as OOB/no-front-panel discovery? If strict eth0-only operation is required, please point to the enforcing image policy. This is a follow-up clarification, not an asserted runtime regex result, demonstrated unintended interface path or approval condition. Native default/opt-in/upgrade qualification remains separate.
 
-Reviewed HEAD: `67459aea288e0dc3c6f4ee22baeff0efeca747a3`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-buildimage-msft-3634
+Reviewed HEAD: `67459aea288e0dc3c6f4ee22baeff0efeca747a3`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/pull/143
 
 Source changes are acceptable within the stated scope; deployment qualification and repository merge authority remain separate.
