@@ -2,7 +2,7 @@
 
 Target: https://github.com/sonic-net/sonic-bazel-registry/pull/57
 Reviewed HEAD: `e6acc77f44d1c9df49f04c623018bb150a1ef177`
-Report: PENDING_REPORT_URL
+Report: https://github.com/yxieca/sonic-review-reports/pull/122
 Updated: 2026-12-08
 
 ## Approve (`#approve`)
@@ -17,7 +17,7 @@ Looks good — clean source-built `bitarray@2.8.5.sonic.1` registration:
 
 *(Optional nonblocking follow-ups, not needed for merge: asserting `not result.skipped` in `overlay/tests/upstream_test.py` and/or exercising `bitarray.runtime_metadata` in integration tests.)*
 
-Detailed review report: PENDING_REPORT_URL
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/122
 ```
 
 ## Comment without approval (`#comment`)
@@ -31,5 +31,5 @@ Optional nonblocking notes:
 - `modules/bitarray/2.8.5.sonic.1/overlay/tests/upstream_test.py:26-28`: could optionally assert `not result.skipped` alongside `result.testsRun > 0`.
 - `modules/bitarray/2.8.5.sonic.1/tests/integration/BUILD.bazel`: could optionally add a small metadata/plan-level check for `bitarray.runtime_metadata`.
 
-Detailed review report: PENDING_REPORT_URL
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/122
 ```
