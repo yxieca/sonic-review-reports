@@ -1,3 +1,8 @@
+# Approval already submitted — retained reference drafts
+
+https://github.com/sonic-net/sonic-utilities/pull/5132#pullrequestreview-6235705969
+Do not repeat the approval.
+
 # Feedback drafts — sonic-utilities #5132
 
 Report: https://github.com/yxieca/sonic-review-reports/pull/114
