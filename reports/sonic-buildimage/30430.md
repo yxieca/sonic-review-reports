@@ -1,3 +1,18 @@
+<!-- report20-discussion-20261208-1430 -->
+## Current external discussion — 2026-12-08 UTC
+
+**Needs Report Update / Coverage Incomplete remains controlling; target-action drafts remain inactive.** The [new external current-head review](https://github.com/sonic-net/sonic-buildimage/pull/30430#pullrequestreview-6250536610) approves `15fe46b85c3748e35dba8292cb1da77e8099ed33`, reports 696 platform tests and 11 mutation checks, and retains the before-merge requirement that common #790 land and the image gitlink include it. Those are attributed external results, not reviewer reproduction or release qualification. The review also accepts byte-26 locking as a follow-up and requests description updates; no material deferral by this report is inferred.
+
+### Current discussion index (external evidence, not newly adjudicated findings)
+
+| Reference | Status / next action |
+| --- | --- |
+| E1 — SN4800 modular discovery | A [new inline concern](https://github.com/sonic-net/sonic-buildimage/pull/30430#discussion_r4848575833) reports that `Chassis.initialize_sfp()` now reaches `get_num_ports()` rather than the modular `get_num_sfps()` override, yielding zero ports on SN4800. The external reviewer proposes a `ModularChassis.get_num_ports()` override and regression test, and explicitly permits a follow-up. This is a material source allegation awaiting independent reconciliation, not a confirmed new blocker or an accepted report-level deferral. |
+| R1 / dependency | The external review still requires common #790 and containing gitlink propagation before merge. Existing dependency/source qualifications remain unchanged. |
+| Existing R5/Q5 and coverage | Earlier corrections and canonical-artifact qualifications remain retained; the new external review neither replaces missing original artifacts nor independently qualifies the entire current scope. |
+
+Do not duplicate the existing inline feedback. Preserve the parked original-owner continuation and its required source review; no replacement panel, target submission, test execution or merge occurred in this update.
+
 <!-- report20-external-discussion-20261204-0830 -->
 
 ## 2026-12-04 — Bounded source conclusions and evidence-retention qualification
