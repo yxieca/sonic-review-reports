@@ -3,6 +3,10 @@
 Report PR: https://github.com/yxieca/sonic-review-reports/pull/108
 Reviewed HEAD: `a8c0d65d8aca443f23d3960dedd2ad86839a212a`
 
+
+
+Submission status: [schema-source approval already submitted](https://github.com/sonic-net/sonic-buildimage/pull/31193#pullrequestreview-6234897622) at `a8c0d65d8aca443f23d3960dedd2ad86839a212a`. These drafts are retained for history/reference, not a request to repeat that approval. Required CI is green; GitHub still reports APPROVED / UNSTABLE. Qualifying approval/protection clearance is not established by this submitted source approval.
+
 Freshness warning: recheck target revision/discussion before submission. No action submitted by preparing these drafts.
 
 ## Comment without approval
