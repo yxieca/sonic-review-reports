@@ -2,7 +2,7 @@
 
 Target: https://github.com/sonic-net/sonic-buildimage/pull/31488
 Reviewed HEAD: `4ee9ca60115f00f0891d1d0b09d0ab9912e180f7`
-Report: PENDING_REPORT_URL
+Report: https://github.com/yxieca/sonic-review-reports/pull/116
 Updated: 2026-12-07
 
 ## Request changes (`#request-changes`)
@@ -23,7 +23,7 @@ Reviewed at `4ee9ca60115f` (static source review only; no local Bazel or VS imag
 
 The SWSSSDK test-only isolation (`@legacy_swsssdk//:swsssdk`), `component_pytest_runner.py` wheel fixture, PMON lock regeneration, and Go ZIP lock update look good.
 
-Detailed review report: PENDING_REPORT_URL
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/116
 ```
 
 ## Comment as questions without verdict (`#questions`)
@@ -39,5 +39,5 @@ Before merging, could you clarify/check one integration issue?
 
 *(Minor nonblocking nit: [`MODULE.bazel#L184`](https://github.com/sonic-net/sonic-buildimage/blob/4ee9ca60115f00f0891d1d0b09d0ab9912e180f7/MODULE.bazel#L184), [`MODULE.bazel#L822-L823`](https://github.com/sonic-net/sonic-buildimage/blob/4ee9ca60115f00f0891d1d0b09d0ab9912e180f7/MODULE.bazel#L822-L823), and [`src/sonic-config-engine/README.bazel.md#L14`](https://github.com/sonic-net/sonic-buildimage/blob/4ee9ca60115f00f0891d1d0b09d0ab9912e180f7/src/sonic-config-engine/README.bazel.md#L14) still reference `bitarray 2.8.1` / `config_engine_pip`.)*
 
-Detailed review report: PENDING_REPORT_URL
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/116
 ```
