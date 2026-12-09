@@ -2,7 +2,7 @@
 
 Target: https://github.com/sonic-net/sonic-sairedis/pull/2114
 Reviewed HEAD: `f21ed6676be0d052dd2e6f485ea20421c438eef9`
-Report: PENDING_REPORT_URL
+Report: https://github.com/yxieca/sonic-review-reports/pull/144
 Updated: 2026-12-09
 
 ## Approve (`#approve`)
@@ -16,7 +16,7 @@ Two optional nonblocking follow-ups (fine to address separately):
 1. **`vslib/SwitchStateBaseFdb.cpp:292-326` (`updateFdbInfoOnSet`)**: `FdbInfo::operator<` keys `m_fdb_info_set` by `(mac_address, m_vlanId)`, and `updateFdbInfoOnSet()` populates `m_vlanId` only when `bv_id` is `SAI_OBJECT_TYPE_VLAN`. For an 802.1D sub-port bridge (`SAI_OBJECT_TYPE_BRIDGE`), `m_vlanId` stays `0`, while the packet path keys by ingress VLAN tag/PVID, so a SET-to-dynamic 802.1D entry can expire unrefreshed. Resolving `SAI_BRIDGE_PORT_ATTR_VLAN_ID` for sub-ports (or matching by `fdbEntry` on erase) would close that gap.
 2. **`vslib/Sai.cpp:382-392` (`Sai::remove`)**: `flushLearnedOnBridgePort()` runs whenever `getObjectReferenceCount(bridgePortId) > 0`, so a failed `remove()` on a bridge port still referenced by a VLAN member or static FDB entry will already have flushed dynamic FDBs as a side effect.
 
-Detailed review report: PENDING_REPORT_URL
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/144
 ```
 
 ## Comment without approval (`#comment`)
@@ -28,5 +28,5 @@ The main 802.1Q FDB learning/aging/MAC-move, EVPN ES peer, bridge-port-list, and
 1. **`vslib/SwitchStateBaseFdb.cpp:292-326` (`updateFdbInfoOnSet`)**: `m_fdb_info_set` is keyed by `(mac_address, m_vlanId)`, but `updateFdbInfoOnSet()` only sets `m_vlanId` when `bv_id` is `SAI_OBJECT_TYPE_VLAN`. On an 802.1D sub-port bridge, `m_vlanId` stays `0`, which does not match the ingress VLAN key used by the packet learning path and can prematurely age an active entry after `set(TYPE=DYNAMIC)`.
 2. **`vslib/Sai.cpp:382-392` (`Sai::remove`)**: flushing dynamic FDBs whenever `getObjectReferenceCount(bridgePortId) > 0` leaves a side-effect flush if `m_meta->remove()` subsequently fails with `SAI_STATUS_OBJECT_IN_USE` due to a VLAN member or static FDB entry.
 
-Detailed review report: PENDING_REPORT_URL
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/144
 ```
