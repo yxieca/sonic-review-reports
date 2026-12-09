@@ -1,3 +1,14 @@
+# Inactive target drafts — sonic-mgmt28405
+
+Report: https://github.com/yxieca/sonic-review-reports/pull/35
+HEAD `0e2724cb2c02c88325591bfc1690c58cef3dce9b` · BASE `9925ff2fdca2d133ecb053513ca6ba6360693b03`
+
+Needs Report Update / Coverage Incomplete. Prior flat-rate correction credited; R2 circular entitlement and R3 cleanup mismatch remain current source concerns. No submit-ready draft or approval is offered.
+
+Two independent general and one separate SME changed-source assessments ran with read/ls-only tools, followed by coordinator grounding. Their complete visible final text and original dissent are retained, but supported history marks the general final messages as display-capped and source-response exports contain sanitization elisions. Canonical original-final/source-response qualification is not claimed complete. A same-original general follow-up read the two previously omitted empty review/thread files and corrected the earlier no-gaps overclaim; it is not a replacement panel. Needs Report Update / Coverage Incomplete remains until the retained-evidence qualification is resolved. No submit-ready target draft is offered.
+
+## Preserved historical drafts — do not repost
+
 # Completed review — 2026-12-01; existing questions await author response
 
 Target HEAD `90125a5622a28de95d79c22d240fa1b887d33a8d` · BASE `e79fc2631600dac338ea9bb4ecd88096eb5d476a`  
