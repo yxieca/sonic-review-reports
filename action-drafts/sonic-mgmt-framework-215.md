@@ -1,3 +1,12 @@
+<!-- decision-sync-7542777657 -->
+## Current source decision — 2026-12-09
+
+Source **APPROVED** at `18be8a668552b63b47c4d9a111570cfdc6f0bf95`: [verified target review](https://github.com/sonic-net/sonic-mgmt-framework/pull/215#pullrequestreview-6255942326). Workflow: **Waiting External Review**. Documented administrator activation, reporter trust/app bindings and first combined-SHA queue qualification remain separate prerequisites; no live rollout is certified.
+
+The prior complete independent source coverage and all validation limits are retained; no new tests, CI retries, settings changes or target merge were performed. Earlier recommendations and unsubmitted-feedback statements below are explicitly historical and superseded only by the decision above. Do not duplicate the submitted review.
+
+## Historical submitted drafts — do not repeat
+
 # Feedback drafts — sonic-mgmt-framework #215
 
 Report: https://github.com/yxieca/sonic-review-reports/pull/129
