@@ -1,3 +1,12 @@
+<!-- readiness-gate-correction-133-20261208-2330 -->
+## Current readiness — 2026-12-09
+
+**Ready to Merge** (report-only workflow label). Qualifying current-head source approval and every formal required check are green; target remains OPEN, non-draft and mergeable. The PR explicitly places administrator activation and the first combined-SHA queue pilot **after merging**, so those are deployment boundaries, not an outstanding reviewer/merge prerequisite. No additional approval gate is invented. Existing required checks and any trusted-reporter activation prohibition remain intact. This is report metadata only, not permission or an action to merge.
+
+The earlier Waiting External Review interpretation below is superseded: it incorrectly treated a post-merge activation step as a pre-merge gate. Source recommendation and submitted feedback are unchanged.
+
+## Historical submitted drafts — do not repeat
+
 <!-- decision-sync-7542796357 -->
 ## Current source decision — 2026-12-09
 
