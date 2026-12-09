@@ -1,3 +1,5 @@
+> **Existing target approval — do not repeat feedback.** The current-head review and accepted support explanation are linked in the report. Earlier drafts below are historical, not a new submission request. No new assistant target action was submitted.
+
 # Current revision-pinned feedback
 
 ## Approve
