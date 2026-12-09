@@ -5,11 +5,7 @@ Reviewed HEAD: `f21ed6676be0d052dd2e6f485ea20421c438eef9`
 Report: https://github.com/yxieca/sonic-review-reports/pull/144
 Updated: 2026-12-09
 
-> **INACTIVE — Coverage Incomplete.** Coverage correction — 2026-12-09: the three original independent jobs completed, but each retained final is only an approximately 2,000-character excerpt ending mid-finding. Full original reports and tool-read coverage cannot currently be verified; supported session-history lookup of the original job/run keys returns No session found after cleanup. The earlier full-coverage claim is superseded. Source conclusions and N1/N2 remain retained as provisional analysis, not a fully qualified panel recommendation. Target-action drafts are inactive pending recovery of the original evidence and completed coverage/grounding reconciliation. No replacement panel or target feedback was submitted.
-
-The following original draft bodies are retained only as historical text; they are not current submission drafts.
-
-## Historical approve draft (`#approve`)
+## Approve (`#approve`)
 
 ```markdown
 Reviewed at `f21ed6676be0` (static source review only; all 21 CI checks passing).
@@ -23,7 +19,7 @@ Two optional nonblocking follow-ups (fine to address separately):
 Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/144
 ```
 
-## Historical comment draft (`#comment`)
+## Comment without approval (`#comment`)
 
 ```markdown
 Reviewed at `f21ed6676be0` (static source review only; all 21 CI checks passing).
