@@ -1,3 +1,12 @@
+<!-- decision-sync-7542804404 -->
+## Current source decision — 2026-12-09
+
+Source **APPROVED** at `aa641c5bed55ad99541085b901afc798f768cc20`: [verified target review](https://github.com/sonic-net/sonic-redfish/pull/64#pullrequestreview-6255968193). Workflow: **Waiting External Review**. Documented administrator activation, reporter trust/app bindings and first combined-SHA queue qualification remain separate prerequisites; no live rollout is certified.
+
+The prior complete independent source coverage and all validation limits are retained; no new tests, CI retries, settings changes or target merge were performed. Earlier recommendations and unsubmitted-feedback statements below are explicitly historical and superseded only by the decision above. Do not duplicate the submitted review.
+
+## Historical submitted drafts — do not repeat
+
 # Feedback drafts — sonic-redfish #64
 
 Report: https://github.com/yxieca/sonic-review-reports/pull/134
