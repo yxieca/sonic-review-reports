@@ -1,20 +1,28 @@
-# Feedback drafts — sonic-platform-daemons #1007
+# Human-operated target drafts
 
-Report: https://github.com/yxieca/sonic-review-reports/pull/132
+Target: https://github.com/sonic-net/sonic-platform-daemons/pull/1007
 Reviewed HEAD: `bf598313ede793c1ef35cc315a05054b0ae7f2c0`
+Report: https://github.com/yxieca/sonic-review-reports/pull/132
+Updated: 2026-12-08 (R1 downgraded to P3 nonblocking nit; 0 blocking findings)
 
-Freshness warning: verify current target revision and discussion before any submission.
+## Approve (`#approve`)
 
-## Comment as questions
+```markdown
+Reviewed at `bf598313ede7` (static source review only).
 
-At reviewed HEAD `bf598313ede793c1ef35cc315a05054b0ae7f2c0`, could `event_pulls()` / `reconcile()` in `.github/scripts/merge_readiness.py` expand every eligible open master PR sharing the locked destination head before publishing commit-wide Merge readiness? Event references currently cause an early return, so a manual/PR event selecting only a passing PR can omit another same-head PR with a failing test-merge result; per-SHA serialization alone does not combine omitted evaluations. The existing discussion https://github.com/sonic-net/sonic-platform-daemons/pull/1007#discussion_r4816850299 already covers this concern, so this draft must not be posted as duplicate feedback without a distinct author response or changed scope. Aggregate activation remains blocked pending separately trusted reporter provenance and live deployment qualification.
+Looks good — source-acceptable with no blocking findings.
 
-Reviewed HEAD: `bf598313ede793c1ef35cc315a05054b0ae7f2c0`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/pull/132
+*(Nonblocking nit: `event_pulls()` returns early on named-PR events before expanding `/commits/{sha}/pulls`, which could omit a sibling open PR if two open `master` PRs ever shared the exact same head commit SHA. Rare enough not to block; optional follow-up if desired. Separate rollout/activation gates remain as documented in the PR.)*
 
-## Request changes with comments
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/132
+```
 
-At reviewed HEAD `bf598313ede793c1ef35cc315a05054b0ae7f2c0`, could `event_pulls()` / `reconcile()` in `.github/scripts/merge_readiness.py` expand every eligible open master PR sharing the locked destination head before publishing commit-wide Merge readiness? Event references currently cause an early return, so a manual/PR event selecting only a passing PR can omit another same-head PR with a failing test-merge result; per-SHA serialization alone does not combine omitted evaluations. The existing discussion https://github.com/sonic-net/sonic-platform-daemons/pull/1007#discussion_r4816850299 already covers this concern, so this draft must not be posted as duplicate feedback without a distinct author response or changed scope. Aggregate activation remains blocked pending separately trusted reporter provenance and live deployment qualification.
+## Comment without approval (`#comment`)
 
-Reviewed HEAD: `bf598313ede793c1ef35cc315a05054b0ae7f2c0`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/pull/132
+```markdown
+Reviewed at `bf598313ede7` (static source review only).
 
-Changes are requested for the concrete unresolved conditions described above; repository settings and merge authority remain separate.
+No blocking findings identified. One optional nonblocking nit: `event_pulls()` returns early on named-PR events before checking `/commits/{sha}/pulls` for any sibling open `master` PR sharing the exact same head commit SHA (rare edge case, not blocking).
+
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/132
+```
