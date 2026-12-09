@@ -1,3 +1,8 @@
+<!-- current-external-gates-131-20261208-2330 -->
+## Current external gate evidence — 2026-12-09
+
+**Waiting External Review.** Current-head [qualified-approval coverage](https://github.com/sonic-net/sonic-platform-common/pull/843#issuecomment-7543989207) is **0/6**; mapped/CODEOWNER approval coverage remains outstanding despite the source approval. Existing administrator activation, reporter trust/app and first-live-queue qualification limits remain separate; no settings, tests or target merge were performed.
+
 <!-- decision-sync-7542788030 -->
 ## Current source decision — 2026-12-09
 
