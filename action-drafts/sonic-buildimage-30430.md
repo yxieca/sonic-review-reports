@@ -1,3 +1,48 @@
+<!-- report20-els-controls-ca7648c-20261209 -->
+# ELS control guard correction — 2026-12-09 UTC
+
+Target: https://github.com/sonic-net/sonic-buildimage/pull/30430 · Report: https://github.com/yxieca/sonic-review-reports/pull/20
+Reviewed bounded correction HEAD: `ca7648c71ab7111a5204ce8a87ae09477c56f480` · BASE: `0b4959b960562301a54d56239c9960e0c884db31` · prior HEAD: `e161545f2d2c4bcbfbe2cb85634697da59c9d9e6`.
+
+**The new ELS-object refusal is source-verified within its narrow entry-point boundary. Needs Report Update / Coverage Incomplete remains; target-facing drafts remain inactive.** The two-file change adds 31 lines and removes one. No introduced blocker or nit was retained from this correction; this does not clear the original whole-PR evidence qualification, dependency gate or external review.
+
+## Current issue and gate index
+
+| ID / scope | Current disposition |
+| --- | --- |
+| ELS control correction (informational, not a new finding) | `NvidiaSysfsElsfp.reset()` and `set_lpmode()` now explicitly raise `NotImplementedError` before API access. New tests assert refusal and no API lookup. This is object-entry-point scoped, not an API-wide guard or hardware-support qualification. |
+| E1 — SN4800 modular discovery | Prior `e161545` source correction remains credited; this two-file delta does not alter it. |
+| R1 — selected dependency | Common gitlink remains `abf04bcd0935807eba2153fd75387a6fa8826e34`; Common #790 remains OPEN. Prospective dependency-source inspection is not selected-gitlink or image qualification. |
+| R5 / Q5 | Prior daemon media-key correction and completed #29725 rebase remain credited; selected daemon pin is unchanged. |
+| Q3 / Q4 and prior scope | Byte-26 locking follow-up and port/OE contract history remain unchanged. No acceptance or deferral is inferred from silence. Earlier #29725-scoped findings stay historical/outside the remaining diff. |
+| Coverage / readiness | Original canonical source/final qualification remains unresolved. Current-head source acceptance, external approvals and CI/image/dependency readiness remain separate gates. No target action is prepared. |
+
+## Verified entry-point change and test boundary
+
+The [new overrides](https://github.com/sonic-net/sonic-buildimage/blob/ca7648c71ab7111a5204ce8a87ae09477c56f480/platform/mellanox/mlnx-platform-api/sonic_platform/cpo_device.py#L204-L212) stop the inherited ELS-object API forwarding by raising immediately for reset and either low-power value. In the prospective Common #790 context, `ElsfpBase` forwards these methods to `get_api()`. That forwarding is real behavior, not an inherited unsupported stub; the change is an explicit platform-level refusal.
+
+The [new regression](https://github.com/sonic-net/sonic-buildimage/blob/ca7648c71ab7111a5204ce8a87ae09477c56f480/platform/mellanox/mlnx-platform-api/tests/test_cpo_port.py#L301-L322) constructs the ELS object, expects `NotImplementedError` for reset and both low-power values, and asserts `get_api()` was not called. Removing the overrides would violate those assertions. Its OE-reset check verifies separate method ownership, not execution of an OE reset. No tests were run in this review.
+
+[Actual `CpoPort` context](https://github.com/sonic-net/sonic-buildimage/blob/ca7648c71ab7111a5204ce8a87ae09477c56f480/platform/mellanox/mlnx-platform-api/sonic_platform/cpo.py#L47-L117) constructs separate OE/ELS objects and delegates port low-power control to OE; the staged common `CpoBase` likewise delegates port reset to OE. **The new ELS-object guards do not prevent direct `elsfp.get_api().reset()` or `set_lpmode()` calls.** The underlying prospective ELS API still implements control writes and reset polling. This API implementation does not prove that the hardware supports or honors those operations, and no global external-caller/exception-handling audit or API-wide prohibition is claimed. No evidenced caller regression was established; these boundaries are not invented blockers.
+
+## Coverage and discussion reconciliation
+
+Independent general and separate SME bounded checks, followed by same-original missing-context continuations and coordinator grounding, support the narrow entry-point correction. An initial staging-path error was recovered by supplying the actual `cpo.py` and reached API implementations; completed source assessments were not replaced. One general attempt's full-test-read and whole-scope caller claims are not adopted: its actual read audit omits the test file and it remains partial. Another general attempt listed the workspace root outside the assigned packet; no peer report/source read was observed, and this scope deviation is retained in the evidence qualification. The SME retained the explicit direct-API and external-caller limits. No blanket full-panel PASS is claimed.
+
+Actual read extents, complete visible original/addendum reports and sanitized source-response limitations remain retained privately. This is not a new whole-PR review or clearance of original canonical evidence. All original findings, stable IDs, decisions, independent coverage and dated history remain below, clearly historical where superseded.
+
+Existing human discussions and author replies were re-read; the prior modular correction reply and byte-26 follow-up remain intact. No new standalone report decision appeared. The two new target conversation entries are an external CI command and its bot acknowledgment, not new technical evidence or a monitor-triggered retry. Historical external test counts and prior-head approvals are not current reviewer execution or qualification.
+
+## Reader actions
+
+[Named report status page](https://yxieca.github.io/sonic-review-reports/sonic-buildimage-30430.html) · [Target discussion](https://github.com/sonic-net/sonic-buildimage/pull/30430). Drafts remain inactive while original coverage/dependency gates remain. No target feedback, native test/build/import, CI retry or merge was performed.
+
+---
+
+## Preserved source review and dated history — superseded status is historical
+
+## Preserved inactive historical drafts
+
 <!-- report20-correction-e161545-20261209 -->
 # Modular port-count correction — 2026-12-09 UTC
 
