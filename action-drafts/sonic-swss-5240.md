@@ -1,8 +1,28 @@
-# Inactive feedback drafts — sonic-swss #5240
+# Human-operated target drafts
 
-Report: https://github.com/yxieca/sonic-review-reports/pull/140
+Target: https://github.com/sonic-net/sonic-swss/pull/5240
 Reviewed HEAD: `473b135ed2bfca3ce2149185dc7c7d4ca762669c`
+Report: https://github.com/yxieca/sonic-review-reports/pull/140
+Updated: 2026-12-08 (R1 downgraded to P3 nonblocking nit; 0 blocking findings)
 
-No new feedback is prepared. Shared-head discovery is already raised in https://github.com/sonic-net/sonic-swss/pull/5240#discussion_r4816758153. Await author reconciliation rather than reposting it. Aggregate activation remains held pending a separately trusted reporter.
+## Approve (`#approve`)
 
-No distinct new comment or verdict body is prepared. Reconcile current revision and discussion before reactivation.
+```markdown
+Reviewed at `473b135ed2bf` (static source review only).
+
+Looks good — source-acceptable with no blocking findings.
+
+*(Nonblocking nit: `event_pulls()` returns early on named-PR events before expanding `/commits/{sha}/pulls`, which could omit a sibling open PR if two open `master` PRs ever shared the exact same head commit SHA. Rare enough not to block; optional follow-up if desired. Separate rollout/activation gates remain as documented in the PR.)*
+
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/140
+```
+
+## Comment without approval (`#comment`)
+
+```markdown
+Reviewed at `473b135ed2bf` (static source review only).
+
+No blocking findings identified. One optional nonblocking nit: `event_pulls()` returns early on named-PR events before checking `/commits/{sha}/pulls` for any sibling open `master` PR sharing the exact same head commit SHA (rare edge case, not blocking).
+
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/140
+```
