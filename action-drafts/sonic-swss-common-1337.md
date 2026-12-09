@@ -1,3 +1,23 @@
+# Archived source review — target MERGED
+
+<!-- terminal-archive-report100-20261208 -->
+Target: https://github.com/sonic-net/sonic-swss-common/pull/1337 · Report: https://github.com/yxieca/sonic-review-reports/pull/100
+
+The target merged at `2026-12-09T02:28:42Z` with merge commit `4ba9f5676b1002e5ad8052e14511508a0ffcbd8e` and terminal target HEAD `ef2f6b726f5afa6d59f0ba765ed19cc2db77c7f1`. An assistant-submitted [source approval](https://github.com/sonic-net/sonic-swss-common/pull/1337#pullrequestreview-6235044354) at the covered terminal head is verified before target merge. This is the preserved prior approval, not new feedback or evidence that all optional notes were fixed.
+
+## Terminal finding outcomes
+
+| ID | Outcome |
+|---|---|
+| N1 | Optional per-key versus cross-key ordering documentation note remains nonblocking; no later source correction is claimed. |
+| N2 | Optional Redis UNPAUSE RAII guard remains nonblocking; target merge does not establish a correction. |
+| N3 | Optional edge-case regression coverage remains nonblocking; no new tests were executed or verified during archival. |
+| Coverage | Completed original two-general plus separate SME static source review and coordinator grounding retained. No new source review, C++ build or native test during archival. |
+
+The completed original independent review and its dissent, existing feedback receipts, static-source limits and historical conclusions are preserved below. Any newer target corrections and author claims not covered by the retained reviewed revision remain unverified. Target merge retires actionable follow-up without claiming source reconciliation was performed or that open findings were fixed. Temporary actions are retired; earlier readiness states and drafts below are historical, not submission instructions. No new tests, hardware qualification, target feedback, target merge or CI retry occurred during archival.
+
+## Historical drafts — not actionable
+
 <!-- decision7506508169-receipt -->
 
 ## Current target submission status — 2026-12-08
