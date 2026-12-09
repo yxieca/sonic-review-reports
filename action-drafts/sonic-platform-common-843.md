@@ -1,3 +1,14 @@
+<!-- decision-sync-7542788030 -->
+## Current source decision — 2026-12-09
+
+Source **APPROVED** at `c624fcb92f6368156d421dec540fd36ae4862bba`: [verified target review](https://github.com/sonic-net/sonic-platform-common/pull/843#pullrequestreview-6255952641). Workflow: **Waiting External Review**. Documented administrator activation, reporter trust/app bindings and first combined-SHA queue qualification remain separate prerequisites; no live rollout is certified.
+
+Current R1 disposition: **P3 nonblocking nit**, not a source acceptance condition; its original condition, independent reasoning and discussion links remain historical below. Any Q1 deployment/rerun/collision qualification stays open separately. No finding is asserted fixed merely by this approval.
+
+The prior complete independent source coverage and all validation limits are retained; no new tests, CI retries, settings changes or target merge were performed. Earlier recommendations and unsubmitted-feedback statements below are explicitly historical and superseded only by the decision above. Do not duplicate the submitted review.
+
+## Historical submitted drafts — do not repeat
+
 # Human-operated target drafts
 
 Target: https://github.com/sonic-net/sonic-platform-common/pull/843
