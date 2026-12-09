@@ -1,3 +1,8 @@
+<!-- late-risk-7544206437 -->
+## Completed external merge-risk assessment — 2026-12-09
+
+**Waiting External Review.** [Current-head external assessment](https://github.com/sonic-net/sonic-mgmt-common/pull/321#issuecomment-7544206437) is now complete, superseding the earlier submission-only description below. The external assessment is **medium risk / high confidence**, explicitly recommending **validation before merge**. It reports no observed real merge-group run or deployed ruleset evaluation and calls for combined-SHA failure/cancel/skip/missing behavior, required app bindings, timeout and queue-ref checks. The attributed before-merge recommendation remains an external gate; green ordinary-PR checks and source approval are not that validation. No target feedback, settings change, test, CI retry or merge was performed. Original source findings, their nonblocking/fixed dispositions and validation limits remain unchanged.
+
 <!-- current-external-gates-128-20261208-2330 -->
 ## Current external gate evidence — 2026-12-09
 
