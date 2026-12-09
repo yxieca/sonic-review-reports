@@ -1,3 +1,8 @@
+<!-- current-external-gates-134-20261208-2330 -->
+## Current external gate evidence — 2026-12-09
+
+**Waiting External Review.** Current-head [qualified-approval coverage](https://github.com/sonic-net/sonic-redfish/pull/64#issuecomment-7544044821) is **2/4**; mapped/CODEOWNER approval coverage remains outstanding despite the source approval. Existing administrator activation, reporter trust/app and first-live-queue qualification limits remain separate; no settings, tests or target merge were performed.
+
 <!-- decision-sync-7542804404 -->
 ## Current source decision — 2026-12-09
 
