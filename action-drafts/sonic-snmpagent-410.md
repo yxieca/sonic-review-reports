@@ -1,3 +1,8 @@
+<!-- late-risk-7544206474 -->
+## Completed external merge-risk assessment — 2026-12-09
+
+**Waiting External Review.** [Current-head external assessment](https://github.com/sonic-net/sonic-snmpagent/pull/410#issuecomment-7544206474) is now complete, superseding the earlier submission-only description below. The external assessment is **high risk / medium confidence**, requiring changes and a separately trusted reporter before **merge-queue activation**, plus a real combined-SHA fail-closed/spoofing/concurrency/shared-head pilot and app/ruleset checks. These are attributed external activation/security gates, not a new reviewer-executed test or newly confirmed source defect. The existing activation prohibition remains; source approval does not authorize replacing checks or enabling enforcement. No target feedback, settings change, test, CI retry or merge was performed. Original source findings, their nonblocking/fixed dispositions and validation limits remain unchanged.
+
 <!-- current-external-gates-135-20261208-2330 -->
 ## Current external gate evidence — 2026-12-09
 
