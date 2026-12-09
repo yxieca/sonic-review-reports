@@ -1,3 +1,9 @@
+<!-- report85-conflict-20261208-1930 -->
+
+## 2026-12-08 — additional landing gate: merge conflict
+
+GitHub now reports the open target as **CONFLICTING** at unchanged reviewed HEAD `736146df14519047bc64d388a2533287590cfa70` and BASE `1908d41fdfd6e8f020e8f9e6bd8586cdd7b6b632` (confirmed in repeated live metadata reads). **Waiting External Review** remains the workflow state: the existing external risk objection is unresolved, and the merge conflict is an additional landing gate. This metadata observation is not a new source finding, does not invalidate the retained static review of this exact revision, and does not qualify any future conflict-resolution commit. The prior approval remains recorded; historical drafts stay inactive and must not be resubmitted. No target write, merge, CI retry, native test or new source review was performed.
+
 > Current status: Waiting External Review. Earlier drafts are historical, not instructions to repeat feedback. See the latest report discussion below.
 
 ## 2026-12-08 — current external readiness gate
