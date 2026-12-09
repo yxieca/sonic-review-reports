@@ -1,3 +1,12 @@
+<!-- decision7541405750-receipt -->
+
+## Current target submission status — 2026-12-09
+
+The prepared source approval was submitted once at `007812847e937d3149ace0819c42be9a2e773421`: [verified target approval](https://github.com/sonic-net/sonic-dhcpmon/pull/133#pullrequestreview-6254655883). **Ready to Merge.** Required checks and observed checks are green, current approval is verified and GitHub reports APPROVED / CLEAN; no unresolved review thread or source blocker was found. This is report metadata only, not merge authority. Optional source notes remain nonblocking. Earlier source/publication gate statements below are historical snapshots, not instructions to repeat feedback. No target merge was performed.
+
+
+**Historical prepared draft — approval already submitted; do not repeat it.**
+
 # Feedback drafts — sonic-dhcpmon #133
 
 Report: https://github.com/yxieca/sonic-review-reports/pull/121
