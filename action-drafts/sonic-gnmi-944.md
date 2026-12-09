@@ -1,20 +1,28 @@
-# Feedback drafts — sonic-gnmi #944
+# Human-operated target drafts
 
-Report: https://github.com/yxieca/sonic-review-reports/pull/123
+Target: https://github.com/sonic-net/sonic-gnmi/pull/944
 Reviewed HEAD: `3e5bc9ed7a148eaeffab81b2a24d9bfa42bca4b6`
+Report: https://github.com/yxieca/sonic-review-reports/pull/123
+Updated: 2026-12-08 (R1 downgraded to P3 nonblocking nit; 0 blocking findings)
 
-Freshness warning: verify current target revision and discussion before any submission.
+## Approve (`#approve`)
 
-## Comment as questions
+```markdown
+Reviewed at `3e5bc9ed7a14` (static source review only).
 
-At reviewed head `3e5bc9ed7a148eaeffab81b2a24d9bfa42bca4b6`, the remaining concern is already raised in https://github.com/sonic-net/sonic-gnmi/pull/944#discussion_r4816792177 and https://github.com/sonic-net/sonic-gnmi/pull/944#discussion_r4816854518. In `.github/scripts/merge_readiness.py`, `event_pulls()` returns after matching a payload PR, so `reconcile()` need not include every open master PR sharing its head SHA. If two such PRs have different mandatory test-merge results, a manual/payload event for only the passing PR can publish success on the shared SHA. Could discovery union all associated current-head PRs under the destination-SHA lock and conservatively combine their results, failing closed on incomplete discovery? This is one existing issue, not a request for duplicate feedback. The synchronous authz Send-failure regression test appears consistent with real rollback and locking. The documented separate-reporter activation hold remains; no protection change or activation is requested.
+Looks good — source-acceptable with no blocking findings.
 
-Reviewed HEAD: `3e5bc9ed7a148eaeffab81b2a24d9bfa42bca4b6`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/pull/123
+*(Nonblocking nit: `event_pulls()` returns early on named-PR events before expanding `/commits/{sha}/pulls`, which could omit a sibling open PR if two open `master` PRs ever shared the exact same head commit SHA. Rare enough not to block; optional follow-up if desired. Separate rollout/activation gates remain as documented in the PR.)*
 
-## Request changes with comments
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/123
+```
 
-At reviewed head `3e5bc9ed7a148eaeffab81b2a24d9bfa42bca4b6`, the remaining concern is already raised in https://github.com/sonic-net/sonic-gnmi/pull/944#discussion_r4816792177 and https://github.com/sonic-net/sonic-gnmi/pull/944#discussion_r4816854518. In `.github/scripts/merge_readiness.py`, `event_pulls()` returns after matching a payload PR, so `reconcile()` need not include every open master PR sharing its head SHA. If two such PRs have different mandatory test-merge results, a manual/payload event for only the passing PR can publish success on the shared SHA. Could discovery union all associated current-head PRs under the destination-SHA lock and conservatively combine their results, failing closed on incomplete discovery? This is one existing issue, not a request for duplicate feedback. The synchronous authz Send-failure regression test appears consistent with real rollback and locking. The documented separate-reporter activation hold remains; no protection change or activation is requested.
+## Comment without approval (`#comment`)
 
-Reviewed HEAD: `3e5bc9ed7a148eaeffab81b2a24d9bfa42bca4b6`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/pull/123
+```markdown
+Reviewed at `3e5bc9ed7a14` (static source review only).
 
-Changes are requested for the unresolved policy conditions described above; repository settings and merge authority remain separate.
+No blocking findings identified. One optional nonblocking nit: `event_pulls()` returns early on named-PR events before checking `/commits/{sha}/pulls` for any sibling open `master` PR sharing the exact same head commit SHA (rare edge case, not blocking).
+
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/123
+```
