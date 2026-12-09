@@ -1,3 +1,8 @@
+<!-- current-external-gates-135-20261208-2330 -->
+## Current external gate evidence — 2026-12-09
+
+**Waiting External Review.** Current-head [qualified-approval coverage](https://github.com/sonic-net/sonic-snmpagent/pull/410#issuecomment-7544048075) is **5/5 complete**; no missing mapped approval is asserted. [External merge-risk assessment request](https://github.com/sonic-net/sonic-snmpagent/pull/410#issuecomment-7544095641) is a submission receipt only, not a completed risk verdict or merge permission. Existing administrator activation, reporter trust/app and first-live-queue qualification limits remain separate; no settings, tests or target merge were performed.
+
 <!-- decision-sync-7542811451 -->
 ## Current source decision — 2026-12-09
 
