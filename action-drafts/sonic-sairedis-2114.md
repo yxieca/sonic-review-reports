@@ -1,3 +1,7 @@
+> **INACTIVE — Coverage Incomplete.** Original final-text recovery is verified: all three full original finals are retained. The restored full-compliance claim is nevertheless superseded: the second general reviewer made 11 tool-search calls outside the exact read/ls-only assignment. That pass is excluded from qualifying coverage. The first general and separate SME evidence, original findings, dissent and prior coordinator reasoning remain retained; there is no fully qualified current panel recommendation. One execution-compliant independent general pass and final coverage/grounding reconciliation remain missing. Current recommendation HELD; target-action drafts inactive. No replacement panel, target feedback, native test or CI retry was started.
+
+The draft text below is retained as historical analysis only, not authorized current feedback.
+
 # Human-operated target drafts
 
 Target: https://github.com/sonic-net/sonic-sairedis/pull/2114
@@ -5,7 +9,7 @@ Reviewed HEAD: `f21ed6676be0d052dd2e6f485ea20421c438eef9`
 Report: https://github.com/yxieca/sonic-review-reports/pull/144
 Updated: 2026-12-09
 
-## Approve (`#approve`)
+## Historical approve draft (`#approve`)
 
 ```markdown
 Reviewed at `f21ed6676be0` (static source review only; all 21 CI checks passing).
@@ -19,7 +23,7 @@ Two optional nonblocking follow-ups (fine to address separately):
 Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/144
 ```
 
-## Comment without approval (`#comment`)
+## Historical comment draft (`#comment`)
 
 ```markdown
 Reviewed at `f21ed6676be0` (static source review only; all 21 CI checks passing).
