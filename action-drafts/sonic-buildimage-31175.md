@@ -1,8 +1,34 @@
+<!-- report146-source-isolation-correction-20261209 -->
+# Current review qualification — 2026-12-09
+
+> **HELD — Coverage Incomplete.** The retained second-general call audit records reads of a prior reviewer final and panel/task receipt files outside its explicitly assigned source-only packet. Its use of read/ls tools is verified by the retained audit, but a fresh isolated independent source pass is not established by that fact. The second-general contribution is therefore not counted as qualifying independent coverage pending provenance reconciliation. The first general, separate SME, coordinator analysis and N1–N3 remain retained as provisional analysis; no new code defect or withdrawal of credited reasoning is asserted. Current recommendation HELD — Coverage Incomplete; target-action drafts inactive. No replacement panel or target feedback was started.
+
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31175
+
+Report: https://github.com/yxieca/sonic-review-reports/pull/146
+
+Reviewed target HEAD: `97a720ada623f94d6fd6c0e77e3d32cbd9f8be16` · BASE: `3e42d122e927d279144535a91647a88272649d5b`.
+
+## Current issue and gate index
+
+| ID / scope | Disposition |
+| --- | --- |
+| N1 | Retained provisional nonblocking permissions/multi-ASIC follow-up; no new blocker asserted. |
+| N2 | Retained provisional nonblocking restart-cleanup and boot-glob follow-up. |
+| N3 | Retained provisional fixture/description nit. |
+| Independent coverage | Second general source-only provenance is unqualified; original compliant general/SME evidence remains retained. Coverage/grounding reconciliation must complete before a current panel verdict or feedback draft is offered. |
+
+## Reader actions
+
+[Named inactive status page](https://yxieca.github.io/sonic-review-reports/sonic-buildimage-31175.html) · [Target discussion](https://github.com/sonic-net/sonic-buildimage/pull/31175). Earlier drafts are historical, not submission-ready. This static assessment did not execute native tests, build an image or reproduce CI.
+
+## Historical draft text — inactive, not authorized current feedback
+
 # Action Drafts: sonic-net/sonic-buildimage#31175
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/31175
 - **Reviewed HEAD:** `97a720ada623f94d6fd6c0e77e3d32cbd9f8be16`
-- **Status:** Active (HELD — human-operated target actions only)
+- **Status:** INACTIVE — independent coverage qualification unresolved.
 
 ## Approve with comment (`#approve`)
 
