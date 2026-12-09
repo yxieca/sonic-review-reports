@@ -1,3 +1,11 @@
+<!-- external-risk-20261208-2230 -->
+
+## External rollout validation remains unqualified — 2026-12-09
+
+The current-head external [merge-risk assessment](https://github.com/sonic-net/sonic-dhcpmon/pull/133#issuecomment-7541698693) requests validation before merge: a controlled live merge-queue entry, expected check-app/ruleset bindings, agentless Azure queue contexts, fail-closed behavior and timeout/cleanup verification. These are attributed external rollout requirements, not newly confirmed source defects or tests executed by this review. The verified prior source approval is preserved; green ordinary PR checks do not prove queue-path qualification. **Waiting External Review** replaces Ready to Merge until the responsible rollout owner supplies that evidence or explicitly resolves the external requirement. No duplicate approval, native execution, queue entry, CI retry or target merge is authorized or performed. Historical approval drafts are inactive; do not resubmit.
+
+## Preserved report and draft history — not current submission instructions
+
 <!-- decision7541405750-receipt -->
 
 ## Current target submission status — 2026-12-09
