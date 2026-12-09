@@ -1,32 +1,27 @@
-# Feedback drafts — sonic-dbsyncd #108
+# Human-operated target drafts
 
-Report: https://github.com/yxieca/sonic-review-reports/pull/119
+Target: https://github.com/sonic-net/sonic-dbsyncd/pull/108
 Reviewed HEAD: `19d177218d4e4d5ce46dbe51cc1d88f15a5a54a0`
+Report: https://github.com/yxieca/sonic-review-reports/pull/119
+Updated: 2026-12-08 (R1 downgraded to P3 nonblocking nit; R2 remains open)
 
-Freshness warning: verify current target revision and discussion before any submission.
+## Comment as questions (`#questions`)
 
-## Comment as questions
+```markdown
+Reviewed at `19d177218d4e` (static source review only).
 
-The existing shared-SHA concerns remain applicable to the reviewed source; please continue the existing discussions rather than reposting this draft.
+Shared-head PR discovery (`R1`, two open `master` PRs sharing the exact same head commit SHA) is treated as a nonblocking nit. One remaining question on queue/PR collision handling (`R2` in `resolve_targets`/`reconcile`): on queue events, collision detection only inspects `workflow_run.pull_requests`, and on PR events `queue_targets` is always empty because queue processing returns first — is a PR/queue SHA collision already prevented elsewhere, or should both paths check destination-wide membership?
 
-1. Shared-head discovery: in .github/scripts/merge_readiness.py:event_pulls (lines173–216), a named PR/manual event sets found and skips associated-PR expansion; reconcile (lines501–535) groups only those discovered numbers. When a sibling master PR shares the head but has failing/pending test-merge checks, a passing named PR can publish success for both. Could you expand every resolved head to all applicable open PRs before evaluation, or explain the invariant excluding this? Existing discussion: https://github.com/sonic-net/sonic-dbsyncd/pull/108#discussion_r4816767301 .
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/119
+```
 
-2. Policy collision: reconcile (lines464–516) checks queue-event pull references only; its PR-path queue_targets guard cannot fire because nonempty queue processing returns first. If a PR head equals a queue SHA omitted from event references, either policy can overwrite the other. Could you independently check PR/queue membership and reject collisions in both paths? Existing discussions: https://github.com/sonic-net/sonic-dbsyncd/pull/108#discussion_r4816851691 and https://github.com/sonic-net/sonic-dbsyncd/pull/108#discussion_r4816940205 . These are conditional source-path concerns, not a reproduced live bypass.
+## Request changes (`#request-changes`)
 
-The documented separately trusted reporter and administrator-activation holds remain in force. No new feedback is needed while those existing threads await the author.
+```markdown
+Reviewed at `19d177218d4e` (static source review only).
 
-Reviewed HEAD: `19d177218d4e4d5ce46dbe51cc1d88f15a5a54a0`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/pull/119
+Holding for one remaining finding (shared-head PR discovery `R1` is downgraded to a nonblocking nit):
+- **Queue/PR SHA collision guards (`resolve_targets`/`reconcile`):** On queue events, the collision check only inspects `workflow_run.pull_requests`, while on PR events the `queue_targets` collision guard is unreachable because queue processing returns first. Please independently check destination-wide PR and merge-queue membership in both paths (or document the invariant preventing collision).
 
-## Request changes with comments
-
-The existing shared-SHA concerns remain applicable to the reviewed source; please continue the existing discussions rather than reposting this draft.
-
-1. Shared-head discovery: in .github/scripts/merge_readiness.py:event_pulls (lines173–216), a named PR/manual event sets found and skips associated-PR expansion; reconcile (lines501–535) groups only those discovered numbers. When a sibling master PR shares the head but has failing/pending test-merge checks, a passing named PR can publish success for both. Could you expand every resolved head to all applicable open PRs before evaluation, or explain the invariant excluding this? Existing discussion: https://github.com/sonic-net/sonic-dbsyncd/pull/108#discussion_r4816767301 .
-
-2. Policy collision: reconcile (lines464–516) checks queue-event pull references only; its PR-path queue_targets guard cannot fire because nonempty queue processing returns first. If a PR head equals a queue SHA omitted from event references, either policy can overwrite the other. Could you independently check PR/queue membership and reject collisions in both paths? Existing discussions: https://github.com/sonic-net/sonic-dbsyncd/pull/108#discussion_r4816851691 and https://github.com/sonic-net/sonic-dbsyncd/pull/108#discussion_r4816940205 . These are conditional source-path concerns, not a reproduced live bypass.
-
-The documented separately trusted reporter and administrator-activation holds remain in force. No new feedback is needed while those existing threads await the author.
-
-Reviewed HEAD: `19d177218d4e4d5ce46dbe51cc1d88f15a5a54a0`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/pull/119
-
-Changes are requested for the unresolved policy conditions described above; repository settings and merge authority remain separate.
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/119
+```
