@@ -1,3 +1,7 @@
+> **INACTIVE — Coverage Incomplete.** Coverage correction — 2026-12-09: the three original independent jobs completed, but each retained final is only an approximately 2,000-character excerpt ending mid-finding. Full original reports and tool-read coverage cannot currently be verified; supported session-history lookup of the original job/run keys returns No session found after cleanup. The earlier full-coverage claim is superseded. Source conclusions and N1/N2 remain retained as provisional analysis, not a fully qualified panel recommendation. Target-action drafts are inactive pending recovery of the original evidence and completed coverage/grounding reconciliation. No replacement panel or target feedback was submitted.
+
+## Historical drafts — not submission instructions
+
 # Human-operated target drafts
 
 Target: https://github.com/sonic-net/sonic-mgmt/pull/28414
@@ -5,7 +9,11 @@ Reviewed HEAD: `b8da11a365b16f6ded10cac9b531f44f82d768bf`
 Report: https://github.com/yxieca/sonic-review-reports/pull/145
 Updated: 2026-12-09
 
-## Approve (`#approve`)
+> **INACTIVE — Coverage Incomplete.** Coverage correction — 2026-12-09: the three original independent jobs completed, but each retained final is only an approximately 2,000-character excerpt ending mid-finding. Full original reports and tool-read coverage cannot currently be verified; supported session-history lookup of the original job/run keys returns No session found after cleanup. The earlier full-coverage claim is superseded. Source conclusions and N1/N2 remain retained as provisional analysis, not a fully qualified panel recommendation. Target-action drafts are inactive pending recovery of the original evidence and completed coverage/grounding reconciliation. No replacement panel or target feedback was submitted.
+
+The following original draft bodies are retained only as historical text; they are not current submission drafts.
+
+## Historical approve draft (`#approve`)
 
 ```markdown
 Reviewed at `b8da11a365b1` (static source review only; all 17 CI checks passing).
@@ -19,7 +27,7 @@ Two minor nonblocking notes:
 Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/145
 ```
 
-## Comment without approval (`#comment`)
+## Historical comment draft (`#comment`)
 
 ```markdown
 Reviewed at `b8da11a365b1` (static source review only; all 17 CI checks passing).
