@@ -1,24 +1,27 @@
-# Feedback drafts — sonic-dhcp-relay #186
+# Human-operated target drafts
 
-Report: https://github.com/yxieca/sonic-review-reports/pull/120
+Target: https://github.com/sonic-net/sonic-dhcp-relay/pull/186
 Reviewed HEAD: `1340e7284869ba6d33c911125782c7ea67723176`
+Report: https://github.com/yxieca/sonic-review-reports/pull/120
+Updated: 2026-12-08 (R1 downgraded to P3 nonblocking nit; R2 remains open)
 
-Freshness warning: verify current target revision and discussion before any submission.
+## Comment as questions (`#questions`)
 
-## Comment as questions
+```markdown
+Reviewed at `1340e7284869` (static source review only).
 
-A distinct conditional queue/PR collision remains in .github/scripts/merge_readiness.py:reconcile, lines464–516. The queue branch checks only workflow_run.pull_requests and returns before ordinary PR discovery; the PR-branch queue_targets guard cannot fire with a nonempty queue set. If an open master PR uses a queue commit as its head but is omitted from event references, queue-only success can be written to its PR status destination without its PR checks; a later PR event can overwrite queue failure with PR-policy success. Could you independently resolve PR-head and queue membership for each destination and reject collisions in both paths, or establish the invariant making this impossible? No live bypass or merge-group execution was reproduced.
+Shared-head PR discovery (`R1`, two open `master` PRs sharing the exact same head commit SHA) is treated as a nonblocking nit. One remaining question on queue/PR collision handling (`R2` in `resolve_targets`/`reconcile`): on queue events, collision detection only inspects `workflow_run.pull_requests`, and on PR events `queue_targets` is always empty because queue processing returns first — is a PR/queue SHA collision already prevented elsewhere, or should both paths check destination-wide membership?
 
-The separate shared-head discovery issue is already raised at https://github.com/sonic-net/sonic-dhcp-relay/pull/186#discussion_r4816771986 and https://github.com/sonic-net/sonic-dhcp-relay/pull/186#discussion_r4816872789 ; continue those threads instead of duplicating them. Per-SHA serialization and the metadata-only resolver correction are credited, but do not expand the evaluated PR set. The separately trusted reporter and administrator-activation holds remain in force.
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/120
+```
 
-Reviewed HEAD: `1340e7284869ba6d33c911125782c7ea67723176`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/pull/120
+## Request changes (`#request-changes`)
 
-## Request changes with comments
+```markdown
+Reviewed at `1340e7284869` (static source review only).
 
-A distinct conditional queue/PR collision remains in .github/scripts/merge_readiness.py:reconcile, lines464–516. The queue branch checks only workflow_run.pull_requests and returns before ordinary PR discovery; the PR-branch queue_targets guard cannot fire with a nonempty queue set. If an open master PR uses a queue commit as its head but is omitted from event references, queue-only success can be written to its PR status destination without its PR checks; a later PR event can overwrite queue failure with PR-policy success. Could you independently resolve PR-head and queue membership for each destination and reject collisions in both paths, or establish the invariant making this impossible? No live bypass or merge-group execution was reproduced.
+Holding for one remaining finding (shared-head PR discovery `R1` is downgraded to a nonblocking nit):
+- **Queue/PR SHA collision guards (`resolve_targets`/`reconcile`):** On queue events, the collision check only inspects `workflow_run.pull_requests`, while on PR events the `queue_targets` collision guard is unreachable because queue processing returns first. Please independently check destination-wide PR and merge-queue membership in both paths (or document the invariant preventing collision).
 
-The separate shared-head discovery issue is already raised at https://github.com/sonic-net/sonic-dhcp-relay/pull/186#discussion_r4816771986 and https://github.com/sonic-net/sonic-dhcp-relay/pull/186#discussion_r4816872789 ; continue those threads instead of duplicating them. Per-SHA serialization and the metadata-only resolver correction are credited, but do not expand the evaluated PR set. The separately trusted reporter and administrator-activation holds remain in force.
-
-Reviewed HEAD: `1340e7284869ba6d33c911125782c7ea67723176`. Static source assessment only: no reviewer-executed tests, native imports, builds, services, hardware actions or CI retries. Hosted CI and author validation are attributed evidence, not reviewer reproduction. Detailed review: https://github.com/yxieca/sonic-review-reports/pull/120
-
-Changes are requested for the unresolved policy conditions described above; repository settings and merge authority remain separate.
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/120
+```
