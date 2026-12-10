@@ -1,3 +1,21 @@
+# Archived source review — target MERGED
+
+<!-- terminal-archive-report14-20261209 -->
+Target: https://github.com/sonic-net/sonic-mgmt/pull/28599 · Report: https://github.com/yxieca/sonic-review-reports/pull/14
+
+The target merged at `2026-12-10T03:22:19Z` with merge commit `5710e85b67904ceec22f76b70f09502cdd71154a` and terminal target HEAD `85661d61bfde1285ce38e062317cc65606fb8cca`. An existing [current-head approval](https://github.com/sonic-net/sonic-mgmt/pull/28599#pullrequestreview-6265281892) was reconciled without duplicate submission. Its assistant-submission provenance is not established, so no assistant-submitted approval before merge is claimed. This does not imply the report was unused or ignored.
+
+## Terminal finding outcomes
+
+| ID | Outcome |
+|---|---|
+| Q1 | Nonblocking small-prefix support question and explicit support acceptance preserved; earlier claimed skip implementation remains unverified, not silently marked fixed. |
+| Coverage | Completed original independent source review, changed-scope evidence where applicable, dissent and coordinator grounding preserved below. No new source review or native execution during archival. |
+
+The completed original independent review and its dissent, existing feedback receipts, static-source limits and historical conclusions are preserved below. Any newer target corrections and author claims not covered by the retained reviewed revision remain unverified. Target merge retires actionable follow-up without claiming source reconciliation was performed or that open findings were fixed. Temporary actions are retired; earlier readiness states and drafts below are historical, not submission instructions. No new tests, hardware qualification, target feedback, target merge or CI retry occurred during archival.
+
+## Historical drafts — not actionable
+
 > **Existing target approval — do not repeat feedback.** The current-head review and accepted support explanation are linked in the report. Earlier drafts below are historical, not a new submission request. No new assistant target action was submitted.
 
 # Current revision-pinned feedback
