@@ -1,3 +1,52 @@
+<!-- merge-contract-report116-20261210-1430 -->
+# Current merge-contract assessment — HEAD `5dda02b12732`
+
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31488  
+Report: https://github.com/yxieca/sonic-review-reports/pull/116  
+Current HEAD: `5dda02b1273253b2067be829fc8e5c8ada23c8e5`  
+Current BASE: `492777d8213a2d28bd5f7a6688ac20c2f028f0d1`  
+Prior assessed HEAD: `a7b62883299e80cb657136c947f05032495f5205`  
+Date: 2026-12-10
+
+## Recommendation and current gate
+
+**No new blocking defect established in the bounded merge-contract follow-up. Full-review acceptance remains HELD: Needs Report Update / Coverage Incomplete.** This merge does not restore missing historical review evidence. Target actions remain inactive. No target feedback or approval is submitted.
+
+## Current issue index
+
+| ID | Current disposition | Evidence / next action |
+|---|---|---|
+| R1 | Declared producer mismatch corrected; generated-plan execution not independently reproduced | Current source still selects source-built `bitarray@2.8.5.sonic.1`; prior runtime-input correction survives. Original coverage/evidence qualification remains pending. |
+| N1 | Fixed in source; correction retained | Corrected bitarray/legacy SDK documentation survives unchanged. |
+| N2 | Optional P3 failure-artifact diagnostics follow-up, nonblocking | The AMD64 lock-test step and later success-gated upload remain unchanged; retain available failure log/plan/XML as an optional improvement. |
+
+## What changed, and what did not
+
+The new HEAD is a two-parent merge of the prior HEAD and current master BASE. The three original commits remain in history. Direct content hashing verifies **18 of the 19 files in the current PR diff are byte-identical to the prior assessed HEAD**. The nineteenth, `MODULE.bazel`, combines inherited master changes with the retained Python source-dependency and VS bitarray corrections. The current target diff no longer contains the old root Go ZIP-lock file.
+
+- **Go ZIP lock is superseded upstream, not an isolated lost fix.** Current [MODULE.bazel:31–35](https://github.com/sonic-net/sonic-buildimage/blob/5dda02b1273253b2067be829fc8e5c8ada23c8e5/MODULE.bazel#L31-L35) no longer registers the root ZIP-lock extension/plan. The updater, lock file and associated workflow hooks are absent in current BASE as well as HEAD. The old go-redis ZIP-entry correction is historical, not a current executable requirement. [Resolution collection:93–177](https://github.com/sonic-net/sonic-buildimage/blob/5dda02b1273253b2067be829fc8e5c8ada23c8e5/tools/bazel/ci/resolution.py#L93-L177) still retains the generated module lock and graph without reading that deleted root ZIP file. This is source-contract inspection, not proof of external checksum enforcement or successful provenance execution.
+- **Inherited Redis correction is preserved.** [MODULE.bazel:44–52](https://github.com/sonic-net/sonic-buildimage/blob/5dda02b1273253b2067be829fc8e5c8ada23c8e5/MODULE.bazel#L44-L52), the [patch export](https://github.com/sonic-net/sonic-buildimage/blob/5dda02b1273253b2067be829fc8e5c8ada23c8e5/src/redis-dump-load.patch/BUILD.bazel#L1-L5) and [series](https://github.com/sonic-net/sonic-buildimage/blob/5dda02b1273253b2067be829fc8e5c8ada23c8e5/src/redis-dump-load.patch/series#L1-L4) include [patch 0004](https://github.com/sonic-net/sonic-buildimage/blob/5dda02b1273253b2067be829fc8e5c8ada23c8e5/src/redis-dump-load.patch/0004-Forward-Unix-socket-for-pretty-dumps.patch#L1-L10), forwarding `unix_socket_path` for pretty file dumps. The [compatibility regression:38–44](https://github.com/sonic-net/sonic-buildimage/blob/5dda02b1273253b2067be829fc8e5c8ada23c8e5/src/sonic-py-common/tests/test_redis_dump_load_compatibility.py#L38-L44) is also inherited from BASE. The unchanged [source-test runner:77–104](https://github.com/sonic-net/sonic-buildimage/blob/5dda02b1273253b2067be829fc8e5c8ada23c8e5/tools/bazel/tests/integration/component_pytest_runner.py#L77-L104) retains the dependency-wheel import path and subprocess propagation. No Redis test or patch application was executed here.
+- **R1 remains corrected in declared source.** [MODULE.bazel:934](https://github.com/sonic-net/sonic-buildimage/blob/5dda02b1273253b2067be829fc8e5c8ada23c8e5/MODULE.bazel#L931-L936) selects `2.8.5.sonic.1`, consistent with [config-engine metadata](https://github.com/sonic-net/sonic-buildimage/blob/5dda02b1273253b2067be829fc8e5c8ada23c8e5/src/sonic-config-engine/BUILD.bazel#L113-L125) and the [VS source-producer plan](https://github.com/sonic-net/sonic-buildimage/blob/5dda02b1273253b2067be829fc8e5c8ada23c8e5/tools/bazel/image/vs/python/BUILD.bazel#L90-L120). The VS runtime input file, wrapper and [AMD64 lock-test declaration](https://github.com/sonic-net/sonic-buildimage/blob/5dda02b1273253b2067be829fc8e5c8ada23c8e5/tools/bazel/image/vs/python/BUILD.bazel#L142-L163) are byte-identical to the prior correction. No fresh canonical digest regeneration or native runtime validation is claimed.
+- The [Python-2-only Jinja bound](https://github.com/sonic-net/sonic-buildimage/blob/5dda02b1273253b2067be829fc8e5c8ada23c8e5/src/sonic-config-engine/setup.py#L20-L43) also comes from BASE. Its misleading comment/broadened constraint is not introduced by this merge's PR-specific Python-3 fix; no incompatible installed selection was demonstrated. It is not retained as a new PR blocker.
+
+## Discussion reconciliation
+
+The [existing bitarray thread](https://github.com/sonic-net/sonic-buildimage/pull/31488#discussion_r4835913527) remains unresolved on GitHub, but its old version assertion is not evidence that the current declared pin regressed. The [author's earlier response](https://github.com/sonic-net/sonic-buildimage/pull/31488#issuecomment-7510537910) and prior correction history remain preserved below. The newer [external review](https://github.com/sonic-net/sonic-buildimage/pull/31488#pullrequestreview-6289387847) notes the previously reported DHCP native-runner abort before test collection; that runtime/CI qualification is not a newly reproduced source defect. Later pipeline-start comments are not successful validation and were not retried by this review. No duplicate target comment or thread resolution is warranted from this follow-up.
+
+## Review evidence and limits
+
+Two initial general source roles and a separate SME lens examined this bounded merge/upstream contract scope, followed by coordinator grounding and current-head/base verification. One original general role initially misread old discussion as a current bitarray regression and misclassified inherited Redis/Jinja changes. Its same-original addendum corrected the source assertions, but the actual call audit shows that continuation also read a prior report and a peer result outside its assigned packet. **That addendum is excluded as independent second-general evidence.** The initial dissent and non-independent addendum are retained, not silently discarded. The other initial general role and SME evidence remain preserved. A qualified current second-general reconciliation is still missing; this update does not claim complete current coverage. No stale allegation was sent to the target.
+
+This is **not a fresh full-review panel or replacement for the original missing evidence**. Long lock files, external registry implementations and portions of unchanged fixtures/full-diff context were not fully re-reviewed. Original complete-final retention, independent-role, full-source/lock and exact-base-provenance qualification holds remain. Sanitized history/export receipts are retained privately; display-capped or masked content is not certified as canonical raw bytes. Current drafts stay inactive until those obligations are actually reconciled.
+
+Static source/discussion inspection only. No target tests/imports/evaluators, package installs, builds, hardware/services, target merge, target feedback, or CI retry. Earlier author/hosted test claims remain attributed rather than reproduced.
+
+## Reader actions
+
+[Named inactive action page](https://yxieca.github.io/sonic-review-reports/sonic-buildimage-31488.html). No submission-ready draft is offered. The historical findings and drafts below retain their original revision context and are **not current submission instructions**.
+
+## Historical inactive drafts — do not submit
+
 <!-- correction-a7b628-report116-20261208-2330 -->
 # Current correction assessment — source HEAD `a7b62883299e`
 
