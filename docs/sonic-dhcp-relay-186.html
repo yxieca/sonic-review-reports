@@ -25,28 +25,43 @@
   Recommendation: <strong>APPROVE</strong> (R1 &amp; R2 downgraded to P3 nonblocking nits)
 </div>
 
+<p><strong>Freshness warning:</strong> These drafts apply only to HEAD <code>1340e7284869ba6d33c911125782c7ea67723176</code>. Recheck the current target revision and discussion before pasting. Copying or opening GitHub does not submit feedback.</p>
 <section id="approve">
   <h2>Approve with comment</h2>
-  <textarea id="approve-text">LGTM at `1340e7284869` (static source review only).
+  <textarea id="approve-text">LGTM for the reviewed source revision; no blocking findings.
 
-Both shared-SHA edge cases (`R1` shared-head PR discovery and `R2` event-local vs destination-wide queue/PR SHA collision guards in `resolve_targets`/`reconcile`) are tracked as nonblocking follow-up nits rather than blockers. Aggregate activation remains separately gated per the PR/README rollout plan.</textarea>
+Two optional P3 nonblocking follow-ups in `.github/scripts/merge_readiness.py`:
+
+- **R1 — shared-head discovery:** `event_pulls` can return its named PR before associated-PR lookup (`https://github.com/sonic-net/sonic-dhcp-relay/blob/1340e7284869ba6d33c911125782c7ea67723176/.github/scripts/merge_readiness.py#L173-L216`); if another open master PR shares that head, its evaluation can be omitted from the common-SHA status. Optional hardening: enumerate all applicable open PRs for that destination before combining their evaluations.
+- **R2 — queue/PR membership:** `resolve_targets`/`reconcile` check queue/PR collisions using event-local membership (`https://github.com/sonic-net/sonic-dhcp-relay/blob/1340e7284869ba6d33c911125782c7ea67723176/.github/scripts/merge_readiness.py#L443-L516`); an omitted PR whose head equals a queue SHA can miss the other policy. Optional hardening: independently establish both memberships for each publication destination.
+
+These are conditional follow-ups, not blockers or approval conditions; no live collision or evaluator execution was demonstrated. Aggregate activation remains separately gated by the trusted reporter and administrator validation in the PR/README. Static source review only; no new runtime test or build performed.
+
+Reviewed HEAD: `1340e7284869ba6d33c911125782c7ea67723176`.
+Full report and preserved evidence: https://github.com/yxieca/sonic-review-reports/pull/120.</textarea>
   <div class="row">
     <button onclick="copyDraft('approve-text','approve-status')">Copy draft</button>
-    <a class="btn" href="https://github.com/sonic-net/sonic-dhcp-relay/pull/186/files#submit-review" target="_blank" rel="noopener">Open GitHub review box</a>
+    <a class="btn" href="https://github.com/sonic-net/sonic-dhcp-relay/pull/186/files#submit-review" target="_blank" rel="noopener noreferrer">Open GitHub review box</a>
     <span id="approve-status" class="status"></span>
   </div>
 </section>
 
 <section id="comment">
   <h2>Comment without approval</h2>
-  <textarea id="comment-text">Reviewed at `1340e7284869` (static source review only) — no blocking findings.
+  <textarea id="comment-text">Source review found no blocking findings; the following are optional follow-ups, not a formal approval.
 
-Two nonblocking follow-up nits noted for future hardening in `.github/scripts/merge_readiness.py`:
-- **R1 (P3):** Named-PR event discovery returns before associated-PR lookup when two open `master`-targeting PRs share the exact same head SHA.
-- **R2 (P3):** Queue/PR SHA collision checks in `resolve_targets`/`reconcile` are event-local rather than destination-wide.</textarea>
+Two optional P3 nonblocking follow-ups in `.github/scripts/merge_readiness.py`:
+
+- **R1 — shared-head discovery:** `event_pulls` can return its named PR before associated-PR lookup (`https://github.com/sonic-net/sonic-dhcp-relay/blob/1340e7284869ba6d33c911125782c7ea67723176/.github/scripts/merge_readiness.py#L173-L216`); if another open master PR shares that head, its evaluation can be omitted from the common-SHA status. Optional hardening: enumerate all applicable open PRs for that destination before combining their evaluations.
+- **R2 — queue/PR membership:** `resolve_targets`/`reconcile` check queue/PR collisions using event-local membership (`https://github.com/sonic-net/sonic-dhcp-relay/blob/1340e7284869ba6d33c911125782c7ea67723176/.github/scripts/merge_readiness.py#L443-L516`); an omitted PR whose head equals a queue SHA can miss the other policy. Optional hardening: independently establish both memberships for each publication destination.
+
+These are conditional follow-ups, not blockers or approval conditions; no live collision or evaluator execution was demonstrated. Aggregate activation remains separately gated by the trusted reporter and administrator validation in the PR/README. Static source review only; no new runtime test or build performed.
+
+Reviewed HEAD: `1340e7284869ba6d33c911125782c7ea67723176`.
+Full report and preserved evidence: https://github.com/yxieca/sonic-review-reports/pull/120.</textarea>
   <div class="row">
     <button onclick="copyDraft('comment-text','comment-status')">Copy draft</button>
-    <a class="btn secondary" href="https://github.com/sonic-net/sonic-dhcp-relay/pull/186#issuecomment-new" target="_blank" rel="noopener">Open GitHub comment box</a>
+    <a class="btn secondary" href="https://github.com/sonic-net/sonic-dhcp-relay/pull/186#issuecomment-new" target="_blank" rel="noopener noreferrer">Open GitHub comment box</a>
     <span id="comment-status" class="status"></span>
   </div>
 </section>
@@ -54,10 +69,10 @@ Two nonblocking follow-up nits noted for future hardening in `.github/scripts/me
 <script>
 function copyDraft(id, statusId) {
   const el = document.getElementById(id);
-  navigator.clipboard.writeText(el.value).then(() => {
-    document.getElementById(statusId).textContent = "Copied!";
-    setTimeout(() => { document.getElementById(statusId).textContent = ""; }, 2000);
-  });
+  const status = document.getElementById(statusId);
+  const fallback = () => { el.focus(); el.select(); status.textContent = "Select and copy manually; nothing was submitted."; };
+  if (!navigator.clipboard) { fallback(); return; }
+  navigator.clipboard.writeText(el.value).then(() => { status.textContent = "Copied — paste and submit yourself on GitHub."; }).catch(fallback);
 }
 </script>
 </body>
