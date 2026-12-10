@@ -1,3 +1,12 @@
+<!-- external-approval-report116-20261210-1530 -->
+## 2026-12-10 — external approval and remaining evidence gate
+
+An [external current-head approval](https://github.com/sonic-net/sonic-buildimage/pull/31488#pullrequestreview-6289996099) accepts the patched source SDK selection and reports byte-identical config-engine lock regeneration, with bitarray 2.8.1 → 2.8.5 as the version movement in config-engine and PMON. These are attributed reviewer observations, not independently reproduced validation here. The reviewer asks to align the title/body/changelog with upstream removal of the Go ZIP-lock change, and lists nonblocking follow-ups on duplicated update-command text, SDK revision wording, repeated ijson pins and a displaced SDK comment. These external nits are not newly adopted blocking findings or independently source-qualified report findings.
+
+The review's CI-green statement is not current required-CI completion: this cadence's live required-check read has Azure.sonic-buildimage QUEUED, while Semgrep and EasyCLA pass; Azure platform builds are in progress. The status rollup does not separately prove the claimed DHCP CLI/VS lock-test execution. No CI rerun or native validation was requested or performed.
+
+**Needs Report Update / Coverage Incomplete remains the controlling gate.** External approval does not repair missing independent-role/source-retention evidence, authorize target feedback, or enable the inactive action drafts. R1 remains corrected in declared source, N1 fixed, N2 optional; prior findings, dissent, history and original ownership remain unchanged. No own target approval is claimed.
+
 <!-- merge-contract-report116-20261210-1430 -->
 # Current merge-contract assessment — HEAD `5dda02b12732`
 
