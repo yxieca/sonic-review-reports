@@ -1,3 +1,22 @@
+# Archived source review — target MERGED
+
+<!-- terminal-archive-report128-20261209 -->
+Target: https://github.com/sonic-net/sonic-mgmt-common/pull/321 · Report: https://github.com/yxieca/sonic-review-reports/pull/128
+
+The target merged at `2026-12-10T03:22:42Z` with merge commit `18fc0ecd9e485401f869af08c5f7c784a3315c93` and terminal target HEAD `1d7a3f98445a2fca6495641ec09fd7a700d1eb68`. An assistant-submitted [source approval](https://github.com/sonic-net/sonic-mgmt-common/pull/321#pullrequestreview-6255937042) at the covered terminal head is verified before target merge; no new target feedback is submitted.
+
+## Terminal finding outcomes
+
+| ID | Outcome |
+|---|---|
+| N1 | Optional queue-ref ruleset rollout-guide documentation clarification retained; target merge does not prove a documentation correction or live ruleset qualification. |
+| External readiness | Attributed medium-risk before-merge validation recommendation remains historical; target merge alone does not establish combined-SHA queue, app binding, timeout or failure-path validation. |
+| Coverage | Completed original independent source review, changed-scope evidence where applicable, dissent and coordinator grounding preserved below. No new source review or native execution during archival. |
+
+The completed original independent review and its dissent, existing feedback receipts, static-source limits and historical conclusions are preserved below. Any newer target corrections and author claims not covered by the retained reviewed revision remain unverified. Target merge retires actionable follow-up without claiming source reconciliation was performed or that open findings were fixed. Temporary actions are retired; earlier readiness states and drafts below are historical, not submission instructions. No new tests, hardware qualification, target feedback, target merge or CI retry occurred during archival.
+
+## Historical drafts — not actionable
+
 <!-- late-risk-7544206437 -->
 ## Completed external merge-risk assessment — 2026-12-09
 
