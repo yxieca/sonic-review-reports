@@ -1,3 +1,14 @@
+<!-- report92-external-review-6281793386 -->
+## Current external review and author gate — 2026-12-10 UTC
+
+**Waiting Author Response.** Target HEAD remains `1f23c3c8906dbe109074ba7e104e19e6c57d5287`. A current-head [external Changes Requested review](https://github.com/sonic-net/sonic-mgmt/pull/28936#pullrequestreview-6281793386) is effective. This is another reviewer’s verdict, not an assistant-submitted target action. No report decision or second target feedback is requested for concerns already in that discussion.
+
+The external review repeats the already-grounded persistent-save concern R1, UART timing R2 and platform-API cleanup R3, alongside existing nits and hardware qualification. It also asserts proxy-startup teardown and other platform/precondition concerns which are recorded as external claims, not new independently confirmed findings. Current R1/R2/R3 and prior submitted questions remain unchanged; the author can answer in the existing target discussions without duplicate feedback.
+
+Earlier source findings, stable IDs, full-review coverage and discussion/submission history remain preserved. No source recommendation is changed merely from an external verdict. Historical target drafts are inactive while this external gate is unresolved; source acceptance, CI and product/hardware qualification remain separate. No target feedback, merge, native test, build or CI retry was performed.
+
+## Historical drafts — inactive while external author gate remains
+
 <!-- report92-r3-fixture-ownership-20261208 -->
 
 # Current issue update — 2026-12-08
