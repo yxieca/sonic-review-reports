@@ -1,31 +1,64 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sonic-dbsyncd #108 — review drafts</title><style>body{max-width:980px;margin:2rem auto;padding:0 1rem;font:16px system-ui}textarea{width:100%;min-height:22rem;font:14px ui-monospace,monospace}button{padding:.6rem 1rem;margin:.4rem .4rem .4rem 0;cursor:pointer}.warn{background:#fff8db;border:1px solid #e6c200;padding:.75rem 1rem;border-radius:6px}</style></head><body><h1>sonic-dbsyncd #108 — review drafts</h1><p class="warn"><strong>Freshness check:</strong> Reviewed at HEAD <code>19d177218d4e</code> (BASE <code>8a03f469f496</code>). R1 (shared-head PR discovery) downgraded to P3 nonblocking nit on 2026-12-08. Verify the target PR has not received new commits before submitting. Nothing is submitted automatically.</p><p>Target: <a href="https://github.com/sonic-net/sonic-dbsyncd/pull/108" target="_blank" rel="noopener noreferrer">https://github.com/sonic-net/sonic-dbsyncd/pull/108</a> · Report: <a href="https://github.com/yxieca/sonic-review-reports/pull/119" target="_blank" rel="noopener noreferrer">https://github.com/yxieca/sonic-review-reports/pull/119</a></p><p>Active draft: <strong id="mode"></strong></p><div><button id="btn-1" type="button">Questions draft</button><button id="btn-2" type="button">Request changes draft</button><button id="btn-open" type="button">Copy draft and open GitHub</button></div><p id="status"></p><textarea id="draft" aria-label="Editable review draft"></textarea><script>const DRAFTS = {"questions": {"label": "Comment as questions (no formal verdict)", "url": "https://github.com/sonic-net/sonic-dbsyncd/pull/108", "body": "Reviewed at `19d177218d4e` (static source review only).\n\nShared-head PR discovery (`R1`, two open `master` PRs sharing the exact same head commit SHA) is treated as a nonblocking nit. One remaining question on queue/PR collision handling (`R2` in `resolve_targets`/`reconcile`): on queue events, collision detection only inspects `workflow_run.pull_requests`, and on PR events `queue_targets` is always empty because queue processing returns first \u2014 is a PR/queue SHA collision already prevented elsewhere, or should both paths check destination-wide membership?\n\nDetailed review report: https://github.com/yxieca/sonic-review-reports/pull/119"}, "request-changes": {"label": "Request changes (formal review)", "url": "https://github.com/sonic-net/sonic-dbsyncd/pull/108/files", "body": "Reviewed at `19d177218d4e` (static source review only).\n\nHolding for one remaining finding (shared-head PR discovery `R1` is downgraded to a nonblocking nit):\n- **Queue/PR SHA collision guards (`resolve_targets`/`reconcile`):** On queue events, the collision check only inspects `workflow_run.pull_requests`, while on PR events the `queue_targets` collision guard is unreachable because queue processing returns first. Please independently check destination-wide PR and merge-queue membership in both paths (or document the invariant preventing collision).\n\nDetailed review report: https://github.com/yxieca/sonic-review-reports/pull/119"}};
-const box = document.getElementById("draft");
-const status = document.getElementById("status");
-const modeLabel = document.getElementById("mode");
-let active = "questions";
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sonic-dbsyncd #108 — review drafts</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; line-height: 1.5; color: #1f2328; }
+  h1 { font-size: 1.35rem; }
+  .meta { color: #57606a; font-size: 0.92rem; margin-bottom: 18px; }
+  section { border: 1px solid #d0d7de; border-radius: 8px; padding: 16px; margin: 16px 0; }
+  textarea { width: 100%; min-height: 160px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88rem; padding: 10px; box-sizing: border-box; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+  button, a.btn { background: #1f883d; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-size: 0.9rem; cursor: pointer; text-decoration: none; }
+  a.btn.secondary { background: #57606a; }
+  .status { font-size: 0.85rem; color: #1a7f37; }
+</style>
+</head>
+<body>
+<h1>sonic-dbsyncd #108 — review drafts</h1>
+<div class="meta">
+  Target: <a href="https://github.com/sonic-net/sonic-dbsyncd/pull/108">sonic-net/sonic-dbsyncd#108</a> ·
+  HEAD: <code>19d177218d4e</code> ·
+  Report: <a href="https://github.com/yxieca/sonic-review-reports/pull/119">Report #119</a> ·
+  Recommendation: <strong>APPROVE</strong> (R1 &amp; R2 downgraded to P3 nonblocking nits)
+</div>
 
-function selectMode(name) {
-  active = DRAFTS[name] ? name : "questions";
-  box.value = DRAFTS[active].body;
-  modeLabel.textContent = DRAFTS[active].label;
-  status.textContent = "";
+<section id="approve">
+  <h2>Approve with comment</h2>
+  <textarea id="approve-text">LGTM at `19d177218d4e` (static source review only).
+
+Both shared-SHA edge cases (`R1` shared-head PR discovery and `R2` event-local vs destination-wide queue/PR SHA collision guards in `resolve_targets`/`reconcile`) are tracked as nonblocking follow-up nits rather than blockers. Aggregate activation remains separately gated per the PR/README rollout plan.</textarea>
+  <div class="row">
+    <button onclick="copyDraft('approve-text','approve-status')">Copy draft</button>
+    <a class="btn" href="https://github.com/sonic-net/sonic-dbsyncd/pull/108/files#submit-review" target="_blank" rel="noopener">Open GitHub review box</a>
+    <span id="approve-status" class="status"></span>
+  </div>
+</section>
+
+<section id="comment">
+  <h2>Comment without approval</h2>
+  <textarea id="comment-text">Reviewed at `19d177218d4e` (static source review only) — no blocking findings.
+
+Two nonblocking follow-up nits noted for future hardening in `.github/scripts/merge_readiness.py`:
+- **R1 (P3):** Named-PR event discovery returns before associated-PR lookup when two open `master`-targeting PRs share the exact same head SHA.
+- **R2 (P3):** Queue/PR SHA collision checks in `resolve_targets`/`reconcile` are event-local rather than destination-wide.</textarea>
+  <div class="row">
+    <button onclick="copyDraft('comment-text','comment-status')">Copy draft</button>
+    <a class="btn secondary" href="https://github.com/sonic-net/sonic-dbsyncd/pull/108#issuecomment-new" target="_blank" rel="noopener">Open GitHub comment box</a>
+    <span id="comment-status" class="status"></span>
+  </div>
+</section>
+
+<script>
+function copyDraft(id, statusId) {
+  const el = document.getElementById(id);
+  navigator.clipboard.writeText(el.value).then(() => {
+    document.getElementById(statusId).textContent = "Copied!";
+    setTimeout(() => { document.getElementById(statusId).textContent = ""; }, 2000);
+  });
 }
-
-window.addEventListener("hashchange", () => selectMode(location.hash.slice(1)));
-selectMode(location.hash.slice(1));
-
-document.getElementById("btn-1").addEventListener("click", () => { location.hash = "questions"; });
-document.getElementById("btn-2").addEventListener("click", () => { location.hash = "request-changes"; });
-document.getElementById("btn-open").addEventListener("click", async () => {
-  const text = box.value;
-  try {
-    await navigator.clipboard.writeText(text);
-    status.textContent = "Draft copied to clipboard. Opening GitHub in a new tab — paste, choose your verdict, and submit.";
-  } catch (e) {
-    box.focus();
-    box.select();
-    status.textContent = "Clipboard unavailable — draft selected for manual copy. Opening GitHub in a new tab.";
-  }
-  window.open(DRAFTS[active].url, "_blank", "noopener,noreferrer");
-});
-</script></body></html>
+</script>
+</body>
+</html>
