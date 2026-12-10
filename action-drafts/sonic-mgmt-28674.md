@@ -1,3 +1,17 @@
+# Current target drafts inactive — evidence qualification pending
+
+Report: https://github.com/yxieca/sonic-review-reports/pull/42
+Target: https://github.com/sonic-net/sonic-mgmt/pull/28674
+HEAD `884d83d5b2004efe94a408189147690880ffc6b3` · BASE `9925ff2fdca2d133ecb053513ca6ba6360693b03`
+
+Substantial TC7 corrections credited: staggered multi-QP cases and explicit True/False setter, required pair capacity, Q6 ACK/NAK, a hard staggered-spread floor, positive-transmit count and noncongested ordering checks. Retained R3/P1 local caller/helper API and QP-support blocker remains; helper restoration still fixes historical R2. Current evidence qualification is incomplete, so no target action is offered.
+
+Two independent general correction-source jobs and a separate SME actually ran with the read/ls-only allowlist, followed by coordinator grounding; previous qualified coverage is reused only over verified unchanged helper/plan bytes. All visible role finals and dissent are retained. The second general role initially skipped the required helper and full author diff, then omitted one claimed diff range: two same-original missing-only continuations supplied the helper and missing diff ranges and explicitly corrected the earlier low-risk/full-read overclaims; no replacement panel was run. Its initial favorable correction assessment is not adopted as whole-test acceptance. Supported history marks the first general assistant final as display-capped and source-response history is elided/capped; current canonical final/source-response qualification is therefore incomplete. Needs Report Update / Coverage Incomplete remains, with target drafts inactive. The original completed review is preserved, not reclassified as never performed; no fresh full-transitive or runtime review is claimed.
+
+No current request-changes/comment/approval draft is offered; do not repost existing external concerns.
+
+## Preserved historical drafts — superseded and inactive
+
 # Current reader drafts — R3 only; Awaiting Reviewer
 
 R1/Q2 are already raised externally and must not be duplicated. R3 is a distinct, newly identified caller-contract blocker that has not been submitted to the target; human review of this new feedback remains pending. Therefore the controlling report state is Awaiting Reviewer, not Waiting Author Response. No target feedback is submitted by this correction.
