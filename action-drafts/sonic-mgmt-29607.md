@@ -1,3 +1,14 @@
+<!-- report115-external-review-6281252469 -->
+## Current external review and author gate — 2026-12-10 UTC
+
+**Waiting Author Response.** Target HEAD remains `16d2ece2898b2a38616ecbe7902110f55e5d6057`. A current-head [external Changes Requested review](https://github.com/sonic-net/sonic-mgmt/pull/29607#pullrequestreview-6281252469) is effective. This is another reviewer’s verdict, not an assistant-submitted target action. No report decision or second target feedback is requested for concerns already in that discussion.
+
+The external review requests companion PMON feature integration and a real-platform run, and raises the prerequisite skip-order concern already documented as L2. The prior source assessment explicitly did not establish a supported-image capability marker or qualify deployed companion product/hardware. L2 remains an explicit limit, not a newly confirmed source blocker. Companion merge and hardware claims have not been reproduced by this monitor; the author should address the existing external review before implementation readiness is claimed.
+
+Earlier source findings, stable IDs, full-review coverage and discussion/submission history remain preserved. No source recommendation is changed merely from an external verdict. Historical target drafts are inactive while this external gate is unresolved; source acceptance, CI and product/hardware qualification remain separate. No target feedback, merge, native test, build or CI retry was performed.
+
+## Historical drafts — inactive while external author gate remains
+
 # Feedback drafts — sonic-mgmt #29607
 
 Report: https://github.com/yxieca/sonic-review-reports/pull/115
