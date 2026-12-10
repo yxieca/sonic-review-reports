@@ -1,3 +1,14 @@
+<!-- report38-external-review-6281542671 -->
+## Current external review and author gate — 2026-12-10 UTC
+
+**Waiting Author Response.** Target HEAD remains `2fc07add58fc6ef901c97a351d926432ab0a35f7`. A current-head [external Changes Requested review](https://github.com/sonic-net/sonic-mgmt/pull/28775#pullrequestreview-6281542671) is effective. This is another reviewer’s verdict, not an assistant-submitted target action. No report decision or second target feedback is requested for concerns already in that discussion.
+
+The external review requests a current-head non-MACsec Snappi run, a MACsec run where available, and corrections to the image-feature explanation and test-result/commit metadata. These are existing runtime qualification and author-response gates, not independently verified new source defects. The prior completed source assessment remains retained; no synthetic blocker or new full-panel review is asserted.
+
+Earlier source findings, stable IDs, full-review coverage and discussion/submission history remain preserved. No source recommendation is changed merely from an external verdict. Historical target drafts are inactive while this external gate is unresolved; source acceptance, CI and product/hardware qualification remain separate. No target feedback, merge, native test, build or CI retry was performed.
+
+## Historical drafts — inactive while external author gate remains
+
 <!-- required-ci-green-20261202-0130-report38-2fc07add58fc6ef901c97a351d926432ab0a35f7 -->
 
 **Current remaining gate — Awaiting Reviewer.** Required Azure.sonic-mgmt, Semgrep and EasyCLA checks are now green at the covered head. The retained source assessment remains favorable with no blockers or grounded nits. No qualifying target approval is recorded, so reviewer action remains pending; this is not Ready to Merge and does not authorize any target feedback or merge.
