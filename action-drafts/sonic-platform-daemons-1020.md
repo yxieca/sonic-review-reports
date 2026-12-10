@@ -1,3 +1,19 @@
+# Inactive current target drafts — coverage qualification pending
+
+Report: https://github.com/yxieca/sonic-review-reports/pull/147
+Target: https://github.com/sonic-net/sonic-platform-daemons/pull/1020
+HEAD `9bfec9bbd2d683790020aea61baa5755d0f95530` · BASE `3e893ff2e25c005389b20ac81ae0c92cbfc8a21c`
+
+Needs Report Update / Coverage Incomplete. Prior coordinator P1 B1 insertion-lifecycle concern and nonblocking N1/N2 are retained at the unchanged target revision, not newly adjudicated or submitted. The SME found the lifecycle issue but rated it P2/nonblocking and recommended approval with nits; the earlier statement of unanimous blocking severity is superseded. No full-consensus or current submit-ready decision is claimed.
+
+All three complete saved role finals are retained; this is not a missing/truncated-final finding. However, the available aggregate receipts omit original ordered tool calls/results, exact source-read offsets and listing scopes, and supported original session-history lookups are unavailable. Full actual-call compliance and independence therefore cannot be independently reverified from those summaries alone. The second general pass explicitly reviewed tests only through the diff despite the requested surrounding test-file context; that source-context gap is not supplied by this publication audit. Original findings and source ownership are preserved; no replacement panel, test or target action was run.
+
+No current submit-ready request-changes/comment/approval draft is offered.
+
+---
+
+## Preserved historical drafts — superseded; do not repost
+
 # Action Drafts: sonic-net/sonic-platform-daemons#1020
 
 - **Target PR:** https://github.com/sonic-net/sonic-platform-daemons/pull/1020
