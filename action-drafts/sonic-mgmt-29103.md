@@ -1,0 +1,110 @@
+<!-- rebase-report85-20261210-1830 -->
+# Current rebase assessment — 2026-12-11 UTC
+
+Target: https://github.com/sonic-net/sonic-mgmt/pull/29103  
+Report: https://github.com/yxieca/sonic-review-reports/pull/85  
+HEAD `030bc3e8a84e7dcf9ca94de9e9dd369d4f186ab3` · BASE `9f92e5bb5afec2841c3b9cdfb90c49d0a4eea334`  
+Previous assessed HEAD `736146df14519047bc64d388a2533287590cfa70`
+
+## Current recommendation and gates
+
+**No new blocking source defect established by the bounded rebase/caller-compatibility review. Current acceptance remains HELD / Needs Report Update / Coverage Incomplete pending exact final-evidence qualification.** This does not reverse the previous source findings or call the original review incomplete; the current bounded results and their evidence limits are recorded separately. Historical target feedback remains visible but inactive.
+
+The prior [target approval](https://github.com/sonic-net/sonic-mgmt/pull/29103#pullrequestreview-6235765283) is now **DISMISSED**, on the old revision. It is not current-head approval, and no new approval/comment was submitted. The author [reports conflict resolution](https://github.com/sonic-net/sonic-mgmt/pull/29103#issuecomment-7607670326); the current conflict/readiness/CI snapshot is retained below. Prior explicit [external risk objections](https://github.com/sonic-net/sonic-mgmt/pull/29103#issuecomment-7509924725) remain a separate unresolved acceptance gate, not newly invented source blockers. Earlier Ready to Merge, active-approval and conflict snapshots below are dated history, not current clearance.
+
+## Current issue index
+
+| ID | Disposition at this rebase | Evidence / remaining limit |
+|---|---|---|
+| R1 | Prior core correction retained | Pending version is recorded before reporting checks; warning/syslog errors are deferred through activation and version checking. Teardown fails explicitly on unconfirmed/unreadable activation. This does not guarantee quarantine or recovery after every activation failure. |
+| R2 | Prior correction retained | Invalid-input test rejects `N/A`, uses a unique package path, truncates to16 bytes, checks package-specific parsing rejection and unchanged active version. |
+| R3 | Prior correction retained | Chassis settings are copied while replacing only the component list; configured power-cycle delay reaches the activation path. |
+| N1 | Nonblocking coverage limitation retained | Wrong-device package and broader post-rejection readiness coverage are not added by this rebase. |
+| N2 | Nonblocking retained | Techsupport version match is not bound to a specific BMC component row. |
+| N3 | Nonblocking retained; external objection remains | Module-wide loganalyzer disable is unchanged; targeted expected-install rejection checks do not prove broad unexpected-event coverage. |
+| N4 | Nonblocking retained; external objection remains | Configured-but-unreachable paired Switch-Host still becomes an optional check through the broad fallback. |
+| Q1 | Baseline-policy clarification retained | Newest-at-entry convention and post-failure recovery policy are not hardware-qualified by this static assessment. |
+
+## Rebase provenance and source grounding
+
+The four current PR files were fetched at exact HEAD and compared separately with the previous HEAD and current BASE. `conftest.py` and `test_fwutil_bmc.py` are byte-identical to the previous assessment. Changes entering `bmc_utils.py` through the rebase are upstream PSU-cycle/leak helpers, not newly introduced firmware-test defects. The introduced `wait_host_rebooted()` helper remains unchanged. The generic `test_fwutil.py` backup-fixture change equals current BASE and is outside this PR's authored diff.
+
+- [Shared activation/caller path](https://github.com/sonic-net/sonic-mgmt/blob/030bc3e8a84e7dcf9ca94de9e9dd369d4f186ab3/tests/platform_tests/fwutil/fwutil_common.py#L287-L391): the upstream DPU admin/oper precheck is gated by `FPGA` in `component`; the new BMC wrapper passes `BMC`, so it does not enter that branch. Installation still passes the configured chassis delay and post-install callback through the existing completion path.
+- [BMC wrapper and restoration caller](https://github.com/sonic-net/sonic-mgmt/blob/030bc3e8a84e7dcf9ca94de9e9dd369d4f186ab3/tests/platform_tests/fwutil/fwutil_common.py#L498-L561): pending version, deferred reporting errors, chassis-setting copy, active-version verification and paired-host check are preserved. [Baseline finalizer](https://github.com/sonic-net/sonic-mgmt/blob/030bc3e8a84e7dcf9ca94de9e9dd369d4f186ab3/tests/platform_tests/fwutil/conftest.py#L48-L87) explicitly fails on unconfirmed or unreadable activation. These facts credit R1/R3 without overstating quarantine guarantees.
+- [Negative tests and staging](https://github.com/sonic-net/sonic-mgmt/blob/030bc3e8a84e7dcf9ca94de9e9dd369d4f186ab3/tests/platform_tests/fwutil/test_fwutil_bmc.py#L33-L231) preserve unique package selection, local/HTTP(S) staging and exact rejection reasoning. No regex evaluator, native import or target test was run; this is source verification, not a new executed oracle qualification.
+- [Local firmware-flavor selection](https://github.com/sonic-net/sonic-mgmt/blob/030bc3e8a84e7dcf9ca94de9e9dd369d4f186ab3/tests/platform_tests/fwutil/fwutil_common.py#L438-L455) still reads the BMC's model locally. [Switch-Host reboot helper](https://github.com/sonic-net/sonic-mgmt/blob/030bc3e8a84e7dcf9ca94de9e9dd369d4f186ab3/tests/common/platform/bmc_utils.py#L488-L499) still compares kernel boot IDs and then critical-service readiness. New upstream APIs are not called from this BMC path merely because they share the file.
+
+## Discussion, evidence and coverage
+
+The author requested another look after resolving conflicts. Two independent general source roles and a separate SME lens assessed the pinned rebase, with coordinator source grounding. All actual calls in supported sanitized role exports are audited as read/list only, confined to the source packet, and paired with returned results. No peer/coordinator outputs were supplied. The second general initially inferred compatibility from diffs without the full shared-helper context; one same-original missing-only continuation read those enclosing source files. Its claim that current BASE lacked the upstream PSU/leak helpers is contradicted by the staged BASE and is excluded; coordinator comparison and the other source lenses establish upstream provenance. Prior unchanged-scope review artifacts and decisions are preserved rather than replaced.
+
+**Current evidence qualification:** the supported history projection for the current general and SME results reports truncation flags, and broad/default source reads do not independently certify every returned range as canonical complete. Sanitized exported finals and call records are retained, but do not certify raw-byte completeness. Current acceptance is therefore not presented as a fresh full-panel PASS; Coverage Incomplete and inactive target drafts remain until exact final/source evidence is qualified. No replacement panel was launched to conceal that limitation.
+
+The earlier reported physical/simulated results are author-attributed; exact-head physical BMC/PDU logs were not independently verified. Existing paired-host policy, unresolved-state quarantine, broad event coverage and wrong-device testing objections remain linked above without duplicate feedback. A CI-start notification is not a successful CI result, and source-favorable reasoning does not reinstate a dismissed approval. Current hosted check state is an observation, not an execution or retry by this review.
+
+No target feedback, native tests/imports/evaluators, firmware operation, power action, target merge or CI retry was performed.
+
+## Reader actions
+
+[Named inactive status page](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-29103.html). No submission-ready draft is offered. Historical feedback is retained below for audit only and must not be copied as current-head approval.
+
+## Live readiness observation
+
+At publication the target is OPEN, mergeability `MERGEABLE`, review decision `REVIEW_REQUIRED`. Hosted rollup states: IN_PROGRESS=13, QUEUED=1, SUCCESS=19. No current qualifying approval is claimed.
+
+## Historical inactive drafts — do not submit
+
+<!-- report85-conflict-20261208-1930 -->
+
+## 2026-12-08 — additional landing gate: merge conflict
+
+GitHub now reports the open target as **CONFLICTING** at unchanged reviewed HEAD `736146df14519047bc64d388a2533287590cfa70` and BASE `1908d41fdfd6e8f020e8f9e6bd8586cdd7b6b632` (confirmed in repeated live metadata reads). **Waiting External Review** remains the workflow state: the existing external risk objection is unresolved, and the merge conflict is an additional landing gate. This metadata observation is not a new source finding, does not invalidate the retained static review of this exact revision, and does not qualify any future conflict-resolution commit. The prior approval remains recorded; historical drafts stay inactive and must not be resubmitted. No target write, merge, CI retry, native test or new source review was performed.
+
+> Current status: Waiting External Review. Earlier drafts are historical, not instructions to repeat feedback. See the latest report discussion below.
+
+## 2026-12-08 — current external readiness gate
+
+The target HEAD remains `736146df14519047bc64d388a2533287590cfa70`. The earlier [source approval](https://github.com/sonic-net/sonic-mgmt/pull/29103#pullrequestreview-6235765283) remains submitted; do not repeat it. The later [external merge-risk assessment](https://github.com/sonic-net/sonic-mgmt/pull/29103#issuecomment-7509924725) explicitly asks for changes before merge: paired Switch-Host reachability/recovery policy, broad unexpected BMC event checks, mismatched-device rejection and immutable physical-run evidence. These overlap retained R1 residual policy and N1/N3/N4 limitations; this maintenance update records the external objection without adopting its severity as a new independent source finding or reversing the completed source review.
+
+The [author response](https://github.com/sonic-net/sonic-mgmt/pull/29103#issuecomment-7510264049) reports a passing physical BMC run and asks whether remaining items can be follow-ups. No immutable run/log link is supplied in that response, so hardware qualification remains an attributed claim, not verified evidence. The target's landing decision and disposition of that explicit external objection remain with repository reviewers. **Waiting External Review**, not Ready to Merge. No target merge/queue action, additional approval, native test or CI retry was performed. Earlier readiness snapshots below are historical and superseded by this current gate.
+
+> Approval already submitted at reviewed HEAD: https://github.com/sonic-net/sonic-mgmt/pull/29103#pullrequestreview-6235765283. Do not repeat this draft. Retained for history and possible later discussion only.
+
+# Human-operated target drafts
+
+Target: https://github.com/sonic-net/sonic-mgmt/pull/29103
+Reviewed HEAD: `736146df14519047bc64d388a2533287590cfa70`
+Report: https://github.com/yxieca/sonic-review-reports/pull/85
+Updated: 2026-12-07 (bounded changed-scope reconciliation of `345363d6911c` → `736146df1451`)
+
+Prior submitted target comment at `345363d6911c`: https://github.com/sonic-net/sonic-mgmt/pull/29103#issuecomment-7467063683.
+
+## Approve with notes
+
+Static source review of the update at `736146df1451` confirms that all three prior blocking findings (R1–R3) and the three inline review items are addressed cleanly:
+
+- **R1 (pending transfer reconciliation):** `check_install_reported()` now records `request.node.bmc_pending_version` before checking output/syslog and defers reporting errors until after `call_fwutil()` activation and Switch-Host recovery; `bmc_firmware_baseline` explicitly fails teardown if activation is unconfirmed (`active != pending`) or unreadable (`'N/A'`), closing the silent-skip path.
+- **R2 (invalid-input oracle):** `test_fwutil_bmc_reject_invalid_input` now rejects `'N/A'` initial versions, uses a unique package path, truncates corrupted packages to 16 bytes (PLDM header UUID), and verifies `Can't parse PLDM package` in syslog tied to that exact file.
+- **R3 (`power_cycle_delay` preservation):** `install_bmc_fw()` now copies `chassis_config` from `fw_pkg` and overrides only `component`, preserving configured `power_cycle_delay` through setup, test, and restoration.
+- **Flavor resolution & local staging:** multi-flavor selection now reads `/proc/device-tree/model` locally on the BMC DUT, and `stage_bmc_package()` supports both HTTP(S) and local `firmware/` packages across all three negative-test sites.
+
+Nonblocking follow-ups (optional):
+- If a mid-reboot/activation failure leaves `bmc_pending_version != active`, teardown fails loudly via `pytest.fail()`, though pytest may continue running later tests in the same session against the same DUT unless quarantined.
+- In `test_fwutil_bmc_reject_invalid_input`, moving `rm -f {valid_fw}` into `finally` avoids leaving a temp file on staging/truncation errors.
+- Prior nonblocking notes N1 (wrong-device / post-corruption readiness), N2 (techsupport BMC-row binding), N3 (`disable_loganalyzer` scope), N4 (`get_reachable_switch_host` silent fallback), and Q1 (newest-at-entry baseline convention) remain open as follow-up items.
+
+Source: https://github.com/sonic-net/sonic-mgmt/blob/736146df14519047bc64d388a2533287590cfa70/tests/platform_tests/fwutil/fwutil_common.py#L425-L535 and https://github.com/sonic-net/sonic-mgmt/blob/736146df14519047bc64d388a2533287590cfa70/tests/platform_tests/fwutil/test_fwutil_bmc.py#L36-L225.
+
+Static source review only; no native imports/tests, PDU/BMC power cycles, or hardware runs were executed. Author-reported AST2700 physical forced-downgrade run and simulated delay test (`issuecomment-7501675707`) are attributed claims not independently verified here. Reviewed HEAD: `736146df14519047bc64d388a2533287590cfa70`. Full report: https://github.com/yxieca/sonic-review-reports/pull/85
+
+## Comment without approval
+
+Static source review of the update at `736146df1451` confirms **R2** (`'N/A'` rejection + unique-file PLDM parse syslog check + 16-byte truncation), **R3** (chassis `power_cycle_delay` preserved via `chassis_config` copy), local `/proc/device-tree/model` flavor resolution, and `stage_bmc_package()` local/HTTP support are cleanly fixed in source.
+
+On **R1**, deferring `report_error` until after `call_fwutil()` activation and tracking `request.node.bmc_pending_version` closes the deterministic pre-activation reporting-assertion bug. One narrow recovery-policy question before approval: if a transfer succeeds and activation/power-cycle itself fails (so `bmc_firmware_baseline` hits `pytest.fail` on `active != pending`), `bmc_pending_version` is scoped to `request.node`, so subsequent tests in the same pytest session can still run against that DUT. Is fail-visible teardown without DUT quarantine intentional here?
+
+Also noting two minor nonblocking items: (1) moving `rm -f {valid_fw}` into `finally` in `corrupted_package`, and (2) the simulated `power_cycle_delay` regression mentioned in `issuecomment-7501675707` is not in the PR diff.
+
+Source: https://github.com/sonic-net/sonic-mgmt/blob/736146df14519047bc64d388a2533287590cfa70/tests/platform_tests/fwutil/conftest.py#L74-L87 and https://github.com/sonic-net/sonic-mgmt/blob/736146df14519047bc64d388a2533287590cfa70/tests/platform_tests/fwutil/fwutil_common.py#L498-L530.
+
+Static source review only; no native imports/tests, PDU/BMC power cycles, or hardware runs were executed. Reviewed HEAD: `736146df14519047bc64d388a2533287590cfa70`. Full report: https://github.com/yxieca/sonic-review-reports/pull/85
