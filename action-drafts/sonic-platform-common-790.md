@@ -1,3 +1,58 @@
+<!-- live-module-flags-report23-20261211-0330 -->
+# Current live module-flags assessment — 2026-12-11 UTC
+
+Target: https://github.com/sonic-net/sonic-platform-common/pull/790  
+Report: https://github.com/yxieca/sonic-review-reports/pull/23  
+HEAD `f137b1eced87e3f35484c16338d8ee3be8bc0120` · BASE `942c7bef211d49dff1c975de9fc33b8af097a770`  
+Previous assessed HEAD `c5450000df946c373ec45d9612f28536cf1fb9c0`
+
+## Current recommendation and gates
+
+**Request correction of new R6 (P2): a partial EEPROM read can discard a live ELS temperature alarm.** This seven-file changed-scope assessment is not a fresh full-PR panel. **Needs Report Update / Coverage Incomplete remains controlling and all target-action drafts remain inactive.** Original source/canonical-role qualifications remain unresolved; the new finding does not silently clear or replace them. The previous head's blank external approval is now dismissed, not current-head acceptance. A pipeline-start notice is not a successful CI result.
+
+## Current issue index
+
+| ID | Kind / current disposition |
+|---|---|
+| **R6** | **New P2 blocker, unsubmitted: live byte11 alarm is consumed before byte9 failure causes the entire getter to return `None`; preserve successful destructive reads across retry.** |
+| R4 | Retained unresolved historical OE-page/API concern. This module-flags delta does not resolve or independently requalify it. |
+| R5 / Q3 | Prior offset correction credited with external corroboration; assigned independent/full historical evidence qualification remains pending. Not reintroduced as an isolated-head P1 failure. |
+| Q1 | Live-versus-B0 flag-source question receives source-level correction credit, not proof of hardware authority or resolution of its discussion. |
+| N5 / Q7 | Prior sorting and new-file0600 correction credits retained; existing-file permission migration remains unverified/nonblocking. |
+| R1/R2/R3; Q2/Q4/Q5/Q8; N1/N2/N3/N4 | Prior corrections, qualifications and dated reasoning retained; no broader current-head acceptance inferred. |
+
+## R6 — P2: retain a consumed ELS temperature alarm when the second read fails
+
+**Affected path:** [`NvidiaCpoElsCmisApi.get_non_banked_elsfp_dom_flags()`](https://github.com/sonic-net/sonic-platform-common/blob/f137b1eced87e3f35484c16338d8ee3be8bc0120/sonic_platform_base/sonic_xcvr/api/nvidia/cpo_els.py#L131-L152).
+
+**Trigger and consequence:** the first read of live page00h byte11 succeeds with a transient temperature alarm (`0x10`, for example) and clears it in hardware. The subsequent shared-byte9 read fails and returns `None`. Lines137–138 return `None` for the whole getter, dropping the already-read temperature value without returning or caching it. If the alarm condition has ceased, a successful retry reads zero and never reports that alarm. The [new map](https://github.com/sonic-net/sonic-platform-common/blob/f137b1eced87e3f35484c16338d8ee3be8bc0120/sonic_platform_base/sonic_xcvr/mem_maps/nvidia/cpo_els.py#L74-L88) explicitly uses live clear-on-read bytes9/11. [`XcvrEeprom.read()`](https://github.com/sonic-net/sonic-platform-common/blob/f137b1eced87e3f35484c16338d8ee3be8bc0120/sonic_platform_base/sonic_xcvr/xcvr_eeprom.py#L15-L31) returns `None` for an unsuccessful read; the [shared helper](https://github.com/sonic-net/sonic-platform-common/blob/f137b1eced87e3f35484c16338d8ee3be8bc0120/sonic_platform_base/sonic_xcvr/api/nvidia/cpo_module_flags.py#L57-L82) preserves sibling byte9 bits, not the ELS-owned byte11 value discarded by this getter.
+
+**Introduced versus inherited:** the previous implementation read the base ELS flags and then the standard byte11 field from the static B0 mirror; the new implementation reads live byte11 first and shared live byte9 second. The new loss condition is the consumed live temperature flag followed by a failed second read. Hardware clear-on-read behavior is the implementation's declared contract, not something introduced by the Python cache. The older two-read structure alone is not the regression.
+
+**Smallest robust correction:** keep successfully consumed temperature bits pending until a complete non-banked result can be delivered, clearing that pending state on replacement. Preserve successfully consumed voltage bits across the reciprocal failure path as well. Merely reversing two destructive reads moves the possible loss to voltage rather than solving both cases. Add a clear-on-read regression with byte11=`0x10`, byte9 failure, then successful retry; the temperature alarm should be delivered once, without replay after consumption or onto a replacement module.
+
+**Test evidence:** [the new fixture](https://github.com/sonic-net/sonic-platform-common/blob/f137b1eced87e3f35484c16338d8ee3be8bc0120/tests/sonic_xcvr/test_nvidia_cpo_module_flags.py#L72-L86) clears flag bytes when read. [The failure tests](https://github.com/sonic-net/sonic-platform-common/blob/f137b1eced87e3f35484c16338d8ee3be8bc0120/tests/sonic_xcvr/test_nvidia_cpo_module_flags.py#L309-L331) seed byte9 voltage, not a byte11 temperature alarm. They verify retained voltage but do not protect the missing temperature case. Static source reasoning only: no EEPROM transaction, test, evaluator or hardware reproduction was performed.
+
+## Verified correction credits and limits
+
+- Distinct NVIDIA field names now map ELS alarm reads to live bytes9/11 rather than the B0 snapshot. Existing discussion already questioned that source and clear-on-read interaction; this is source-level credit, not a claim that the thread is resolved. R6 is the distinct partial-read/retry defect, not a duplicate register-authority question.
+- OE flags now read byte9 only; its low-power getter reads byte3 instead of the flag-spanning status group. Sequential same-process sibling bits are OR-preserved under complementary masks. The new tests cover both read orders, one-time consumption, relatching, banks, other modules and selective discard.
+- OE voltage value, thresholds and flags are removed together; ELS retains voltage. Actual platform reader identity, global `sdk_index` uniqueness, cross-process behavior and insertion/poll serialization were not established here. They are integration qualifications, not additional confirmed blockers.
+
+## Actual coverage and retained evidence gates
+
+Two independent general source roles and a separate SME lens ran with platform-enforced read/list-only tools, followed by coordinator grounding of the seven changed files and reached EEPROM/API/map contracts. One general initially missed inherited context and the new331-line test despite claiming it; only those original missing portions were subsequently read by the same role. Its inaccurate inherited-order rationale and reorder-only fix were excluded. The other general found no new blocker; the SME lens independently identified R6. This is grounded synthesis, not unanimous agreement or a new full-scope PASS.
+
+Actual paired tool receipts and visible role outputs are retained privately. One mistyped inventory path failed without returned source; it was corrected. Sanitized-history/export projections still have final/redaction qualifications, including an SME export whose final is replaced by a diagnostic-redaction marker; its visible final was retained separately from supported history, not represented as a canonical raw-byte receipt. Prior broad-source/original-role gaps and previous diagnostics qualifications remain explicit. No completed original broad role was restarted or replaced.
+
+Earlier external test counts and device claims remain attributed historical evidence. No native test/import/evaluator, build/install, device/firmware/service operation, target feedback/merge, target label edit or CI retry was performed. No new target decision signal was received. Existing decisions, findings and discussion history remain below.
+
+## Reader actions
+
+[Named inactive status page](https://yxieca.github.io/sonic-review-reports/sonic-platform-common-790.html). **No submission-ready draft is offered while coverage remains incomplete.** Source correction is recommended for R6; publication of this report is not a target review submission.
+
+## Historical inactive drafts — do not submit
+
 <!-- firmware-diagnostics-report23-20261210-1830 -->
 # Current firmware-diagnostics correction — 2026-12-11 UTC
 
