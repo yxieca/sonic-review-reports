@@ -1,3 +1,16 @@
+# Archived source review — target MERGED
+
+<!-- terminal-archive-report134-20261211 -->
+Target: https://github.com/sonic-net/sonic-redfish/pull/64 · Report: https://github.com/yxieca/sonic-review-reports/pull/134
+
+The target merged at `2026-12-11T22:11:47Z` with reviewed HEAD `aa641c5bed55ad99541085b901afc798f768cc20` and merge commit `c637f94f4a8e62ecd6cd6f549217aed131cc13df`. The [verified source approval](https://github.com/sonic-net/sonic-redfish/pull/64#pullrequestreview-6255968193) was submitted before merge; no target action is submitted during archival.
+
+## Terminal finding outcomes
+
+No retained source blockers or grounded nits. Completed two-general plus separate SME static-source coverage and coordinator grounding are preserved below. Administrator activation, reporter trust/app bindings and the first combined-SHA queue pilot remain historical qualification limits: target merge is not proof of live deployment or runtime validation. Earlier waiting states and editable drafts below are historical, not submission instructions. Temporary actions are retired; no new tests, hardware qualification, settings changes, target feedback, target merge or CI retry occurred during archival.
+
+## Historical drafts — not actionable
+
 <!-- current-external-gates-134-20261208-2330 -->
 ## Current external gate evidence — 2026-12-09
 
