@@ -1,3 +1,57 @@
+<!-- removal-proof-report147-20261210-1830 -->
+# Current removal/publication assessment — 2026-12-11 UTC
+
+Target: https://github.com/sonic-net/sonic-platform-daemons/pull/1020  
+Report: https://github.com/yxieca/sonic-review-reports/pull/147  
+HEAD `785afbbaec5cf5faf8ad81800b48b1ab1e64de7f` · BASE `3e893ff2e25c005389b20ac81ae0c92cbfc8a21c` (unchanged since preceding startup assessment)
+
+## Current recommendation and gates
+
+**B2 is a confirmed P2 current-scope correction: already-observed removal is not synchronized with publication of current-boot default-adoption proof.** The earlier “no new blocking source defect established” snapshot is superseded for this specific interleaving, not silently deleted. Full-review acceptance remains HELD / Needs Report Update / Coverage Incomplete under the original source/final-receipt qualification. The new concern is already in [the target discussion](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4882131229), so no duplicate target feedback or additional reviewer decision is requested.
+
+## Current issue index
+
+| ID | Current disposition | Scope / next action |
+|---|---|---|
+| B1 | Prior startup-policy correction credited, with B2 lifetime boundary explicit | Empty-cage insertion and swaps use normal initialization. Drained removal revokes startup eligibility; this does not prove atomic handling of removal arriving during candidate publication. |
+| B2 | P2 blocking correction, already raised in target discussion | Synchronize producer-observed physical-port lifetime invalidation with adoption-proof publication; add an interleaved-removal regression. |
+| N1 | Nonblocking retained | Coherent-module TX-power write still precedes default-rejection decision; no newly reproduced harmful consequence is asserted. |
+| N2 | Retired as a requested correction | Conservative literal-boolean presence qualification remains appropriate. |
+| Q1 | Existing external checker/rollback and hardware gates retained | Current ConfigSuccess/default-state and PR-scenario physical validation was requested; no exact-head result is yet verified. |
+
+## B2 — current-boot proof can be published after an already-observed removal
+
+**Condition and consequence.** An eligible startup-present module passes the `ConfigUndefined` adoption checks. While the CMIS manager performs its pre-READY `post_*` calls, the separate platform-event task observes a physical removal and queues it. The manager then writes `cmis_state=READY` together with the current boot-ID adoption marker without checking whether the physical module lifetime was invalidated. For the interval until a later queue drain, the new marker can therefore present a startup-adoption proof whose same-module continuity is no longer valid. This is a temporary false-proof window; persistent outage, actual replacement adoption and measured hardware impact are **not** established.
+
+**Source trace and introduced scope.**
+
+1. [The worker](https://github.com/sonic-net/sonic-platform-daemons/blob/785afbbaec5cf5faf8ad81800b48b1ab1e64de7f/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L1608-L1639) drains physical events before iterating logical ports, not atomically with a port's final publication. [The presence check](https://github.com/sonic-net/sonic-platform-daemons/blob/785afbbaec5cf5faf8ad81800b48b1ab1e64de7f/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L1556-L1569) occurs before the state machine's subsequent hardware/DB calls.
+2. [Startup eligibility and adoption decision](https://github.com/sonic-net/sonic-platform-daemons/blob/785afbbaec5cf5faf8ad81800b48b1ab1e64de7f/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L1225-L1278) are computed before `post_port_active_apsel_to_db()` and `post_port_info_after_power_up_to_db()`. The [post-call implementations](https://github.com/sonic-net/sonic-platform-daemons/blob/785afbbaec5cf5faf8ad81800b48b1ab1e64de7f/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L943-L1022) can return normally on missing inventory or optional read failures; they provide no synchronized lifetime guard.
+3. [The independent event producer](https://github.com/sonic-net/sonic-platform-daemons/blob/785afbbaec5cf5faf8ad81800b48b1ab1e64de7f/sonic-xcvrd/xcvrd/xcvrd.py#L611-L675) queues removal. Its [generic status helper](https://github.com/sonic-net/sonic-platform-daemons/blob/785afbbaec5cf5faf8ad81800b48b1ab1e64de7f/sonic-xcvrd/xcvrd/xcvrd_utilities/common.py#L121-L124) updates `status/error`, not the adoption marker. The [CMIS publisher](https://github.com/sonic-net/sonic-platform-daemons/blob/785afbbaec5cf5faf8ad81800b48b1ab1e64de7f/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L167-L178) computes proof solely from `default_adopted`, READY and the boot ID; a single Redis state/proof write does not synchronize with physical-lifetime invalidation.
+4. [A later physical-event drain](https://github.com/sonic-net/sonic-platform-daemons/blob/785afbbaec5cf5faf8ad81800b48b1ab1e64de7f/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L140-L165) clears proof and permanently removes startup eligibility, bounding the claim to the intervening window rather than proving a permanent stale state. Generic READY concurrency can be inherited; the newly introduced current-boot adoption proof and startup-continuity semantics are the blocking scope here, not unrelated old READY behavior.
+
+**Smallest robust correction.** Capture a per-physical-port lifetime generation before adoption probes and synchronize the producer's removal invalidation with the final generation-check/proof publication. Abort or clear the candidate if a removal was already observed. The exact design may differ, but merely checking presence or draining the queue once more before an unguarded write leaves a check/write race. Handle all logical aliases of the physical port consistently without holding a lock across slow hardware probes.
+
+**Regression evidence needed, not executed here.** Inject removal during each mocked `post_*` callback and assert that the invalidated lifetime cannot publish current-boot adoption proof; also cover remove/reinsert while presence returns true and verify eventual REMOVED/normal reinitialization. The inspected [runtime-insertion test](https://github.com/sonic-net/sonic-platform-daemons/blob/785afbbaec5cf5faf8ad81800b48b1ab1e64de7f/sonic-xcvrd/tests/test_xcvrd.py#L4379-L4422) explicitly drains removal before subsequent adoption processing, so it does not demonstrate this interleaving. This does not claim that every uninspected test in the repository lacks coverage.
+
+## Discussion reconciliation
+
+The concern was first raised in [discussion_r4882131229](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4882131229); independent bounded source inspection and coordinator grounding support the narrow P2 condition above. The bot's High-severity presentation is not adopted as evidence of persistent or measured outage. No author fix/reply to that thread is present in the inspected snapshot. The [request for ConfigSuccess-module and updated PR-scenario testing](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#issuecomment-7607292531) remains outstanding. The earlier checker/rollback thread and companion rollout gates remain separate. Existing concerns already have target discussion; a duplicate comment, review or thread-resolution action would add no distinct value.
+
+## Actual coverage and limits
+
+Two independent general source roles and a separate SME lens ran with platform-enforced read/list-only tools on this bounded interleaving. All actual calls and paired results in supported sanitized exports are audited for exact tool/path compliance. No peer/coordinator reports were supplied; the SME used the disclosed staged buildimage-guidance fallback. The second general initially omitted regression source and wiring context; one same-original missing-only supplement inspected those ranges. Wrong line anchors and an unsupported unrelated discussion ID were discarded. Both general lenses recognize a transient race (low-to-medium / medium), and the SME supports medium; coordinator grounding retains P2. Pure queue-drain/presence-only fixes proposed by general lenses leave a check/write gap and are not the retained correction. Coordinator grounding inspected both producer/consumer call paths, the marker publisher, relevant regression source and current BASE. This is not a new unrestricted replacement panel or restoration of missing original full-scope evidence.
+
+Supported history projections retain truncation flags, and missing/uninspected mock or event-interleaving context is not silently treated as complete. Sanitized exported finals are retained without canonical raw-byte certification. **Original ordered-call/listing receipts, original second-general surrounding-source qualification and final full-scope evidence reconciliation remain held with their existing owner.** The bounded finding is grounded; full-panel acceptance is not claimed. Current drafts remain inactive. If coverage were complete, the already-raised B2 concern would wait for author response rather than asking a reviewer to repost it.
+
+Hosted check results and author-attributed software/hardware claims are not a reviewer-executed run, nor proof of companion landing/deployment, hitless rollback or the newly requested ConfigSuccess behavior. No target test/import/evaluator, install/build, firmware/service/hardware operation, target feedback/merge or CI retry was performed.
+
+## Reader actions
+
+[Named inactive status page](https://yxieca.github.io/sonic-review-reports/sonic-platform-daemons-1020.html). Read the existing target thread; no submission-ready draft or duplicate-feedback decision is offered. Earlier verdicts/drafts remain historical below.
+
+## Historical inactive drafts — do not submit
+
 <!-- startup-contract-report147-20261210-1730 -->
 # Current startup-adoption assessment — 2026-12-11 UTC
 
