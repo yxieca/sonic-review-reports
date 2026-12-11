@@ -1,3 +1,14 @@
+# Inactive historical drafts — sonic-mgmt28405
+
+Report: https://github.com/yxieca/sonic-review-reports/pull/35
+HEAD `6df380429c20f6c9e02326a87fca9181a0d8df72` · BASE `97ee45ef0bd0c9c41be2a7d315a2ad51dda8e9bf`
+
+Rank-count safeguards, documentation and single-box placement credited. R2 measured-Tx entitlement limitation retained; R3 reclassified as declared helper dependency #29644, still unlanded at the current SHA. Required CI green; original evidence qualifications and external review remain. Target actions inactive.
+
+Two independent general and one separate SME changed-scope jobs completed with platform-enforced read/list-only tools, followed by coordinator grounding. One general initially omitted required helper ranges; its same-original missing-only continuation read the omitted source and corrected its universal traffic-leak overstatement (the normal collector already stops traffic). Its dissent that offered-aware expectation is a design limitation rather than a defect is preserved; SME retained the independent-entitlement concern. The new selector note is nonblocking after grounding, not the SME-proposed P2. Original canonical/source-response qualifications remain unresolved. The current general1 final is display-capped in supported history and redacted in sanitized export; the initial general2 terminal final was retained from visible history, while its initial export preceded completion. No canonical-byte/full-panel completeness is claimed. Needs Report Update / Coverage Incomplete remains; this bounded update does not replace or clear parked original coverage. No peer-report reads or unrestricted replacement panels were used.
+
+## Preserved historical drafts — do not repost
+
 <!-- report35-external-review-6299501938 -->
 ## Current external review and author gate — 2026-12-11 UTC
 
