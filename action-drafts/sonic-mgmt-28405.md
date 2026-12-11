@@ -1,3 +1,14 @@
+<!-- report35-external-review-6299501938 -->
+## Current external review and author gate — 2026-12-11 UTC
+
+**Needs Report Update / Coverage Incomplete; external author response pending.** Target HEAD remains `0e2724cb2c02c88325591bfc1690c58cef3dce9b`. A current-head [external Changes Requested review](https://github.com/sonic-net/sonic-mgmt/pull/28405#pullrequestreview-6299501938) is effective. This is another reviewer’s verdict, not an assistant-submitted target action. No report decision or second target feedback is requested for concerns already in that discussion.
+
+The current-head external review independently raises the unsupported cleanup keyword already retained as R3 and the one-rank-per-queue blind spot already described under R2. It also asks for current-head hardware summaries and documentation corrections, and repeats outstanding scenario-placement questions. These are mapped to existing R2/R3 and Q6; no new independently confirmed source defect or false-negative claim is inferred from this review. Earlier text saying R2/R3 were not present in the inspected target conversation describes the prior inspection; that discussion snapshot is now superseded by this linked external review. The next target-side action is an author explanation or correction, not duplicate feedback. Original canonical/source-response coverage qualification remains incomplete, under its existing owner, so Needs Report Update / Coverage Incomplete remains the controlling report state.
+
+Earlier source findings, stable IDs, recorded coverage and its explicit qualifications and discussion/submission history remain preserved. No source recommendation is changed merely from an external verdict. Historical target drafts are inactive while this external gate is unresolved; source acceptance, CI and product/hardware qualification remain separate. No target feedback, merge, native test, build or CI retry was performed.
+
+## Historical drafts — inactive while external author gate remains
+
 # Inactive target drafts — sonic-mgmt28405
 
 Report: https://github.com/yxieca/sonic-review-reports/pull/35
