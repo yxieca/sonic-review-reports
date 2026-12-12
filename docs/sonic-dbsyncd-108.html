@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sonic-dbsyncd #108 — review drafts</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; line-height: 1.5; color: #1f2328; }
+  h1 { font-size: 1.35rem; }
+  .meta { color: #57606a; font-size: 0.92rem; margin-bottom: 18px; }
+  section { border: 1px solid #d0d7de; border-radius: 8px; padding: 16px; margin: 16px 0; }
+  textarea { width: 100%; min-height: 160px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88rem; padding: 10px; box-sizing: border-box; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+  button, a.btn { background: #1f883d; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-size: 0.9rem; cursor: pointer; text-decoration: none; }
+  a.btn.secondary { background: #57606a; }
+  .status { font-size: 0.85rem; color: #1a7f37; }
+</style>
+</head>
+<body>
+<h1>sonic-dbsyncd #108 — review drafts</h1>
+<div class="meta">
+  Target: <a href="https://github.com/sonic-net/sonic-dbsyncd/pull/108">sonic-net/sonic-dbsyncd#108</a> ·
+  HEAD: <code>19d177218d4e</code> ·
+  Report: <a href="https://github.com/yxieca/sonic-review-reports/pull/119">Report #119</a> ·
+  Recommendation: <strong>APPROVE</strong> (R1 &amp; R2 downgraded to P3 nonblocking nits)
+</div>
+
+<p><strong>Freshness warning:</strong> These drafts apply only to HEAD <code>19d177218d4e4d5ce46dbe51cc1d88f15a5a54a0</code>. Recheck the current target revision and discussion before pasting. Copying or opening GitHub does not submit feedback.</p>
+<section id="approve">
+  <h2>Approve with comment</h2>
+  <textarea id="approve-text">LGTM for the reviewed source revision; no blocking findings.
+
+Two optional P3 nonblocking follow-ups in `.github/scripts/merge_readiness.py`:
+
+- **R1 — shared-head discovery:** `event_pulls` can return its named PR before associated-PR lookup (`https://github.com/sonic-net/sonic-dbsyncd/blob/19d177218d4e4d5ce46dbe51cc1d88f15a5a54a0/.github/scripts/merge_readiness.py#L173-L216`); if another open master PR shares that head, its evaluation can be omitted from the common-SHA status. Optional hardening: enumerate all applicable open PRs for that destination before combining their evaluations.
+- **R2 — queue/PR membership:** `resolve_targets`/`reconcile` check queue/PR collisions using event-local membership (`https://github.com/sonic-net/sonic-dbsyncd/blob/19d177218d4e4d5ce46dbe51cc1d88f15a5a54a0/.github/scripts/merge_readiness.py#L443-L516`); an omitted PR whose head equals a queue SHA can miss the other policy. Optional hardening: independently establish both memberships for each publication destination.
+
+These are conditional follow-ups, not blockers or approval conditions; no live collision or evaluator execution was demonstrated. Aggregate activation remains separately gated by the trusted reporter and administrator validation in the PR/README. Static source review only; no new runtime test or build performed.
+
+Reviewed HEAD: `19d177218d4e4d5ce46dbe51cc1d88f15a5a54a0`.
+Full report and preserved evidence: https://github.com/yxieca/sonic-review-reports/pull/119.</textarea>
+  <div class="row">
+    <button onclick="copyDraft('approve-text','approve-status')">Copy draft</button>
+    <a class="btn" href="https://github.com/sonic-net/sonic-dbsyncd/pull/108/files#submit-review" target="_blank" rel="noopener noreferrer">Open GitHub review box</a>
+    <span id="approve-status" class="status"></span>
+  </div>
+</section>
+
+<section id="comment">
+  <h2>Comment without approval</h2>
+  <textarea id="comment-text">Source review found no blocking findings; the following are optional follow-ups, not a formal approval.
+
+Two optional P3 nonblocking follow-ups in `.github/scripts/merge_readiness.py`:
+
+- **R1 — shared-head discovery:** `event_pulls` can return its named PR before associated-PR lookup (`https://github.com/sonic-net/sonic-dbsyncd/blob/19d177218d4e4d5ce46dbe51cc1d88f15a5a54a0/.github/scripts/merge_readiness.py#L173-L216`); if another open master PR shares that head, its evaluation can be omitted from the common-SHA status. Optional hardening: enumerate all applicable open PRs for that destination before combining their evaluations.
+- **R2 — queue/PR membership:** `resolve_targets`/`reconcile` check queue/PR collisions using event-local membership (`https://github.com/sonic-net/sonic-dbsyncd/blob/19d177218d4e4d5ce46dbe51cc1d88f15a5a54a0/.github/scripts/merge_readiness.py#L443-L516`); an omitted PR whose head equals a queue SHA can miss the other policy. Optional hardening: independently establish both memberships for each publication destination.
+
+These are conditional follow-ups, not blockers or approval conditions; no live collision or evaluator execution was demonstrated. Aggregate activation remains separately gated by the trusted reporter and administrator validation in the PR/README. Static source review only; no new runtime test or build performed.
+
+Reviewed HEAD: `19d177218d4e4d5ce46dbe51cc1d88f15a5a54a0`.
+Full report and preserved evidence: https://github.com/yxieca/sonic-review-reports/pull/119.</textarea>
+  <div class="row">
+    <button onclick="copyDraft('comment-text','comment-status')">Copy draft</button>
+    <a class="btn secondary" href="https://github.com/sonic-net/sonic-dbsyncd/pull/108#issuecomment-new" target="_blank" rel="noopener noreferrer">Open GitHub comment box</a>
+    <span id="comment-status" class="status"></span>
+  </div>
+</section>
+
+<script>
+function copyDraft(id, statusId) {
+  const el = document.getElementById(id);
+  const status = document.getElementById(statusId);
+  const fallback = () => { el.focus(); el.select(); status.textContent = "Select and copy manually; nothing was submitted."; };
+  if (!navigator.clipboard) { fallback(); return; }
+  navigator.clipboard.writeText(el.value).then(() => { status.textContent = "Copied — paste and submit yourself on GitHub."; }).catch(fallback);
+}
+</script>
+</body>
+</html>
