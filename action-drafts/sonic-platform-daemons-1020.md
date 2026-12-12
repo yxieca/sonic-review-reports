@@ -34,6 +34,18 @@ HEAD `785afbbaec5cf5faf8ad81800b48b1ab1e64de7f` · BASE `3e893ff2e25c005389b20ac
 
 **Regression evidence needed, not executed here.** Inject removal during each mocked `post_*` callback and assert that the invalidated lifetime cannot publish current-boot adoption proof; also cover remove/reinsert while presence returns true and verify eventual REMOVED/normal reinitialization. The inspected [runtime-insertion test](https://github.com/sonic-net/sonic-platform-daemons/blob/785afbbaec5cf5faf8ad81800b48b1ab1e64de7f/sonic-xcvrd/tests/test_xcvrd.py#L4379-L4422) explicitly drains removal before subsequent adoption processing, so it does not demonstrate this interleaving. This does not claim that every uninspected test in the repository lacks coverage.
 
+## Discussion update — 2026-12-12 UTC
+
+<!-- design-discussion147-20261211-1630 -->
+At unchanged reviewed HEAD `785afbbaec5cf5faf8ad81800b48b1ab1e64de7f`, an external [COMMENTED review](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#pullrequestreview-6308493460) proposes a simpler adoption policy, rather than a code fix or formal approval:
+
+- [Remove the discovery cache](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4895389280), relying on stateless hardware checks to qualify repeated adoption.
+- [Allow adoption after runtime insertion](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4895469837), relaxing the startup-only policy.
+- [Remove the physical-presence queue](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4895521805) if those policy/cache changes are accepted.
+- [Consider checker-side acceptance without a boot-ID marker](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4895545732), using `ConfigUndefined`, activated lanes and READY instead.
+
+All four threads are unresolved with no author reply in the observed snapshot. These are unaccepted design alternatives, not independently qualified corrections or new blocking findings. No source revision changed, so no additional source panel was launched merely to repeat the existing assessment. Their safety, intended adoption/rollback contract and companion-checker compatibility require an explicit design response and, if implemented, changed-scope verification. The existing B2/P2 finding applies to the present marker/lifetime implementation; the proposals do not establish it fixed or withdrawn. B1's credited startup-policy correction, N1 nonblocking, N2 retired and Q1's checker/rollback/hardware limits remain unchanged. The issue index, source recommendation and full-scope coverage qualifications above remain controlling. No target feedback or duplicate request was submitted; current actions stay inactive under Needs Report Update / Coverage Incomplete.
+
 ## Discussion reconciliation
 
 The concern was first raised in [discussion_r4882131229](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4882131229); independent bounded source inspection and coordinator grounding support the narrow P2 condition above. The bot's High-severity presentation is not adopted as evidence of persistent or measured outage. No author fix/reply to that thread is present in the inspected snapshot. The [request for ConfigSuccess-module and updated PR-scenario testing](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#issuecomment-7607292531) remains outstanding. The earlier checker/rollback thread and companion rollout gates remain separate. Existing concerns already have target discussion; a duplicate comment, review or thread-resolution action would add no distinct value.
