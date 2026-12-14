@@ -1,11 +1,15 @@
-# Human-operated target drafts
+> **INACTIVE — Coverage Incomplete (provenance qualification updated 2026-12-14).** The earlier 2026-12-14 full-coverage completion claim is retracted/superseded: the replacement second general pass was collected via the unsupported legacy raw-store collector (`sqlite:transcript_events`) and its temporary job was cleaned up before supported sanitized `sessions_history` / `export-trajectory` provenance could be captured. Because supported sanitized call/result/final provenance cannot be established for that pass, it is excluded from qualifying coverage (alongside the 2026-12-09 original second general pass that made 2 `tool_search` calls). The first general pass, separate SME pass, coordinator grounding, and N1–N2 remain retained, but there is no fully qualified current panel recommendation. Current recommendation is HELD and target-action drafts are inactive. No duplicate rerun was started solely to conceal collection limits, and no target feedback, native test, or CI retry was executed.
+
+The draft text below is retained as historical analysis only, not authorized current feedback.
+
+# Human-operated target drafts (INACTIVE)
 
 Target: https://github.com/sonic-net/sonic-mgmt/pull/28414
 Reviewed HEAD: `b8da11a365b16f6ded10cac9b531f44f82d768bf`
 Report: https://github.com/yxieca/sonic-review-reports/pull/145
 Updated: 2026-12-14
 
-## Approve with comment (`#approve`)
+## Historical approve draft (`#approve`)
 
 ```markdown
 Reviewed at `b8da11a365b1` (static source review only; no local pytest/hardware run executed; all 17 CI checks passing).
@@ -19,7 +23,7 @@ Two nonblocking notes (no code blockers):
 Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/145
 ```
 
-## Comment without approval (`#comment`)
+## Historical comment draft (`#comment`)
 
 ```markdown
 Reviewed at `b8da11a365b1` (static source review only; no local pytest/hardware run executed; all 17 CI checks passing).
