@@ -1,3 +1,30 @@
+# Current feedback drafts — sonic-mgmt-framework #215
+
+Report: https://github.com/yxieca/sonic-review-reports/pull/129
+Reviewed HEAD: `75b6523859a693ded5a32fb8ed716423cf250e30`
+
+Freshness warning: recheck the target head and report before submission. The previous decision is not replayed at this revision. Do not repeat historical N1 feedback.
+
+## Comment without approval
+
+Static source review at `75b6523859a693ded5a32fb8ed716423cf250e30` supports carrying forward the previous source assessment after rebase: the five introduced file patches and all16 retained source snapshots are unchanged. The merge-group result still requires successful execution of the reused native Bazel workflow, while Azure acknowledges queue refs without legacy builds and Semgrep deliberately skips queue-event scanning. No newly introduced blocking defect was found in the bounded rebase review. This is retained two-general/separate-SME coverage plus an independent rebase cross-check, not a new full panel or test run.
+
+The previous documentation feedback is already posted and is not repeated here. This follow-up requests no additional author correction. Existing required checks, qualifying approval and administrator activation/first-combined-SHA qualification remain separate gates; no live deployment is certified.
+
+Reviewed HEAD: `75b6523859a693ded5a32fb8ed716423cf250e30`. Static review only: no reviewer-executed tests, native imports/builds/services, hardware actions or CI retries. Detailed report: https://github.com/yxieca/sonic-review-reports/pull/129. Existing source review receipt (original body names old head; live API attaches the same review ID to this head; no new submission): https://github.com/sonic-net/sonic-mgmt-framework/pull/215#pullrequestreview-6255942326.
+
+## Approve with comment
+
+Static source review at `75b6523859a693ded5a32fb8ed716423cf250e30` supports carrying forward the previous source assessment after rebase: the five introduced file patches and all16 retained source snapshots are unchanged. The merge-group result still requires successful execution of the reused native Bazel workflow, while Azure acknowledges queue refs without legacy builds and Semgrep deliberately skips queue-event scanning. No newly introduced blocking defect was found in the bounded rebase review. This is retained two-general/separate-SME coverage plus an independent rebase cross-check, not a new full panel or test run.
+
+The previous documentation feedback is already posted and is not repeated here. This follow-up requests no additional author correction. Existing required checks, qualifying approval and administrator activation/first-combined-SHA qualification remain separate gates; no live deployment is certified.
+
+Reviewed HEAD: `75b6523859a693ded5a32fb8ed716423cf250e30`. Static review only: no reviewer-executed tests, native imports/builds/services, hardware actions or CI retries. Detailed report: https://github.com/yxieca/sonic-review-reports/pull/129. Existing source review receipt (original body names old head; live API attaches the same review ID to this head; no new submission): https://github.com/sonic-net/sonic-mgmt-framework/pull/215#pullrequestreview-6255942326.
+
+Source changes are acceptable within the stated scope; deployment qualification and repository merge authority remain separate.
+
+## Preserved historical submitted drafts — not actionable
+
 <!-- current-external-gates-129-20261208-2330 -->
 ## Current external gate evidence — 2026-12-09
 
