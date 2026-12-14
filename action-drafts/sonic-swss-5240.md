@@ -1,3 +1,26 @@
+# Archived source review — target MERGED
+
+<!-- terminal-archive-report140-20261214 -->
+Target: https://github.com/sonic-net/sonic-swss/pull/5240 · Report: https://github.com/yxieca/sonic-review-reports/pull/140
+
+The target merged at `2026-12-14T12:41:19Z` with merge commit `da056ca53cda63ef41b548e62351828e6906c084` and terminal target HEAD `473b135ed2bfca3ce2149185dc7c7d4ca762669c`. The previously submitted [source approval](https://github.com/sonic-net/sonic-swss/pull/5240#pullrequestreview-6255991135) predates merge. Its original body and authorization identify `473b135ed2bfca3ce2149185dc7c7d4ca762669c`; the live API currently attaches that review to `473b135ed2bfca3ce2149185dc7c7d4ca762669c`. This archive does not treat an API attachment as a fresh review or new authorization. No target feedback is repeated.
+
+Last completed source assessment: `473b135ed2bfca3ce2149185dc7c7d4ca762669c`. The terminal target head matches that recorded revision; prior coverage and evidence limits remain applicable, not freshly executed.
+
+
+
+## Terminal finding outcomes
+
+| ID | Outcome |
+|---|---|
+| R1 | Previously downgraded P3 nonblocking shared-head discovery concern remains historical; target merge does not establish a fix. |
+| External readiness | Earlier mapped-approval, administrator activation, reporter trust/app and live-queue validation limits remain historical observations; target merge does not prove those requirements were satisfied or any deployment was validated. |
+| Coverage | Completed original independent general passes, separate SME and coordinator grounding are retained with their stated source and validation limits. No new source review or native execution occurred during archival. |
+
+The preserved report below includes original findings, dated dispositions, independent reasoning and discussion links. Earlier readiness states and action links are historical, not submission instructions. Temporary action pages are retired. Target merge is not evidence that an optional concern was fixed or a rollout gate was verified. No target merge, target write, CI retry, repository protection change or live test was performed during this report-only archival.
+
+## Historical drafts — not actionable
+
 <!-- current-external-gates-140-20261208-2330 -->
 ## Current external gate evidence — 2026-12-09
 
