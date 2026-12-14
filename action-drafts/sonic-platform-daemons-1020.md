@@ -1,3 +1,47 @@
+# Author-response reconciliation — 2026-12-14 UTC
+
+<!-- monitor-report147-author-response-20261214-1530 -->
+Target: https://github.com/sonic-net/sonic-platform-daemons/pull/1020 · Report: https://github.com/yxieca/sonic-review-reports/pull/147  
+Unchanged target HEAD `785afbbaec5cf5faf8ad81800b48b1ab1e64de7f`; BASE `3e893ff2e25c005389b20ac81ae0c92cbfc8a21c`.
+
+**Current recommendation: HELD / Needs Report Update / Coverage Incomplete.** The author has now answered the scenario, design and testing questions below and explicitly acknowledges that B2 remains open. Credit those responses rather than continuing to say no author reply exists. No implementation change or verified fix is inferred from a reply. Existing target discussions already contain these concerns; no duplicate target feedback or additional reviewer decision is requested.
+
+## Current issue index
+
+| ID | Current disposition | Evidence / next action |
+|---|---|---|
+| B1 | Prior startup-policy correction credited | Startup-present defaults and later insertion remain deliberately distinct. The author explains why first insertion/swap is outside the proposed hit-preservation scope; matching `ConfigSuccess` insertion can still skip initialization. No B1 reopening. |
+| B2 | P2 blocking correction, author acknowledged open | A removal observed during pre-READY `post_*` calls is still not synchronized with adoption-marker publication. The author proposes a per-cage generation and serialized final check/write, plus an interleaved-removal regression. No fix is present at this unchanged head. |
+| N1 | Nonblocking retained | The pre-rejection coherent-module TX-power write remains a follow-up; no newly reproduced harmful consequence is asserted. |
+| N2 | Retired as a requested correction | Conservative literal-boolean presence qualification remains appropriate. |
+| Q1 | Partially answered; external integration/validation gate remains | Concrete cold-discovery scenario, `ConfigSuccess` controls, reported exact-head software counts, companion link and rollback guidance are now supplied. Hardware/test results are author-attributed, not independently executed or certified; broad multi-vendor speedup and deployment/rollback qualification are not established. |
+
+## Q1 — credit the concrete scenario and the evidence limits
+
+In the [scenario response](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#issuecomment-7717241236), the author reports a cold boot on an Arista 7050CX3 with 20 four-lane CMIS 5.2 modules already `ModuleReady` / `DataPathActivated`, with matching desired active/staged AppSel and `ConfigUndefined`. Nineteen reportedly retained their datapaths; one correctly reinitialized because host TX was not ready. The observation concerns module registers, **not an LPMode-pin measurement or proof of how the platform reached that state**. The described benefit is avoiding an unnecessary interruption, not a measured cross-vendor boot-to-link-up speedup. Two vendors on one platform do not establish universal platform coverage.
+
+The [test response](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#issuecomment-7717271326) reports four second-vendor `ConfigSuccess` controls that skipped reinitialization twice without receiving adoption markers, plus 205 focused and 558 full-suite tests at `785afbba`. These are exact-head author claims, not reviewer-executed results; no fresh DUT, build or native-test run was performed for this report update.
+
+The source [checks activated lanes and uniform status](https://github.com/sonic-net/sonic-platform-daemons/blob/785afbbaec5cf5faf8ad81800b48b1ab1e64de7f/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L623-L641), then applies readiness/default-adoption gates to `ConfigUndefined`. A matching `ConfigSuccess` path remains distinct in [the pre-init decision](https://github.com/sonic-net/sonic-platform-daemons/blob/785afbbaec5cf5faf8ad81800b48b1ab1e64de7f/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L1225-L1278). A module held low-power or otherwise failing those prerequisites is not evidence that every platform's already-activated startup encounter is unreachable. The earlier external reachability objection remains an attributed review question, not a newly confirmed dead-code finding.
+
+The [companion/rollback reply](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4921854143) links the open [checker PR](https://github.com/sonic-net/sonic-mgmt/pull/29850), describes current-boot proof for the exact logical port, and reports rollback reinitialization of five adopted ports. Companion publication is not landing or deployment. The description now says deploy the checker before or alongside the daemon and, for downgrade, backport/verify a hitless rollback image or drain links. That clarifies rollout intent and the declared limitation; it does not demonstrate compatibility or settle another reviewer's outstanding objection.
+
+## B2 and design replies — explanation is not implementation
+
+- [The author agrees B2 remains open](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4921866974): a single Redis update prevents partial state/marker writes but does not synchronize physical removal with final proof publication. The proposed cage-generation capture, serialized final generation check/write and removal injected during `post_*` directly address the previously retained condition. The present [pre-READY calls and publication](https://github.com/sonic-net/sonic-platform-daemons/blob/785afbbaec5cf5faf8ad81800b48b1ab1e64de7f/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L1259-L1278) and [later event drain](https://github.com/sonic-net/sonic-platform-daemons/blob/785afbbaec5cf5faf8ad81800b48b1ab1e64de7f/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L143-L178) do not yet implement that serialization. The claim remains a temporary false-proof window, not a measured persistent outage.
+- [Discovery state](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4921809192) distinguishes rechecking an untouched default from taking control with Apply. A duplicate SET resets the retry counter, so old matching register values alone do not prove Apply succeeded. The existing [post-Apply regression source](https://github.com/sonic-net/sonic-platform-daemons/blob/785afbbaec5cf5faf8ad81800b48b1ab1e64de7f/sonic-xcvrd/tests/test_xcvrd.py#L4522-L4547) exercises that contract; it was inspected, not run.
+- [Runtime insertion](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4921819905) remains a separate policy question, not an accepted expansion of this startup-only change.
+- [A smaller presence mechanism](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4921828509) may use a per-cage generation driven by physical events. Redis inventory DEL/SET can also mean breakout and polling can miss remove/reinsert, so neither is automatically equivalent to physical lifetime. This is a proposed design, not a committed fix.
+- [READY versus adoption proof](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4921835020): READY can occur without verified adoption; the current-boot, logical-port marker identifies the narrower claim and rejects retained proof after reboot/rollback. This explains the current protocol without independently qualifying its deployment or the unresolved B2 race.
+
+## Coverage and reader actions
+
+This update reconciles new author responses with coordinator source inspection and a bounded independent read/list-only SME cross-check. The bounded role finished, but its supported final projection is capped and many source-read results are masked; only visible corroboration is used, not a fully qualified completed independent pass. No missing content is reconstructed and no completed role is rerun to conceal those limits. This is not a new full review and does not replace missing original general-source or ordered-call evidence. The original full-review coverage hold, stable issue IDs, prior reasoning, dissent and owner remain preserved. The bounded source/final evidence limitation remains explicit and does not clear Coverage Incomplete. No target review, comment, thread resolution, merge, CI retry, hardware action or native test was performed.
+
+The [named status page](https://yxieca.github.io/sonic-review-reports/sonic-platform-daemons-1020.html) remains inactive. Earlier recommendations, no-reply snapshots and draft links below are **dated history**, superseded by this current issue index and response reconciliation; they are not submission instructions.
+
+## Historical drafts and prior assessments — inactive, not for submission
+
 ## External review update — 2026-12-14 UTC
 
 <!-- monitor-report147-20261214-0930 -->
