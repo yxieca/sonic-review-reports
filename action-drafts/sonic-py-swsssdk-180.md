@@ -1,3 +1,27 @@
+# Archived source review — target MERGED
+
+<!-- terminal-archive-report133-20261214 -->
+Target: https://github.com/sonic-net/sonic-py-swsssdk/pull/180 · Report: https://github.com/yxieca/sonic-review-reports/pull/133
+
+The target merged at `2026-12-14T11:57:02Z` with merge commit `cc0766df96f4d4edaf3c38673a3c62eb9b452d12` and terminal target HEAD `8c35e6b599c33a12760a8580f2993c2ac7a53817`. The previously submitted [source approval](https://github.com/sonic-net/sonic-py-swsssdk/pull/180#pullrequestreview-6255962826) predates merge. Its original body and authorization identify `f1eea76fee060408004ee233fb858d6425bbdba9`; the live API currently attaches that review to `8c35e6b599c33a12760a8580f2993c2ac7a53817`. This archive does not treat an API attachment as a fresh review or new authorization. No target feedback is repeated.
+
+Last completed source assessment: `f1eea76fee060408004ee233fb858d6425bbdba9`. The terminal head differs following an upstream merge. Changed files: `README.bazel.md`, `requirements-test.in`, `requirements-test.lock`. Those final dependency/documentation changes have not received a new independent general/SME assessment in this report. Prior completed coverage is preserved only for its recorded revision; this archive does not certify the terminal implementation. The target was already merged when this cadence discovered the delta, so no actionable final-head draft or new source panel is created.
+
+
+
+## Terminal finding outcomes
+
+| ID | Outcome |
+|---|---|
+| R1 | Previously downgraded P3 nonblocking shared-head discovery concern remains historical; target merge does not establish a fix. |
+| Q1 | Deployment/rerun qualification remains historical and unverified by this archive. |
+| External readiness | Earlier mapped-approval, administrator activation, reporter trust/app and live-queue validation limits remain historical observations; target merge does not prove those requirements were satisfied or any deployment was validated. |
+| Coverage | Completed original independent general passes, separate SME and coordinator grounding are retained with their stated source and validation limits. No new source review or native execution occurred during archival. |
+
+The preserved report below includes original findings, dated dispositions, independent reasoning and discussion links. Earlier readiness states and action links are historical, not submission instructions. Temporary action pages are retired. Target merge is not evidence that an optional concern was fixed or a rollout gate was verified. No target merge, target write, CI retry, repository protection change or live test was performed during this report-only archival.
+
+## Historical drafts — not actionable
+
 <!-- readiness-gate-correction-133-20261208-2330 -->
 ## Current readiness — 2026-12-09
 
