@@ -1,3 +1,23 @@
+# Archived source review — target MERGED
+
+<!-- terminal-archive-report123-20261213 -->
+Target: https://github.com/sonic-net/sonic-gnmi/pull/944 · Report: https://github.com/yxieca/sonic-review-reports/pull/123
+
+The target merged at `2026-12-14T01:23:49Z` with merge commit `7e763f5baebea0de4679fd280f544c64586cbb7a` and terminal target HEAD `3e5bc9ed7a148eaeffab81b2a24d9bfa42bca4b6`. The previously submitted [source approval](https://github.com/sonic-net/sonic-gnmi/pull/944#pullrequestreview-6255918938) is verified at this head before merge. No target feedback is repeated.
+
+## Terminal finding outcomes
+
+| ID | Outcome |
+|---|---|
+| R1 | Previously downgraded P3 nonblocking shared-head discovery nit remains historical; no fix is asserted from target merge. |
+| Q1 | Trusted-reporter and aggregate-activation prerequisite remains an unverified deployment qualification, not a resolved source finding. |
+| External readiness | Earlier mapped-approval, administrator activation, reporter trust/app and live-queue validation limits remain historical observations; target merge does not prove those requirements were satisfied or any deployment was validated. |
+| Coverage | Completed original independent general passes, separate SME and coordinator grounding are retained with their stated source and validation limits. No new source review or native execution occurred during archival. |
+
+The preserved report below includes original findings, dated dispositions, independent reasoning and discussion links. Earlier readiness states and action links are historical, not submission instructions. Temporary action pages are retired. Target merge is not evidence that an optional concern was fixed or a rollout gate was verified. No target merge, target write, CI retry, repository protection change or live test was performed during this report-only archival.
+
+## Historical drafts — not actionable
+
 <!-- current-external-gates-123-20261208-2330 -->
 ## Current external gate evidence — 2026-12-09
 
