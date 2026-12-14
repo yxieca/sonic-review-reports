@@ -1,3 +1,12 @@
+# Current feedback status — sonic-mgmt #28356
+
+Report: https://github.com/yxieca/sonic-review-reports/pull/47
+Inspected HEAD: `e66b21e20c925c11d7942fcf02f063496a4af66f`
+
+**INACTIVE — Coverage Incomplete. No current draft is authorized for submission.** R1/R2 and the bounded R3 source correction are credited. R4 remains partially open; R5/R6 are new bounded source concerns detailed in the formatted report. The second general pass timed out without a final, and complete current independent source-response evidence is not retained. Do not replay old feedback or historical decisions.
+
+<details><summary>Historical drafts — superseded, not for submission</summary>
+
 # Self-contained reader drafts
 
 Report: https://github.com/yxieca/sonic-review-reports/pull/47
@@ -37,3 +46,5 @@ Check current revision and replies, and avoid duplicating existing feedback. Thi
 ## Prior draft history
 
 The prior wording is preserved in the preceding report commit. This update expands author-facing explanations only; it does not change findings, severity, source coverage, target verdict or submission state.
+
+</details>
