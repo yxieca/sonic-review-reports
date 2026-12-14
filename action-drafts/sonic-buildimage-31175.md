@@ -1,3 +1,21 @@
+# Target merged — actions retired; report evidence incomplete
+
+<!-- monitor-report146-20261214-0930 -->
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31175 · Report: https://github.com/yxieca/sonic-review-reports/pull/146
+
+The target merged at `2026-12-14T16:53:22Z` with terminal HEAD `97a720ada623f94d6fd6c0e77e3d32cbd9f8be16` and merge commit `d5135bcdf1647d47c759569acb67895c2b84f03d`. No verified assistant-submitted approval preceded merge. This is not a claim that the report was unused or ignored.
+
+## Terminal finding outcomes and remaining gate
+
+- **N1:** provisional nonblocking permissions/multi-ASIC follow-up retained; target merge does not establish a correction.
+- **N2:** provisional nonblocking restart-cleanup and boot-glob follow-up retained; no additional implementation or runtime validation established here.
+- **N3:** provisional fixture/description nit retained; no verified correction claimed by this lifecycle update.
+- **Coverage remains incomplete:** second-general source-packet independence/provenance and final coverage-grounding reconciliation remain unresolved under the existing source-review owner. The first general, separate SME and coordinator reasoning remain retained as qualified in the preserved history. External approval and target merge do not complete these obligations.
+
+**Ready to Archive / Coverage Incomplete.** Archival merge is held because this is not yet a verified completed full review. The report remains open, preserving its branch, original owner, source judgments and evidence gaps. Target actions and the temporary named page are retired; all earlier drafts and page links below are historical, not submission instructions. No replacement panel, new source review, target feedback, native test, CI retry or target merge was performed by this lifecycle update.
+
+## Historical drafts — not actionable
+
 <!-- report146-source-isolation-correction-20261209 -->
 # Current review qualification — 2026-12-09
 
