@@ -1,3 +1,15 @@
+## External review update — 2026-12-14 UTC
+
+<!-- monitor-report147-20261214-0930 -->
+Target: https://github.com/sonic-net/sonic-platform-daemons/pull/1020 · Report: https://github.com/yxieca/sonic-review-reports/pull/147  
+Unchanged target HEAD `785afbbaec5cf5faf8ad81800b48b1ab1e64de7f`.
+
+A new external [CHANGES_REQUESTED review](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#pullrequestreview-6335051346) questions the practical reachability and demonstrated benefit of the `ConfigUndefined` adoption path. The reviewer reasons that cold-boot low-power modules may fail the activated-lane prerequisite and take normal initialization, that config reload/restart and warm/fast reboot typically use the existing `ConfigSuccess` path, and that runtime insertion deliberately performs full initialization. The review asks which platforms benefit and requests cross-vendor boot-to-link-up measurements.
+
+This is an attributed external objection and evidence request, **not an independently confirmed unreachable-code finding or a new source qualification**. No target head changed and no author response to this new review is present in the collected conversation. It extends **Q1's platform/scenario-validation gate**; a concrete author explanation and exact-revision evidence are the next useful response. Existing **B2/P2** removal/publication finding, credited **B1** correction, **N1** nonblocking and **N2** retired dispositions remain unchanged. The earlier design alternatives remain proposals, not accepted fixes. Current recommendation remains **HELD / Needs Report Update / Coverage Incomplete**, with the original full-scope source/ordered-receipt evidence gaps and ownership preserved. No additional decision or duplicate target feedback is requested. This factual discussion update does not rerun or replace the original source panel, and does not claim hardware, CI or native-test execution.
+
+## Inactive drafts and preserved assessment
+
 <!-- removal-proof-report147-20261210-1830 -->
 # Current removal/publication assessment — 2026-12-11 UTC
 
