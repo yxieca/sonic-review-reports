@@ -1,3 +1,23 @@
+## Current author follow-up — 2026-12-15 UTC
+
+<!-- monitor37-warning-request-4924357710 -->
+**Waiting Author Response.** The target remains OPEN at unchanged reviewed HEAD `b0dc8046d6f91cb9c339f122b5e503e26963a2c6`. In the [existing Q1 discussion](https://github.com/sonic-net/sonic-mgmt/pull/28776#discussion_r4924357710), the external reviewer now requests a warning before the non-IxNetwork early return, so skipped CRC checking is visible. The proposed message identifies the API type and explains that the implementation requires IxNetwork REST statistics. The reviewer separately opened [framework issue #29916](https://github.com/sonic-net/sonic-mgmt/issues/29916) and explicitly says that framework work should **not block this narrow crash fix**.
+
+This is an attributed existing reviewer request, not a newly discovered blocking source defect or an assistant-submitted Changes Requested review. The previous source-favorable assessment and completed independent coverage remain retained at the unchanged head; no new source review or runtime qualification is claimed. N1 remains a nonblocking inherited compatibility/documentation scope limit. Q1's backend-neutral CRC question has an author explanation and now a concrete warning request awaiting the author. The thread remains unresolved. No duplicate target feedback or additional report decision is needed for this already-raised request.
+
+| ID | Kind / priority | Current disposition |
+|---|---|---|
+| N1 | Nonblocking inherited scope limit | Retained: narrow the broad non-IxNetwork compatibility claim; `_log_in_flight_stats()` remains outside this narrow crash fix. Not claimed corrected. |
+| Q1 | External reviewer question / nonblocking observability follow-up | Author explained current CRC limitations; reviewer requests a warning before skipping. Awaiting author change/reply in the existing linked thread. Framework redesign explicitly deferred and not a merge condition from that reviewer. |
+
+Source acceptance, external review, CI and hardware/runtime qualification remain separate. Existing drafts are inactive during this author follow-up; no target action, test, build, CI retry or merge was performed.
+
+## Inactive historical drafts
+
+Do not submit these historical drafts while the existing author follow-up is pending.
+
+<details><summary>Prior draft text retained for history only</summary>
+
 <!-- required-ci-green-20261202-0130-report37-b0dc8046d6f91cb9c339f122b5e503e26963a2c6 -->
 
 **Current remaining gate — Waiting External Review.** Required Azure.sonic-mgmt, Semgrep and EasyCLA checks are now green at the covered head. Source remains favorable with N1 nonblocking; Q1 has a source-reconciled author reply, but its external review thread remains unresolved. External reviewer disposition is the remaining gate; green CI does not resolve that discussion or establish a target approval.
@@ -34,3 +54,5 @@ Evidence limits: Prior full-panel source review and inert controls are carried f
 Reviewed HEAD: b0dc8046d6f91cb9c339f122b5e503e26963a2c6
 Report: https://github.com/yxieca/sonic-review-reports/pull/37
 Check the current target head, thread resolution, and CI before using this edited draft. Nothing is submitted automatically.
+
+</details>
