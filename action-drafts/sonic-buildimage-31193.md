@@ -1,3 +1,24 @@
+# Archived source review — target merged
+
+<!-- monitor-archive108-20261215-1330 -->
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31193 · Report: https://github.com/yxieca/sonic-review-reports/pull/108
+
+The target merged at `2026-12-15T21:19:43Z`, unchanged reviewed HEAD `a8c0d65d8aca443f23d3960dedd2ad86839a212a`, merge commit `22df1b5dd37bd53d0d75f6c7ef0ee83ee0c804ec`. This completed report was published before target merge. The prior [schema-source approval](https://github.com/sonic-net/sonic-buildimage/pull/31193#pullrequestreview-6234897622) was submitted once at the same head on `2026-12-08T05:37:07Z`; both equivalent report decisions are already reconciled to that receipt. No feedback is replayed.
+
+## Terminal finding outcomes
+
+- **N1 — optional documentation precision, not corrected in the unchanged reviewed head:** the guide does not explicitly mirror the model's independent `pyo3` fallback and native-support caveat. This remains a nonblocking wording suggestion, not a proven runtime defect or a merge condition.
+- **N2 — optional test-description precision, not corrected in the unchanged reviewed head:** `PMON_DAEMON_INVALID_NAME` describes program-inventory membership although its uppercase `PSUD` fixture exercises invalid name syntax. This remains a nonblocking wording suggestion, not an evaluator failure.
+- **Source assessment preserved:** no blocking source defect was established in this schema prerequisite. Target merge does not prove either nit fixed or integrated daemon switching qualified. Companion runtime/CLI/template/package prerequisites remain outside this report's acceptance scope.
+
+## Retained coverage and evidence limits
+
+The original three independent general source assessments, separate SME and coordinator grounding are reused, not rerun. Complete changed small files and bounded affected documentation/sample sections were covered, not whole-file coverage of those large files. One original role timed out after saving its substantive artifact, which was recovered without a replacement run. The original prompt-restricted static fallback was not an enforced-sandbox attestation; supported history inspection was not an exhaustive byte-for-byte transcript claim. Author validation remains attributed, not independently reproduced. No reviewer-executed native tests, pyang/libyang/XPath/Jinja evaluation, builds, DUT/hardware operations or CI retries are claimed.
+
+All target actions and temporary reader pages are retired. Earlier action links/drafts and waiting-state prose in the preserved history below are historical only, not current submission instructions. This lifecycle update performs no target write, target merge, source panel, test or CI retry.
+
+## Historical drafts — inactive
+
 # Target feedback drafts — sonic-buildimage #31193
 
 Report PR: https://github.com/yxieca/sonic-review-reports/pull/108
