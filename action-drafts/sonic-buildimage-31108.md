@@ -1,3 +1,16 @@
+## Current discussion reconciliation — 2026-12-15 UTC
+
+<!-- monitor71-description-mismatch-20261214-1830 -->
+**Current remaining gates: Waiting Author Response; required Azure CI remains queued.** The already-posted source approval at unchanged HEAD `a1a9429daf08e0ad507911dcc671c1e33799b0df` is preserved, not repeated. The PR description now claims dedicated `console.conf` metadata and names `7e57143bbc7fcf70f86fbd550a12385239b1c6de`, but that is not the live target HEAD observed for this report. At the actual covered revision, [`program_console_speed()`](https://github.com/sonic-net/sonic-buildimage/blob/a1a9429daf08e0ad507911dcc671c1e33799b0df/files/image_config/platform/rc.local#L206-L213) reads `platform_env.conf`, and [Goldfinch metadata](https://github.com/sonic-net/sonic-buildimage/blob/a1a9429daf08e0ad507911dcc671c1e33799b0df/device/arista/arm64-arista_goldfinch-r0/platform_env.conf) opts in there. This is a description/source mismatch, not evidence that the actual configured Goldfinch opt-in is ignored.
+
+**N1 reopened — nonblocking description accuracy.** The [existing external review thread](https://github.com/sonic-net/sonic-buildimage/pull/31108#discussion_r4923124767) already requests either publishing the dedicated-metadata implementation or correcting the description and evidence to match submitted source. The next action is an author clarification or source update; no duplicate target comment is needed. The earlier N1 description correction remains preserved as dated history, but no longer describes the current PR body. A future source update must receive changed-scope assessment before the old approval is treated as applicable to it.
+
+**Q1 remains qualification, not a new source blocker.** The [external runtime-evidence review](https://github.com/sonic-net/sonic-buildimage/pull/31108#pullrequestreview-6342892897) requests current-image/DUT normal-boot activation and RTS/CTS persistence across login, reboot and upgrade, including the requested 202608 backport. The current description reports local 56-test and 288-fixture checks for the other named revision, while expressly stating that no image build/DUT test of that revision was reported. These are attributed author results at a different claimed revision, not independently executed or current-head image qualification. Prior manual override evidence is not invalidated and is not promoted to committed-image persistence evidence.
+
+The target BASE has advanced to `ccd353cf8684a8511eced2efafc23bc4d8fec895`; target HEAD is unchanged. Original independent source coverage remains pinned to its recorded HEAD/BASE, reused rather than rerun; this discussion-only reconciliation does not certify the new upstream integration or an unpublished implementation. Required checks currently show Azure queued and Semgrep/EasyCLA successful. CI retry comments already visible on the target were not issued by this monitor. No source verdict change, new panel, test execution, target feedback, approval replay or CI retry was performed. Historical submission controls remain inactive.
+
+## Historical drafts — inactive and superseded
+
 <!-- report71-description-reconciliation-7295465729 -->
 
 # Current reader status — description clarification resolved
