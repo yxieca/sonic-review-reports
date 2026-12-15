@@ -1,3 +1,37 @@
+## Current author evidence and remaining qualification — 2026-12-15 UTC
+
+<!-- monitor38-author-evidence-20261214-2330 -->
+**Needs Report Update / Coverage Incomplete.** Target remains OPEN at unchanged HEAD `a2b0caed6978f8706aae0bfc361a43dd2961a17b` against observed BASE `c6ae91c3f535820406e4ee619a8754c348b8db9c`. The source correction credited in the previous update remains favorable. This update credits new author evidence; it does not rerun or replace the original full review.
+
+### Current issue index and correction credit
+
+| Existing review item | Current disposition |
+|---|---|
+| Runtime evidence (#1) | Addressed in the PR description with author-supplied before/after non-MACsec Snappi logs, subject to the source-revision and environment qualifications below. The prior assertion that no run evidence was supplied is superseded. No MACsec-capable setup was available, and no MACsec run is claimed; the external request was conditional on setup availability, not an unconditional extra test requirement. |
+| Test-result placeholder (#4) | Corrected: replaced with the test case, image/platform, failure/pass output, log links and explicit MACsec limitation. |
+| Image-feature comment (#2), commit formatting (#3), setup-block placement (#5) | Earlier corrections remain credited. |
+| Introduced source blockers | None established by the earlier bounded source correction or this evidence reconciliation. |
+| Current-head/base review qualification | Still incomplete: the original bounded source-response qualification and broader current-base integration holds remain. Author logs do not substitute for the missing independent review evidence. |
+| Existing external Changes Requested | Still recorded; the external reviewer has not yet accepted or withdrawn it. This report does not dismiss another review or infer acceptance by silence. |
+
+### What the supplied evidence supports
+
+The [updated target description](https://github.com/sonic-net/sonic-mgmt/pull/28775) reports a non-MACsec `test_global_pause[800.0-single_linecard_single_asic]` run on an image lacking the MACsec CLI. The linked failure log records `ptype=False`, entry into `clear_macsec_counters`, `No such command "macsec"`, and **1 failed / 1 skipped**. The linked passing log reaches protocol and traffic transmission and records **1 passed / 1 skipped in 513.53 seconds**. The skipped case is the unsupported 25G variant. Both logs identify the same vendor image build described in the PR. The invocation disables sanity, log-analyzer and YANG checks; the passing result applies to that selected test under those options, not comprehensive validation. This is substantive author-supplied runtime evidence for the reported symptom and non-MACsec path, not an independently executed test.
+
+The logs do **not** contain an immutable sonic-mgmt checkout SHA and clean patch/worktree receipt proving that the running files exactly equal HEAD `a2b0caed6978f8706aae0bfc361a43dd2961a17b`. Traceback/logger source-line positions differ from the currently reviewed source; the failing helper also contains diagnostic warning/assert handling. That is a provenance qualification, not evidence that the author test failed or that the guard is defective. Before and after use different traffic-port selections, so they should not be described as a fully controlled identical-environment experiment. The image build commit identifies the device image, not the sonic-mgmt test revision. No MACsec-path execution, broad platform qualification or current-base full-panel acceptance is established.
+
+### Actual review coverage and remaining gates
+
+A separate independent **SME lens** completed a bounded review of the new author evidence, with coordinator grounding of the description, linked logs and relevant source/discussion. This was an evidence follow-up only, not a new full source panel or a rerun of an already-completed role. Its visible final is retained; the supported export masks **6 of 13 tool-response contents**, so that independent evidence qualification remains explicit. Original full-review history and previously identified current-source/base qualification holds are preserved. No new source finding or blocking ID is invented from the log limitations.
+
+The next actions are reconciliation of the missing independent source/base evidence and external review of the supplied runtime evidence. Required CI is a separate observed gate, not proof of source acceptance. Reader target drafts remain inactive and no duplicate target request is needed for evidence already supplied. No target feedback, native/DUT test, build, CI retry or merge was performed.
+
+## Inactive historical drafts
+
+Do not submit these historical drafts.
+
+<details><summary>Prior draft text retained for history only</summary>
+
 ## Current source correction and remaining gates — 2026-12-15 UTC
 
 <!-- monitor38-source-correction-a2b0caed-20261214-2230 -->
@@ -70,5 +104,7 @@ Reviewed HEAD: `2fc07add58fc6ef901c97a351d926432ab0a35f7`
 Compared current BASE: `9054124524da6d383a6f729ba43a5acee8bb3b70`
 Report: https://github.com/yxieca/sonic-review-reports/pull/38
 Evidence limits: static-only current-base reconciliation plus preserved inert differential controls from the identical tree; no live Snappi/DUT/hardware execution. Check current target head, CI, and replies before submitting. Nothing is submitted automatically.
+
+</details>
 
 </details>
