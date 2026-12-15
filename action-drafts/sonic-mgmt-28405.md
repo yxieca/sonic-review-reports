@@ -1,3 +1,36 @@
+## Current external-review reconciliation — 2026-12-15 UTC
+
+<!-- monitor35-external-round3-20261215-1330 -->
+Target: https://github.com/sonic-net/sonic-mgmt/pull/28405 · Report: https://github.com/yxieca/sonic-review-reports/pull/35  
+Observed and inspected HEAD `7b615aaf8dfd170a263ff163635ebdb5d2fd3b17` (unchanged); BASE `512a447709f8004c802c6f22f65764ea08f0e074`.
+
+**Needs Report Update / Coverage Incomplete — target action drafts inactive.** The new [external round-3 Changes Requested review](https://github.com/sonic-net/sonic-mgmt/pull/28405#pullrequestreview-6360492663) independently raises the already-retained R2 oracle-independence concern at the exact inspected revision. It explicitly withdraws its earlier suggestion that running one rank per queue alone establishes cross-queue fairness. This corrects the interpretation of external option(c), not the credited implementation or the existence of the author's four-case run. No new source commit or fresh panel is implied.
+
+### Current issue index
+
+| ID | Current disposition |
+|---|---|
+| R1 | Historical flat-rate comparison correction preserved. |
+| R2 | OPEN P2: measured congestion-controlled Tx caps expected cross-queue service; round-3 external review now raises the same concern. No duplicate target feedback required. |
+| R3 | OPEN integration prerequisite: #29644 supplies map/queue APIs and cleanup keyword not yet in this published composition. |
+| R4 | OPEN P2: reduced-rank branch also skips positive sampled-rate validation; unchanged current-source finding. |
+| N1/N2/N3 | Prior Tx/Rx correction, optional chassis-selection coverage and diagnostic rank-count nit preserved. |
+| Q1–Q5 | Original sample/denominator/error/ACK corrections and attributed IB-MTU history retained. |
+| Q6 | Four-case hardware evidence credited; external reviewer now rejects its earlier cross-queue-only acceptance rationale and asks for an independent demand/weight oracle plus revised dual-case rows. |
+| N4 | External nonblocking prose/source nit: modular flag is read from `duthosts[0]` before box selection, not from the subsequently selected box. |
+
+### Discussion and next useful action
+
+The external reviewer explains that using measured Tx as offered demand can give `expected == offered == rx_rate` under no-loss DCQCN regardless of the queue split, and proposes configured demand or an independently justified weight-ratio check. This overlaps retained R2; it is not a new independent defect ID or a runtime reproduction by this report. The author-provided approximately2:1 hardware observation remains credited, but is not proof that the current oracle rejects a different split. The review also repeats the declared #29644 merge/rebase prerequisite already tracked as R3. Existing questions about4GB/rank and T2 placement remain attributed to their original reviewer.
+
+N4 is a documentation accuracy nit, not a blocking code defect: the reviewer accepts the current pre-selection flag read and requests aligning description/commit wording. The external squash-title suggestion is not a source acceptance condition. Existing author responses and correction credits are preserved; the next useful action on already-raised R2/R3/Q6 is an author response/fix, not duplicate target comments. Original current-head R4 and collection qualifications remain independent.
+
+No new source review is required merely to record this unchanged-head external assessment. Existing completed original and changed-scope role evidence, independent dissent, original missing-final qualification and inactive drafts remain unchanged. No target comment/review/approval/merge, test execution, evaluator, build or CI retry was performed. [Named status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-28405.html). Earlier current tables below are preserved dated history where superseded.
+
+## Inactive historical drafts — do not submit
+
+<details><summary>Historical draft text</summary>
+
 ## Current queue/map and hardware-response reconciliation — 2026-12-15 UTC
 
 <!-- monitor35-source-7b615aa-20261215-1130 -->
@@ -201,6 +234,8 @@ Check current revision and replies, and avoid duplicating existing feedback. Thi
 ## Prior draft history
 
 The prior wording is preserved in the preceding report commit. This update expands author-facing explanations only; it does not change findings, severity, source coverage, target verdict or submission state.
+
+</details>
 
 </details>
 
