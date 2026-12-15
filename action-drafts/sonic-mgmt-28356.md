@@ -1,3 +1,48 @@
+## Current selected-port correction — 2026-12-15 UTC
+
+<!-- monitor47-portfilter-a6a65550-20261215-1330 -->
+Target: https://github.com/sonic-net/sonic-mgmt/pull/28356 · Report: https://github.com/yxieca/sonic-review-reports/pull/47  
+Inspected HEAD `a6a65550f1bd02580bf0b2fbde8be5f9c928833f` · BASE `f04b2265789aedfbb58870d60f68dcab8037abbb` · previous HEAD `e66b21e20c925c11d7942fcf02f063496a4af66f`.
+
+**Needs Report Update / Coverage Incomplete — target action drafts inactive.** The one-file update fixes the selected-port OIR-filtering portion of R4 and adds per-port diagnostics. It does not change the syslog helper, LPMode restoration gate or missing original general-role evidence. A bounded independent SME cross-check and coordinator grounding were completed for this correction; this is not a replacement full panel, hardware run or current-head approval.
+
+### Current issue index
+
+| ID | Current disposition |
+|---|---|
+| R1 | Historical argument-contract fixes retained. |
+| R2 | Historical pmon backup-ownership fix retained. |
+| R3 | Complete-lane/timing source corrections remain credited; no hardware timing qualification inferred. |
+| R4 | PARTIALLY CORRECTED: selected-module sub-port filtering and per-port reporting now fixed; observation endpoint, source-read/error handling and rotation-race limitations remain. |
+| R5 | OPEN bounded P2: unchanged unknown/partial rc=0 LPMode readback can bypass restoration safety. |
+| R6 | OPEN conditional P2: a historical selected-port OIR anchor can still be replayed via logged scan-command arguments. |
+| N1 | Nonblocking lane-count documentation nit retained. |
+| External evidence | Earlier attributed hardware results and boot-up-skip/platform/test-plan requests retained; this update adds no independent runtime qualification. |
+
+### R4 correction explicitly credited
+
+[The new pattern builder](https://github.com/sonic-net/sonic-mgmt/blob/a6a65550f1bd02580bf0b2fbde8be5f9c928833f/tests/transceiver/system/event_handling/test_transceiver_reset.py#L66-L83) escapes the selected logical names and requires a leading start/whitespace boundary plus a trailing colon. The `ports` list contains the reset modules' inventory sub-ports, not unrelated ports. For ordinary ASCII SONiC logical names, the POSIX `grep -E` whitespace alternative and Python parser agree. [The callback](https://github.com/sonic-net/sonic-mgmt/blob/a6a65550f1bd02580bf0b2fbde8be5f9c928833f/tests/transceiver/system/event_handling/test_transceiver_reset.py#L128-L146) additionally requires exact parsed-port membership and reports matches per port. Thus Ethernet200 or a name containing Ethernet0 no longer qualifies merely because Ethernet0 is selected, and diagnostics identify the affected selected port. This addresses the existing [selected-port discussion](https://github.com/sonic-net/sonic-mgmt/pull/28356#discussion_r4922917834); thread resolution alone was not used as fix evidence.
+
+This is a real correction, not a reason to clear all R4: the scan still runs only inside the pre-shutdown callback, before remaining register reads and recovery. No later scan establishes the full reset-to-recovery absence window. Expected shutdown/startup events must be separated when defining that endpoint, rather than blindly classifying every later OIR as a reset defect. The unchanged helper's anchor-check/pathname-read sequence is not an atomic rotation-safe snapshot, and a final grep status does not establish successful source reads. Normal completed single-rotation fallback remains credited. These source limitations are not a reproduced device failure.
+
+### R5/R6 and prior outcomes preserved
+
+R5 concerns the unchanged LPMode safety gate, not selected-port matching; no source in that path changed. Preserve its exact missing/unparseable readback condition and smallest correction from the dated assessment below, including the distinction between positively confirmed Off and unknown restoration.
+
+For R6, [the unchanged helper](https://github.com/sonic-net/sonic-mgmt/blob/a6a65550f1bd02580bf0b2fbde8be5f9c928833f/tests/transceiver/common/syslog_helpers.py#L73-L112) embeds the raw prior last-line anchor in the command. When command arguments are logged as anticipated by its own comment, a prior **selected-port** `Ethernet0: Got SFP removed event` payload can still satisfy the new whitespace/colon pattern and exact membership parser inside that logged command. The new port restriction narrows this conditional concern to selected ports; it does not validate the log producer or distinguish echoed historical text. Avoid putting raw anchor text in logged arguments (e.g. compare a safe digest) and/or validate genuine producer/message boundaries. No new universal logging assumption, hardware reproduction or blocker ID is introduced; R6 is inherited from the preceding revision and remains introduced relative to the earlier pre-anchor design.
+
+Original R1–R3 corrections, N1, author evidence and external boot-up/test-plan requests remain visible below. Existing concerns are mapped to their target threads; no duplicate target feedback was posted. No new author hardware evidence was supplied by the CI command/acknowledgment observed with this push.
+
+### Independent evidence and limits
+
+The exact separate SME run succeeded with platform-enforced read/list-only tools: 27packet-only calls,0prohibited/outside calls,0missing/error results. Its complete visible final is retained through END REVIEW; 19sanitized tool-result bodies are masked and disclosed separately, not misrepresented as raw canonical byte evidence. Coordinator grounding inspected the complete changed test, prior diff and unchanged syslog helper. The SME read full current/prior reset/syslog source and selected verification ranges; it omitted the tail of the duplicate inline-comment export and did not inspect BASE, scenario_ops, external producer dependencies or hardware. No claim is made beyond this bounded correction.
+
+The original second-general timeout/missing final remains an independent full-coverage hold. Historical draft text stays inactive; this successful bounded supplement does not fulfill the missing original role or authorize a target submission. [Named status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-28356.html). No target feedback/approval/merge, test execution, evaluator/import/build or CI retry was performed. Prior recommendations below are preserved dated history where superseded.
+
+## Inactive historical drafts — do not submit
+
+<details><summary>Historical draft text</summary>
+
 ## External discussion reconciliation — 2026-12-15 UTC
 
 <!-- monitor47-external-20261214-1730 -->
@@ -57,5 +102,7 @@ Check current revision and replies, and avoid duplicating existing feedback. Thi
 ## Prior draft history
 
 The prior wording is preserved in the preceding report commit. This update expands author-facing explanations only; it does not change findings, severity, source coverage, target verdict or submission state.
+
+</details>
 
 </details>
