@@ -1,3 +1,14 @@
+## External discussion reconciliation — 2026-12-15 UTC
+
+<!-- monitor47-external-20261214-1730 -->
+At unchanged target HEAD `e66b21e20c925c11d7942fcf02f063496a4af66f`, the [external reviewer’s follow-up](https://github.com/sonic-net/sonic-mgmt/pull/28356#pullrequestreview-6342751183) credits the shared-helper argument fixes, backup ownership, complete-lane/timing checks, boot-up precondition and normal syslog-rotation correction. These agree with the source corrections already credited in R1–R3 and the corrected portion of R4; they do not withdraw R4’s remaining observation limitations, R5’s unknown-readback condition or R6’s conditional anchor self-match.
+
+The reviewer reports passing physical reset/low-power/Tx-disable runs on the stated Arista platform, plus fake-DUT and lint checks. These are **attributed external results, not tests independently executed or qualified by this report**. The reviewer states the cold-reboot boot-up test remains skipped because no port enables its support flag, and requests a run or an explanation; platform/topology description and Event Handling TC5 follow-up documentation remain requested.
+
+[The existing selected-port OIR thread](https://github.com/sonic-net/sonic-mgmt/pull/28356#discussion_r4922917834) remains open: the reviewer reports that resetting Ethernet0 can match an Ethernet200 record and requests anchoring to selected ports. This is existing R4 discussion, not a new finding or permission to duplicate feedback. Their [LPMode reply](https://github.com/sonic-net/sonic-mgmt/pull/28356#discussion_r4922916723) credits known-Off behavior and says failed reads stop the session; it does not explicitly address R5’s distinct rc=0 partial/empty-map or unparseable-value condition. No finding is silently cleared from that reply.
+
+**Current dispositions unchanged:** R1/R2 fixed, R3 source correction credited, R4 partially open, R5/R6 retained bounded concerns, N1 nonblocking. **Needs Report Update / Coverage Incomplete**, controls inactive: original general2 timeout/missing final and supported source-result qualification remain unresolved. The external review does not supply missing independent coverage. No new source acceptance, target feedback, test execution or CI retry.
+
 # Current feedback status — sonic-mgmt #28356
 
 Report: https://github.com/yxieca/sonic-review-reports/pull/47
