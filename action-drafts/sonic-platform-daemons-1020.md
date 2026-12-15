@@ -1,3 +1,23 @@
+## Current cold-discovery Rx discussion — 2026-12-15 UTC
+
+<!-- monitor147-bounded-followup-20261215-0030 -->
+**Needs Report Update / Coverage Incomplete.** Target remains OPEN at unchanged HEAD `fbfe3fe29baee6b48f06be58d547ca52feee3541` and BASE `3e893ff2e25c005389b20ac81ae0c92cbfc8a21c`. New [external discussion](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4925038627) questions whether Rx output validity should gate first cold-discovery adoption. This is separate from the retained removal-batch race; it does not resolve or replace that concern.
+
+| ID / scope | Current disposition |
+|---|---|
+| Q2 — cold-discovery Rx signal gate | New conditional concern already raised externally. In [`_default_datapath_rejection()`](https://github.com/sonic-net/sonic-platform-daemons/blob/fbfe3fe29baee6b48f06be58d547ca52feee3541/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L715-L730), when `discovery_config` is absent and `restoring` is false, any invalid selected Rx output rejects default adoption, even if preceding desired application, activated datapath, pending-init and staged/active control checks pass. Peer absence can therefore prevent the fast path when it yields invalid Rx output; reinitializing the local module does not establish a missing peer signal. The discussion asks whether only Tx should supply this first-discovery signal check. Await author explanation or a source correction in that existing thread; no duplicate target action. |
+| Measurement / standard claims | The commenter reports Hisense CMIS5.2 800G far-end-off/on observations and cites CMIS5.2 §8.10.2/Table8-78. Those are attributed inputs, not an independently reproduced hardware result or externally verified specification. Do not generalize to every module or infer a persistent outage from a fast-path rejection. |
+| Existing removal-batch finding and prior Q1 | Preserved with their previous dispositions. Current Rx discussion is not a fix for the batch callback ordering race and does not qualify previously incomplete source evidence. |
+| Coverage | Original full-review history and all existing missing-role/source-result qualifications remain. This is only a bounded independent discussion/source check, not a replacement panel or full current-head acceptance. |
+
+A separate independent **SME lens** completed the bounded check with coordinator grounding of the relevant predicate and existing discussion. The visible final is retained; supported export masks **40 of 56** tool-response contents, so this bounded evidence qualification also remains explicit. Keep this as Q2 pending the author's response and evidence, not an unsupported universal blocker. Historical target drafts remain inactive. No target feedback, runtime/hardware test, build, CI retry, approval or merge was performed.
+
+## Inactive historical drafts
+
+Do not submit historical drafts.
+
+<details><summary>Prior draft text retained for history only</summary>
+
 # Removal/publication fix reviewed — bounded credit, remaining batch-ordering concern
 
 <!-- monitor-report147-fix-20261214-1630 -->
@@ -252,3 +272,5 @@ Reviewed at `9bfec9bbd2d6` — the CMIS 5.x default-datapath validation and the 
 
 1. **First insertion into an initially empty port (`cmis_manager_task.py:113-136, 1063-1064, 1530-1542`):** Because `process_single_lport()` sets `discovery_config = None` on `not present` without setting `_hotplug_presence[pport] = False`, a first `SFP_STATUS_INSERTED` on an initially empty port (no prior `REMOVED`) is ignored by `_handle_physical_presence_events()`. That leaves stale `discovery_config = None` (forcing `DP_DEINIT` on cold boot) and keeps `_is_reboot_restore()` / `is_fast_reboot` `True` during warm/fast-reboot windows. Recording verified initial absence and adding an initially-empty → `INSERTED` regression test (cold/warm/fast) would close this gap.
 2. **Nonblocking:** `configure_tx_output_power()` (`:1186-1193`) writes TX power before `_default_datapath_rejection()` (`:628-629`) checks it, and `:1539` uses strict `present is True` instead of `bool(present)`.
+
+</details>
