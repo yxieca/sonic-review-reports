@@ -1,3 +1,24 @@
+# Archived source review — target MERGED
+
+<!-- terminal-archive-report99-20261214-1830 -->
+Target: https://github.com/sonic-net/sonic-buildimage/pull/30410 · Report: https://github.com/yxieca/sonic-review-reports/pull/99
+
+The target merged at `2026-12-15T02:03:08Z` with merge commit `2dc699ed202eba2736bc9ba5c9e820ba3d60a91c` and terminal target HEAD `c7c5e76489e768e38397f79e7243938f9369fa17`, unchanged from the completed original two-general plus separate-SME source assessment. This is report archival, not source approval or acceptance of a proposed deferral. No approval was submitted by this review; the [previously submitted questions](https://github.com/sonic-net/sonic-buildimage/pull/30410#issuecomment-7416655002) are preserved without replay.
+
+## Terminal finding outcomes
+
+| ID | Outcome at archival |
+|---|---|
+| R1 | Original dependency/constructor-time timeout concern retained. Target merge does not establish prerequisite pinning or constructor-time timeout correctness. No new dependency assessment is claimed. |
+| R2 | Freshness concern retained; the author proposed a separate fix in [issue #31444](https://github.com/sonic-net/sonic-buildimage/issues/31444). That is not an implemented fix or reviewer acceptance of deferral. |
+| R3 | Nonblocking flat-hash metadata concern retained; healthy object rows are intentional and are distinct from nonempty freshness-metadata messages. |
+| N1 / N2 | Historical nonblocking guard/address-refresh suggestions retained, not proven fixed by merge. |
+| Coverage | Original completed two-general, separate SME and coordinator grounding remain preserved. A later supplemental intake requested an additional general pass; that separate obligation remains incomplete and is not represented as fulfilled by archival. |
+
+Author-supplied healthy branch snapshots and test labels remain attributed, not independently qualified image/failure-path evidence. No new source pass, native test, target feedback, target merge, build or CI retry was performed. Earlier readiness and action links below are historical only; all action drafts are retired.
+
+## Historical drafts — not actionable
+
 > Historical drafts: prior questions already submitted; do not repeat feedback. Latest attributed validation evidence below does not change issue dispositions.
 
 ## 2026-12-08 — additional author-reported branch evidence
