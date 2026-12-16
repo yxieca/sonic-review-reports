@@ -1,21 +1,28 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sonic-gnmi962 review status</title></head><body><!-- monitor152-original-finals-qualification-20261215-1330 --><h1>sonic-gnmi#962 — Needs Report Update</h1><p>Coverage Incomplete; target actions inactive.</p><pre style="white-space:pre-wrap">## Current evidence-retention qualification — 2026-12-15 UTC
-
-&lt;!-- monitor152-original-finals-qualification-20261215-1330 --&gt;
-Target: https://github.com/sonic-net/sonic-gnmi/pull/962 · Report: https://github.com/yxieca/sonic-review-reports/pull/152  
-Inspected HEAD `abd09078af909af968e147d71089c550962de994` · BASE `a1d5b7c355aa1458f04a808c67f2a05f61a45377` (unchanged).
-
-**Needs Report Update / Coverage Incomplete — target action drafts inactive.** The originating review&#x27;s favorable source assessment and nonblocking concerns (N1/N2) remain retained below. This reconciliation introduces no new code defect and does not change those concern severities. Full-panel acceptance is held because the complete original first- and second-general final texts are not currently retained in verifiable supported projections.
-
-### Current issue index and evidence
-
-- **N1/N2:** prior nonblocking dispositions preserved; no new source concern or blocking code finding added by this monitor.
-- **General1 / General2 final retention:** both exact restricted runs succeeded, but their final text is masked in the supported sanitized exports. A success receipt, capped run summary, coordinator report or source-tool-call count is not the complete original role report.
-- **Separate SME:** complete visible original final retained from supported export, including its scope/omissions. Its successful read/list-only run does not replace either general final.
-- **Tool discipline:** all three role manifests enforce read/list-only tools, and supported call audits confirm packet-only access with no prohibited calls. Source-tool-result masking is separate and is not by itself the reason for this hold.
-
-The temporary original jobs were already cleaned by the originating review owner. Preserve those completed runs and recover only already-existing original final evidence through supported history/export or a verifiable retained capture; do not launch replacement passes to conceal missing retention. No full coverage claim or fresh source acceptance is inferred merely from the public report&#x27;s earlier completion wording. CI status and existing external discussions remain separate from this evidence-retention gate.
-
-The current actionable recommendation is **hold target submission until both original general-final records are reconciled**. Earlier approval/question drafts, links and favorable completion wording below are preserved dated history, not current submission instructions. The existing originating review owner and hourly monitor retain this scoped continuation; unrelated review queues are not blocked.
-
-[Named report status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-gnmi-962.html). No target feedback/approval/merge, test execution, evaluator/build, CI retry, new review role or replacement panel was performed by this reconciliation.
-</pre><a href="https://github.com/yxieca/sonic-review-reports/pull/152">Full report and history</a></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sonic-gnmi #962 — review drafts</title><style>body{max-width:980px;margin:2rem auto;padding:0 1rem;font:16px system-ui}textarea{width:100%;min-height:24rem;font:14px ui-monospace,monospace}button{padding:.6rem 1rem;margin:.4rem .4rem .4rem 0;cursor:pointer}.warn{background:#fff8db;border:1px solid #e6c200;padding:.75rem 1rem;border-radius:6px}</style></head><body><h1>sonic-gnmi #962 — review drafts</h1><p class="warn"><strong>Freshness check:</strong> Reviewed at HEAD <code>abd09078af90</code> (BASE <code>a1d5b7c355aa</code>). Verify the target PR has not received new commits before submitting. Nothing is submitted automatically.</p><p>Target: <a href="https://github.com/sonic-net/sonic-gnmi/pull/962" target="_blank" rel="noopener noreferrer">https://github.com/sonic-net/sonic-gnmi/pull/962</a> · Report: <a href="https://github.com/yxieca/sonic-review-reports/pull/152" target="_blank" rel="noopener noreferrer">https://github.com/yxieca/sonic-review-reports/pull/152</a></p><p>Active draft: <strong id="mode"></strong></p><div><button id="btn-app" type="button">Approve draft</button><button id="btn-q" type="button">Questions-only draft</button><button id="btn-open" type="button">Copy draft and open GitHub</button></div><p id="status"></p><textarea id="draft" aria-label="Editable review draft"></textarea><script>const DRAFTS = {"approve": {"label": "Approve (formal review)", "url": "https://github.com/sonic-net/sonic-gnmi/pull/962/files", "body": "Reviewed at `abd09078` (static source review; 18/18 CI checks green).\n\nLGTM \u2014 clean, minimal fix that handles both legacy `pyang-*.data/scripts/pyang` wheels and newer `pyang.scripts.pyang_tool:run` entry points without changing dependency pins or public targets, and adds an isolated Bazel regression test (`pyang_cli_test`).\n\nTwo minor non-blocking nits (no change required to merge):\n- `tools/bazel/BUILD.bazel:20`: `grep` is invoked via `PATH` unlike the toolchained `$(BSDTAR_BIN)`; fine on current builders, optional follow-up to match the tar listing with a POSIX shell builtin for stricter hermeticity on minimal remote executors.\n- `tools/bazel/check_pyang_cli.py:30,33-34`: `test_rejects_invalid_type` asserts exact pyang stderr wording (`'type \"missing\" not found'`) and `__main__` pops `sys.argv[1]` before `unittest.main()`; works cleanly for the current Bazel `py_test` invocation.\n\nDetailed review report: https://github.com/yxieca/sonic-review-reports/pull/152"}, "questions": {"label": "Comment as questions (no formal verdict)", "url": "https://github.com/sonic-net/sonic-gnmi/pull/962", "body": "Reviewed at `abd09078` (static source review; 18/18 CI checks green). No blocking issues found \u2014 one minor question:\n\n1. `tools/bazel/BUILD.bazel:20`: Is `grep` guaranteed on all Bazel executors here, or is it worth matching `$(BSDTAR_BIN) -tf` output with a POSIX shell builtin to keep the genrule strictly hermetic?\n\nDetailed review report: https://github.com/yxieca/sonic-review-reports/pull/152"}};
+const box = document.getElementById("draft");
+const status = document.getElementById("status");
+const modeLabel = document.getElementById("mode");
+let active = "approve";
+function selectMode(name) {
+  active = DRAFTS[name] ? name : "approve";
+  box.value = DRAFTS[active].body;
+  modeLabel.textContent = DRAFTS[active].label;
+  status.textContent = "";
+}
+window.addEventListener("hashchange", () => selectMode(location.hash.slice(1)));
+selectMode(location.hash.slice(1));
+document.getElementById("btn-app").addEventListener("click", () => { location.hash = "approve"; });
+document.getElementById("btn-q").addEventListener("click", () => { location.hash = "questions"; });
+document.getElementById("btn-open").addEventListener("click", async () => {
+  const text = box.value;
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = "Draft copied to clipboard. Opening GitHub in a new tab — paste, choose your verdict, and submit.";
+  } catch (e) {
+    box.focus();
+    box.select();
+    status.textContent = "Clipboard unavailable — draft selected for manual copy. Opening GitHub in a new tab.";
+  }
+  window.open(DRAFTS[active].url, "_blank", "noopener,noreferrer");
+});
+</script></body></html>
