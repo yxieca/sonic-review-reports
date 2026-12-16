@@ -1,3 +1,23 @@
+## Current coverage qualification — 2026-12-16 UTC
+
+<!-- monitor160-coverage-20261216-1230 -->
+Target: https://github.com/sonic-net/sonic-build-infra/pull/38 · Report: https://github.com/yxieca/sonic-review-reports/pull/160
+HEAD `42a4f09cd88fdae2c8c800fbba2ab434285d5a1b` · BASE `fb1a3bbe27ac9315522ec36f236583cf5bae37a5`.
+
+**Needs Report Update / Coverage Incomplete — target action drafts inactive.** The retained source assessment, N1/N2, original role outputs, coordinator grounding, prior recommendation and discussion remain visible below as history. This qualification does not introduce or withdraw a technical finding and is not target feedback.
+
+The original two general passes and separate SME lens have complete supported visible finals and source-only read/list call audits. A post-publication audit found that the second general pass claimed broader enclosing source coverage than its actual reads established. Only that original role was continued, with its own retained final and the missing test, fixture and documentation source; no replacement or new whole-PR panel was used. Exact source-boundary omissions are now read, and the overbroad initial coverage claim is superseded by this dated qualification.
+
+The first missing-source addendum has a complete supported exported final. Its actual read ranges and two later boundary reads are retained. The final boundary addendum, however, is masked in supported export; both latest and exact-message supported history retain a truncation flag. The precise remaining gate is qualification of that original bounded final, not absence of the repaired source reads or a newly discovered implementation blocker. Original jobs remain disabled and retained; no completed-role rerun is authorized merely to conceal this collection limitation.
+
+Coordinator grounding preserves the original N1 parameter-shadowing nit and N2 mandatory-`uv_version` documentation nit. No additional blocking defect was found. The previously rejected speculative marker-exception concern is not reinstated merely because a test does not cover it. The historical source recommendation remains favorable, but the actionable recommendation is held until the bounded-final qualification and final coverage-grounding reconciliation finish. The named page is a status page without editable target actions; prior drafts are historical and must not be submitted.
+
+This continuation was static source inspection only: no tests, builds, CI retries or target-repository mutations. Existing CI observations are reused rather than a new execution claim. Original findings, source assessment, source/completion ownership and discussion history remain below. Masking of tool-result bodies alone is not the reason for this scoped hold.
+
+## Inactive historical drafts
+
+<details><summary>Historical text — do not submit</summary>
+
 # Action drafts — sonic-build-infra #38
 
 Target: https://github.com/sonic-net/sonic-build-infra/pull/38
@@ -32,3 +52,5 @@ No blocking findings. Verify the target has not received new commits before subm
 > Static source review only (no local Bazel execution; recorded CI checks are green at this HEAD). Full report: https://github.com/yxieca/sonic-review-reports/pull/160
 
 **Evidence limits:** Static source review only; no local Bazel build/test execution. Recorded CI (8/8 checks) all green at reviewed HEAD.
+
+</details>
