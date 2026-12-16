@@ -1,7 +1,7 @@
 # Action drafts — sonic-build-infra #42
 
 Target: https://github.com/sonic-net/sonic-build-infra/pull/42
-Report: https://github.com/yxieca/sonic-review-reports/pull/__REPORT_PR__
+Report: https://github.com/yxieca/sonic-review-reports/pull/158
 Reviewed HEAD: `210b012805478592db0c111a96ba3763bb8896a5` (base `fb1a3bbe27ac9315522ec36f236583cf5bae37a5`, `master`)
 
 No blocking findings. Verify the target has not received new commits before submitting (freshness check), and check for existing duplicate feedback first.
@@ -18,7 +18,7 @@ No blocking findings. Verify the target has not received new commits before subm
 > 2. **N2 — Mutual exclusion is checked in Starlark but not in `PackageSource`** (`source_package.bzl:61-63` vs `source_package_builder.py:74-80`). `PackageSource.__init__` silently appends `requires_file` entries onto `requires` if both were somehow set; adding the same `requires`/`requires_file` exclusivity check there would keep the builder's contract self-consistent with the rule.
 > 3. **N3 — No Bazel-level test exercises `requires_file` through `source_package_install`** (only `PackageSource` directly, via `source_package_builder_test.py:70-77`). An analysis-level or integration test covering the macro wiring and the `fail()` mutual-exclusion path would lock this down further.
 >
-> None of these block merge. Full report: https://github.com/yxieca/sonic-review-reports/pull/__REPORT_PR__
+> None of these block merge. Full report: https://github.com/yxieca/sonic-review-reports/pull/158
 
 ## Option B — Approve with comment
 
@@ -31,6 +31,6 @@ No blocking findings. Verify the target has not received new commits before subm
 > 2. Consider adding the same `requires`/`requires_file` mutual-exclusion check inside `PackageSource.__init__` (currently only enforced in Starlark).
 > 3. Consider a Bazel-level test exercising `requires_file` through `source_package_install` directly.
 >
-> Full report: https://github.com/yxieca/sonic-review-reports/pull/__REPORT_PR__
+> Full report: https://github.com/yxieca/sonic-review-reports/pull/158
 
 **Evidence limits:** Static source review only; no local Bazel build/test execution. Recorded CI (Bazel AMD64/ARM64, Shared Rust AMD64/ARM64, cross-build/sysroot comparison, DCO, EasyCLA) all green at reviewed HEAD.
