@@ -1,3 +1,47 @@
+<!-- monitor85-changed-2e2fdd4e-20261216-0030 -->
+## Current rebase assessment — 2026-12-16 UTC
+
+Target: https://github.com/sonic-net/sonic-mgmt/pull/29103 · Report: https://github.com/yxieca/sonic-review-reports/pull/85  
+HEAD `2e2fdd4e875b70095c650c8530dff2ed03d492a0` · BASE `ebbd23da7a9733c856c2cbb57c41e71d4e7db5b6` · previous assessed HEAD `030bc3e8a84e7dcf9ca94de9e9dd369d4f186ab3`.
+
+**No new blocking source defect established by the bounded rebase/caller check. Needs Report Update / Coverage Incomplete remain; target action drafts stay inactive.** Previous source correction credit, independent coverage history and external acceptance gates are preserved, not replaced by a fresh full-panel claim.
+
+### Current issue index
+
+| ID | Current disposition |
+|---|---|
+| R1 | Prior core correction retained: pending version recorded before reporting, errors deferred through activation; unconfirmed/unreadable activation fails teardown explicitly. This is not a universal quarantine/recovery guarantee. |
+| R2 | Prior correction retained: invalid input rejects `N/A`, uses a unique staged path, truncates to16 bytes, verifies package-specific parsing rejection and unchanged active version. |
+| R3 | Prior correction retained: chassis configuration, including `power_cycle_delay`, survives replacement of the single-component list. |
+| N1 | Nonblocking wrong-device and broader post-rejection readiness coverage limitation retained. |
+| N2 | Nonblocking techsupport version-match/component-row limitation retained. |
+| N3 | Nonblocking module-wide loganalyzer limitation retained; explicit external unexpected-event coverage objection remains. |
+| N4 | Nonblocking configured-but-unreachable paired Switch-Host fallback limitation retained; external policy objection remains. |
+| Q1 | Newest-at-entry convention and post-failure recovery policy remain unqualified by physical evidence. |
+
+### Exact changed-scope evidence
+
+The only change within the seven inspected firmware/helper files versus the previous assessed head is **five added lines in `fwutil_common.py`**: the `is_sonic_bmc_os` import and the dictionary-shaped BMC-entry exclusion. Both are already present in current BASE, as is the detection helper. They are inherited rebase integration, not newly authored fixes. The BMC tests, baseline fixture and BMC helper are byte-identical to their prior assessed versions; the generic `test_fwutil.py` equals current BASE.
+
+- [Dictionary guard and component resolution](https://github.com/sonic-net/sonic-mgmt/blob/2e2fdd4e875b70095c650c8530dff2ed03d492a0/tests/platform_tests/fwutil/fwutil_common.py#L210-L238): only a BMC entry shaped as a flavor dictionary enters OS detection/deletion. Existing host overrides precede resolution.
+- [Dedicated BMC wrapper](https://github.com/sonic-net/sonic-mgmt/blob/2e2fdd4e875b70095c650c8530dff2ed03d492a0/tests/platform_tests/fwutil/fwutil_common.py#L503-L566): `install_bmc_fw` supplies `BMC: [entry]` inside a fresh chassis-only configuration. That one-entry list bypasses the dictionary guard for install/update and restoration, preserving chassis delay and existing pending-version/reporting checks. No demonstrated deletion/KeyError regression is introduced on this path.
+- [Local firmware selection](https://github.com/sonic-net/sonic-mgmt/blob/2e2fdd4e875b70095c650c8530dff2ed03d492a0/tests/platform_tests/fwutil/fwutil_common.py#L401-L455) remains separate from generic host-side flavor resolution. [Baseline finalization](https://github.com/sonic-net/sonic-mgmt/blob/2e2fdd4e875b70095c650c8530dff2ed03d492a0/tests/platform_tests/fwutil/conftest.py#L48-L87) still restores through the dedicated wrapper and fails explicitly for unconfirmed activation.
+- [Inherited OS detection](https://github.com/sonic-net/sonic-mgmt/blob/2e2fdd4e875b70095c650c8530dff2ed03d492a0/tests/common/helpers/platform_api/bmc.py#L48-L65) accepts configured `sonic`/`openbmc`, permits the specific missing-`os` subcommand response, and fails unexpected command output. No broader image compatibility or physical execution is inferred.
+
+### Discussion, coverage and remaining gates
+
+The author [reports conflicts resolved and requests another look](https://github.com/sonic-net/sonic-mgmt/pull/29103#issuecomment-7763837684). Repeated CI-start commands and acknowledgments are not passing CI or new physical evidence. Earlier [external risk objections](https://github.com/sonic-net/sonic-mgmt/pull/29103#issuecomment-7509924725) remain separate acceptance gates. Existing discussions are preserved without duplicate target feedback. The [historical prior-head approval](https://github.com/sonic-net/sonic-mgmt/pull/29103#pullrequestreview-6235765283) remains dismissed, not current-head clearance.
+
+One separate bounded SME source check and coordinator grounding inspected the inherited guard, enclosing functions and reached callers. Its terminal run and45 packet-only read/list calls are verified;43 sanitized source-result projections are masked. Visible history text was retained, but its projection still declares truncation and the supported export masks the final text. This precise final-evidence qualification remains open alongside the earlier rebase-final qualification; it is not a new code defect or a reason to rerun completed roles. No complete fresh-panel acceptance or physical BMC/PDU qualification is claimed.
+
+The report, current status page and saved inactive drafts carry this same disposition. Earlier reports/drafts below are preserved historical evidence, not current submission instructions. No target comment/review/approval/merge, test/import/evaluator/build, hardware action or CI retry was performed.
+
+[Named report status page — target actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-29103.html).
+
+## Inactive historical drafts — do not submit
+
+<details><summary>Historical draft text</summary>
+
 <!-- rebase-report85-20261210-1830 -->
 # Current rebase assessment — 2026-12-11 UTC
 
@@ -108,3 +152,5 @@ Also noting two minor nonblocking items: (1) moving `rm -f {valid_fw}` into `fin
 Source: https://github.com/sonic-net/sonic-mgmt/blob/736146df14519047bc64d388a2533287590cfa70/tests/platform_tests/fwutil/conftest.py#L74-L87 and https://github.com/sonic-net/sonic-mgmt/blob/736146df14519047bc64d388a2533287590cfa70/tests/platform_tests/fwutil/fwutil_common.py#L498-L530.
 
 Static source review only; no native imports/tests, PDU/BMC power cycles, or hardware runs were executed. Reviewed HEAD: `736146df14519047bc64d388a2533287590cfa70`. Full report: https://github.com/yxieca/sonic-review-reports/pull/85
+
+</details>
