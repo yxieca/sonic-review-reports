@@ -1,3 +1,14 @@
+<!-- monitor151-allocation-grounded-20261216-0830 -->
+### Bounded source reconciliation completed — optional N4 allocation caveat
+
+At unchanged HEAD `adf44429ffe4577701f0612094d7c8c428b13820`, a separate bounded SME source cross-check and coordinator grounding confirm the external allocation-amplification observation as **optional N4 hardening, not a new established practical blocker**. This supersedes only the earlier statement that bounded reconciliation was pending; existing findings, corrected-source credit, full-review evidence hold and inactive target drafts are otherwise unchanged.
+
+The [RESP parser and budget accounting](https://github.com/sonic-net/sonic-buildimage/blob/adf44429ffe4577701f0612094d7c8c428b13820/src/sonic-system-health-rs/crates/system-health/src/bmc.rs#L286-L394) charge encoded reply bytes but retain array elements as `Vec<Reply>` without charging slot/allocation overhead. Numerous small simple-string elements therefore cost substantially more parsed storage than their wire bytes; [SELECT/HGETALL type checks](https://github.com/sonic-net/sonic-buildimage/blob/adf44429ffe4577701f0612094d7c8c428b13820/src/sonic-system-health-rs/crates/system-health/src/bmc.rs#L233-L253) occur after parsing. The code bounds wire input and nesting, not exact process RSS, and current comments already acknowledge that boundary. This behavior is part of the BMC implementation versus BASE, but unchanged from the prior assessed implementation, not introduced by the latest documentation correction.
+
+An optional correction is to checked-charge per-element `size_of::<Reply>()` before recursive parsing, or use a separate slot budget; update the exact-budget test and add many-small-element coverage. The tradeoff is rejecting some replies that previously fit the wire budget. Neither approach alone proves a strict heap ceiling because vector capacity, temporary/decoded strings, allocator and map overhead remain. The external reviewer's measured RSS and numeric layout are attributed results, not independently reproduced here.
+
+Coverage was bounded to the complete current BMC implementation, relevant Redis test source and selected discussion/diff ranges; unrelated files and full original-panel requalification were excluded. The restricted source job used22 read/list-only calls with no out-of-packet access; its complete final was retained through the supported sanitized export. Nineteen source-result projections were masked and retained as an explicit evidence limitation. No tests, builds, hardware actions, CI retries or target feedback were executed. Existing original-general final provenance, HLD, post-port BMC/multi-ASIC and CI prerequisites remain unresolved. **Needs Report Update / Coverage Incomplete** remains controlling.
+
 <!-- monitor151-reconcile-20261216-0830 -->
 ### Discussion reconciliation — 2026-12-16 UTC
 
