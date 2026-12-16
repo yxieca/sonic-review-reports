@@ -1,3 +1,40 @@
+<!-- monitor92-changed-2db857d2-20261215-2330 -->
+## Current lint-correction reconciliation — 2026-12-16 UTC
+
+Target: https://github.com/sonic-net/sonic-mgmt/pull/28936 · Report: https://github.com/yxieca/sonic-review-reports/pull/92  
+Inspected HEAD `2db857d2deac0b51c9067ad24adec9687e382714` · BASE `ebbd23da7a9733c856c2cbb57c41e71d4e7db5b6` · prior inspected HEAD `2693d6aa14f85f7a1dda97965806986824447af6`.
+
+**Needs Report Update / Coverage Incomplete — target action drafts inactive.** The eight-line deletion across five files addresses the unused fixture import and extra final blank lines. No new blocking source defect was established in this bounded correction. Earlier independent general-role final/source qualifications remain unresolved; this follow-up does not replace the original full review or clear hardware/external-review gates.
+
+### Current issue index
+
+| ID | Current disposition |
+|---|---|
+| R1 | Prior conditional console-disable/save and saved-file restoration corrections retained. Removing the redundant direct fixture import does not remove fixture registration. No complete running-CONFIG_DB rollback guarantee is claimed. |
+| R2 | Prior asynchronous-restart/UART sequencing correction retained; test/helper runtime statements unchanged by this update. |
+| R3 | Prior standalone BMC API cleanup correction retained; startup still depends on module cleanup. The existing target cleanup thread is now resolved, consistent with the previously inspected source fix, not independent proof of runtime testing. |
+| N1 / N3 | Previously credited recovery-finally and asynchronous connection-error handling remain. |
+| N2 / N4 / Q1 / Q2 | Prior host-availability, refusal diagnostic delay, conditional DUT-selector alignment and immediate-UART-failure recovery limitations retained at their existing nonblocking/conditional dispositions. |
+| Coverage | Earlier required general-role final/source qualifications remain outstanding; no fresh full-panel acceptance. |
+
+### Exact correction and evidence
+
+The only non-whitespace deletion removes the unused `backup_and_restore_config_db_on_duts` import from BMC conftest. The fixture remains requested by [`console_switch_disabled`](https://github.com/sonic-net/sonic-mgmt/blob/2db857d2deac0b51c9067ad24adec9687e382714/tests/bmc/conftest.py#L69-L104), remains defined with module scope in [`duthost_utils.py`](https://github.com/sonic-net/sonic-mgmt/blob/2db857d2deac0b51c9067ad24adec9687e382714/tests/common/fixtures/duthost_utils.py#L58-L64), and remains exposed through the root [`pytest_plugins` registration](https://github.com/sonic-net/sonic-mgmt/blob/2db857d2deac0b51c9067ad24adec9687e382714/tests/conftest.py#L145-L168). Under the normal repository pytest entry point, this does not introduce a fixture-not-found regression. Registration is source-verified; test collection was not executed.
+
+The remaining deletions remove final blank lines from the BMC test, UART helper, API conftest and test plan, plus BMC conftest itself. All five inspected files now end in exactly one newline, verified from revision-pinned bytes. Runtime statements, cleanup ordering and assertions otherwise remain unchanged. No unrelated upstream re-review is claimed.
+
+### CI, discussion and evidence limits
+
+The [latest retained pre-commit bot result](https://github.com/sonic-net/sonic-mgmt/pull/28936#issuecomment-7762664010) reports F401 passing but EOF failures at its observation. The inspected later file bytes address those EOF symptoms; that is not a claim that the latest pipeline is green. Subsequent pipeline commands were posted by other participants, not this reviewer. Existing external Changes Requested/hardware-evidence gates remain separate. The [API-cleanup discussion](https://github.com/sonic-net/sonic-mgmt/pull/28936#discussion_r4834970137) is now resolved with unchanged text; no duplicate target feedback was posted.
+
+One bounded independent restricted read/list-only SME cross-check and coordinator source grounding cover this lint-only delta and reached fixture-registration contract. Exact role/call-range/final receipts are retained privately; source-result masking is distinguished from final-text visibility. No original missing-role qualification, broader integration, hardware/runtime testing, local linter execution, CI retry, target comment/review/approval/merge or new source blocker is claimed.
+
+[Named report status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-28936.html). Prior reasoning and all stable IDs remain preserved below.
+
+## Inactive historical drafts — do not submit
+
+<details><summary>Historical draft text</summary>
+
 <!-- monitor92-changed-2693d6aa-20261215-2230 -->
 ## Current rebase and reached-source reconciliation — 2026-12-16 UTC
 
@@ -186,6 +223,8 @@ Thanks for the updates on this PR — the `SSHConsoleConn(console_only=True)` in
 
 Reviewed HEAD: `1f23c3c8906dbe109074ba7e104e19e6c57d5287` (static source review only; no live BMC/hardware execution).  
 Detailed report: https://github.com/yxieca/sonic-review-reports/pull/92
+
+</details>
 
 </details>
 
