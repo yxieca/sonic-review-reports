@@ -1,7 +1,7 @@
 # Action drafts — sonic-swss-common #829
 
 Target: https://github.com/sonic-net/sonic-swss-common/pull/829
-Report: PENDING_REPORT_PR_URL
+Report: https://github.com/yxieca/sonic-review-reports/pull/161
 Reviewed HEAD: `1875539072fbed080bb0121849ddfa219e136234` (base `0cbceed343dc88237acff20bc1fd0855b06c1c3c`, `master`)
 
 1 blocking finding (R1). Verify the target has not received new commits before submitting (freshness check), and check for existing duplicate feedback first.
@@ -21,7 +21,7 @@ Reviewed HEAD: `1875539072fbed080bb0121849ddfa219e136234` (base `0cbceed343dc882
 > 2. **N1 — Undocumented `WORKSPACE` `com_google_googletest` bump (`WORKSPACE:12-17` vs `MODULE.bazel:14`):** The diff bumps `com_google_googletest` from `1.10.0` to `1.12.1` in `WORKSPACE` without mentioning it in the PR title/body, while current `master`'s `MODULE.bazel:14` pins `googletest` `1.11.0`. If a `googletest` upgrade is still desired, please clarify the intended build mode (Bzlmod vs legacy `WORKSPACE`) and align versions on a rebased branch.
 > 3. **Q1 — Missing CI coverage:** No CI checks are recorded on `1875539072fbed080bb0121849ddfa219e136234`; please trigger CI if rebasing rather than closing.
 >
-> Static source review only (no builds or archive downloads executed). Full report: PENDING_REPORT_PR_URL
+> Static source review only (no builds or archive downloads executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/161
 
 ## Option B — Comment as questions without a verdict
 
@@ -33,6 +33,6 @@ Reviewed HEAD: `1875539072fbed080bb0121849ddfa219e136234` (base `0cbceed343dc882
 > 2. **Is the `WORKSPACE` `com_google_googletest` bump (`1.10.0` -> `1.12.1` at `WORKSPACE:12-17`) still intended?** It is not mentioned in the PR title/body, and current `master`'s `MODULE.bazel:14` separately pins `googletest` `1.11.0`.
 > 3. **CI status:** No CI checks are recorded on this commit (`1875539072fbed080bb0121849ddfa219e136234`); if this PR is still active, could it be rebased onto `master` with CI triggered?
 >
-> Static source review only (no builds or archive downloads executed). Full report: PENDING_REPORT_PR_URL
+> Static source review only (no builds or archive downloads executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/161
 
 **Evidence limits:** Static source review only; no builds, archive downloads, or live merge dry-runs executed. Zero CI checks recorded at reviewed HEAD.
