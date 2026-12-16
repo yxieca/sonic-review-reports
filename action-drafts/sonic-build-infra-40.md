@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/sonic-build-infra/pull/40
 - **Reviewed HEAD:** `3de43dee008bd617206f304321c95cbe9d068ca9`
-- **Report PR:** PENDING_REPORT_PR_URL
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/163
 
 ## Comment without approval (`#comment`)
 
@@ -15,7 +15,7 @@ Two small non-blocking nits:
 1. N1 -- Document the new `//toolchains:apt.bzl` namespace in `apt/README.md` (`apt/README.md:3-12`, `MODULE.bazel:87-97`): `apt/README.md` currently documents the shared `apt` extension and the historical `//toolchains/bookworm:apt.bzl` namespace, but does not mention `//toolchains:apt.bzl` or the boundary between root-overridable image collections and infrastructure-pinned version-named toolchain/sysroot archives. Adding a brief note will help downstream consumers.
 2. N2 -- Optional trimming on `toolchain_apt` (`MODULE.bazel:90-97`): `toolchain_apt.import_lock(...)` already passes `sources = "//apt:sources.json"`, and `toolchain_apt` is only used for raw version-named package repositories plus `"bookworm_toolchains"` (`MODULE.bazel:613`). Compared to `bookworm_apt` immediately below (`MODULE.bazel:101-108`), omitting the extra `sources_file` call or scoping `libraries`/`dependency_sets` could avoid generating unused library views if evaluation time ever matters.
 
-Static source review only (no local Bazel builds or mirror downloads executed). Full report: PENDING_REPORT_PR_URL
+Static source review only (no local Bazel builds or mirror downloads executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/163
 ```
 
 ## Approve with comment (`#approve`)
@@ -29,5 +29,5 @@ Optional non-blocking follow-ups:
 - N1 (`apt/README.md:3-12`, `MODULE.bazel:87-97`): Add a brief note in `apt/README.md` documenting the new `//toolchains:apt.bzl` namespace and the downstream lock-override boundary.
 - N2 (`MODULE.bazel:90-97`): `toolchain_apt` currently repeats `sources_file` and `libraries = True`; trimming unused library-view generation (similar to `bookworm_apt` at lines 101-108) is optional if evaluation overhead ever matters.
 
-Static source review only (no local Bazel builds or mirror downloads executed). Full report: PENDING_REPORT_PR_URL
+Static source review only (no local Bazel builds or mirror downloads executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/163
 ```
