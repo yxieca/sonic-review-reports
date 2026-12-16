@@ -1,3 +1,28 @@
+## New author boot-up hardware evidence — 2026-12-16 UTC
+
+<!-- monitor47-bootup-evidence-20261216-1430 -->
+Target: https://github.com/sonic-net/sonic-mgmt/pull/28356 · Report: https://github.com/yxieca/sonic-review-reports/pull/47
+
+Observed unchanged HEAD `a6a65550f1bd02580bf0b2fbde8be5f9c928833f` · BASE `f04b2265789aedfbb58870d60f68dcab8037abbb`.
+
+**Needs Report Update / Coverage Incomplete — target action drafts remain inactive.** The author has now supplied the previously requested CMIS boot-up test result. Credit this new evidence; the earlier statement that no boot-up hardware run was available is superseded for the reported run/platform, not silently retained as the current evidence state.
+
+The [new author comment](https://github.com/sonic-net/sonic-mgmt/pull/28356#issuecomment-7787914895) links a pytest HTML report. It was retrieved and parsed as inert data; no attachment scripts or tests were executed. Its two recorded results are `test_system_low_power_mode` **Passed, 00:02:47** and `test_system_cmis_bootup_low_power_mode` **Passed, 00:07:07**. The report identifies an Arista-7060X6-64PE-B-C512S2 DUT with image20260510.11/internal-202605. The controller's WSL2/Python/pytest metadata is not the DUT's operating environment.
+
+The boot-up log contains a successful original control-file read, a `skip_xcvrd=true` write, cold-reboot initiation/completion, low-power verification, original-file restoration with the original checksum and successful later readback, followed by post-recovery validation for24ports and post-session LLDP success. These are attributed observations from the supplied artifact, not independently reproduced hardware behavior or blanket qualification of cleanup under failures. The source test's success path includes restoration/readback and recovery checks; a green external record does not prove all failure branches safe.
+
+**Remaining limits:** no sonic-mgmt tested Git HEAD was found in the report. The displayed image commit `8b5b8dc6ed` identifies the DUT image, not the test-source revision. Accordingly, the attachment is useful author evidence but does not independently bind execution to the exact currently reviewed source. The raw report contains operational details and remains private; only the relevant aggregate outcomes are summarized here. No new demand for duplicate target feedback is introduced.
+
+The source has not changed. R1–R3 correction credits, R4's corrected selected-port matching and remaining observation limits, R5's conditional unknown-readback issue, R6's conditional historical-anchor self-match and N1 remain at their prior dispositions. This successful external run does not resolve those source conditions, and it does not supply the missing original general-role evidence. Stable IDs, prior discussion and inactive drafts are preserved.
+
+A separate independent SME lens performed a bounded source/evidence reconciliation using platform-enforced read/list-only tools: 13packet-only calls,0prohibited/outside calls,0missing/error results. Its full visible final is retained via supported sanitized export; 2tool-result bodies are masked separately. The supplied summary was coordinator-extracted from the artifact and explicitly treated as attributed input, not an independent hardware run or fresh full panel. No target feedback/approval/merge, native/hardware tests, builds, evaluator execution or CI retries were performed.
+
+[Named report page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-28356.html). Earlier report text below is dated history where superseded.
+
+## Inactive historical drafts — do not submit
+
+<details><summary>Historical drafts retained</summary>
+
 <!-- monitor47-reconcile-20261216-0830 -->
 ### Discussion reconciliation — 2026-12-16 UTC
 
@@ -109,6 +134,8 @@ Check current revision and replies, and avoid duplicating existing feedback. Thi
 ## Prior draft history
 
 The prior wording is preserved in the preceding report commit. This update expands author-facing explanations only; it does not change findings, severity, source coverage, target verdict or submission state.
+
+</details>
 
 </details>
 
