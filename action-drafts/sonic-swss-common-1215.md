@@ -2,7 +2,7 @@
 
 Target: https://github.com/sonic-net/sonic-swss-common/pull/1215
 Reviewed HEAD: `4dd92542fd34ce465e1bf8bdf132c4285c2a6ffd`
-Report: REPORT_PR_URL
+Report: https://github.com/yxieca/sonic-review-reports/pull/155
 Updated: 2026-12-16
 
 ## Request changes with comments (`#request-changes`)
@@ -18,7 +18,7 @@ Fix: install the object as `libswsscommon.so.0` (optionally with an unversioned 
 
 Non-blocking: the `//:alwayslink` transition label in `tools/bazel/always_link_transition.bzl` isn't Bazel-6-external-consumer portable (should use `str(Label("//:alwayslink"))`); `common/BUILD.bazel`'s header glob could collide with an in-tree `cfg_schema.h` from a prior `./configure && make` run; `_APT_DEPS` in `tools/bazel/deps.bzl` includes `libyang` unconditionally even when YANG modules are disabled; a couple of comment typos (`cfg_schema_stuf`, `sonic-buidimage`) and a missing leading colon on one `deps` label.
 
-Detailed review report: REPORT_PR_URL
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/155
 ```
 
 ## Comment as questions, no verdict (`#questions`)
@@ -28,5 +28,5 @@ Reviewed at `4dd92542fd34ce465e1bf8bdf132c4285c2a6ffd` (static source review onl
 
 Overall this looks like a solid Bazel 8/bzlmod migration with a reasonable Bazel 6 compatibility layer for `p4rt`. One question before merge: `BUILD.bazel:97` sets the shared library's SONAME to `libswsscommon.so.0`, but `dist/BUILD.bazel:52` only packages it as the unversioned `libswsscommon.so`, with no `.so.0` file/symlink anywhere in `libswsscommon_pkg`. Was this intentional (e.g., relying on an external `ldconfig`/repackaging step downstream), or should `dist/BUILD.bazel` install the versioned name directly?
 
-Detailed review report: REPORT_PR_URL
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/155
 ```
