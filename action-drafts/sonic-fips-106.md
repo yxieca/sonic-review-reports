@@ -2,7 +2,7 @@
 
 Target: https://github.com/sonic-net/sonic-fips/pull/106
 Reviewed HEAD: `b18e0e1f51b46daa05b485a61c1d4d328b27466a`
-Report: (pending report PR URL)
+Report: https://github.com/yxieca/sonic-review-reports/pull/156
 Updated: 2026-12-16
 
 ## Request changes with comments (`#request-changes`)
@@ -23,7 +23,7 @@ Non-blocking nits:
 - `tools/bazel/submodule.bzl:91-92` checks `.gitmodules` tags for `debian/*` submodules but not `src/SymCrypt` / `src/SymCrypt-OpenSSL` (Make checks `SymCrypt-OpenSSL` against `CMakeLists.txt`).
 - `symcrypt/BUILD.bazel:25-43` omits the license files under `usr/share/doc/symcrypt-openssl/` that the replaced Bazel target included — worth confirming this matches downstream license expectations.
 
-Detailed review report: (pending report PR URL)
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/156
 ```
 
 ## Comment as questions, no verdict (`#questions`)
@@ -37,5 +37,5 @@ Three questions before merge:
 2. In `renovate.json:56`, `src/openssl` uses `-(?<build>\d+)[_+]deb13u(?<revision>\d+)$`. Since Renovate's `regex` versioning ranks `revision` above `build`, should those two capture groups be swapped so `-2_deb13u1` sorts newer than `-1_deb13u2`?
 3. Has a maintainer confirmed whether the `#96` rollback from SymCrypt `103.13.0` to `103.8.0` still applies, or should the SymCrypt `103.13.0` / `1.11.3` bump be split out until confirmed?
 
-Detailed review report: (pending report PR URL)
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/156
 ```
