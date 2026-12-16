@@ -2,7 +2,7 @@
 
 Target: https://github.com/sonic-net/sonic-bazel-registry/pull/35
 Reviewed HEAD: `e98ab1c5ed942a4aca137066f19ff458a1967418`
-Report: (pending report PR URL)
+Report: https://github.com/yxieca/sonic-review-reports/pull/157
 Updated: 2026-12-16
 
 ## Request changes with comments (`#request-changes`)
@@ -19,7 +19,7 @@ Non-blocking nits:
 - `ci/registry_ci.py:1291-1293` hard-codes `/opt/sonic-runner/cache_credentials\.py`; a brief constant/comment linking it to the runner image path will help prevent silent regressions if relocated.
 - `ci/README.md:850-856` groups pre-existing unconditional `otelcol-contrib` alongside the new architecture-keyed `LARGE_RUNNER_TARGETS` entries; noting that distinction improves doc clarity.
 
-Detailed review report: (pending report PR URL)
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/157
 ```
 
 ## Comment as questions, no verdict (`#questions`)
@@ -31,5 +31,5 @@ One question on the `run_bazel_phase` retry interaction with `build_cache_audit`
 
 When a `build` attempt exits `36` mid-build due to a `/opt/sonic-runner/cache_credentials.py` timeout, the retry reuses the same `--execution_log_json_file=<tmp>/execution.json` path from `build_cache_audit()`. If a module configures `cache_audit_targets` and an audited action already completed on attempt 1 before the timeout, won't attempt 2 overwrite `execution.json` and potentially satisfy that action from Bazel's local cache without logging a spawn — causing `require(observed == set(targets), ...)` to fail even though the retry succeeded? Should `build_cache_audit` preserve per-attempt execution logs and merge selected spawn records across attempts?
 
-Detailed review report: (pending report PR URL)
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/157
 ```
