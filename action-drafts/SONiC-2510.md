@@ -2,7 +2,7 @@
 
 Target: https://github.com/sonic-net/SONiC/pull/2510
 Reviewed HEAD: `11849c470f52a37b7adcb81fdaa7a3c43c99e91f`
-Report: REPORT_PR_URL
+Report: https://github.com/yxieca/sonic-review-reports/pull/154
 Updated: 2026-12-16
 
 ## Request changes with comments (`#request-changes`)
@@ -22,7 +22,7 @@ Four issues need resolution before this HLD is a reliable implementation contrac
 
 Non-blocking: §7.e.2's shim excerpt doesn't show the working-directory normalization step that §7.d.4 says the shim solves; §5/§7.d.4 have an unreconciled tension around Redis-dependent test suites; §7.a's Python-version MUST isn't listed in §5 Requirements; §1 Revision table is empty; §3.a links to a personal fork commit.
 
-Detailed review report: REPORT_PR_URL
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/154
 ```
 
 ## Comment as questions, no verdict (`#questions`)
@@ -40,5 +40,5 @@ A few questions on the design before it's finalized:
 
 4. Line 595 in §7.e.6 has a literal "`***`" placeholder in the text — was this meant to be a word like "path"?
 
-Detailed review report: REPORT_PR_URL
+Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/154
 ```
