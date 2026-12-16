@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sonic-swss-common #1215 — review drafts</title><style>body{max-width:980px;margin:2rem auto;padding:0 1rem;font:16px system-ui}textarea{width:100%;min-height:24rem;font:14px ui-monospace,monospace}button{padding:.6rem 1rem;margin:.4rem .4rem .4rem 0;cursor:pointer}.warn{background:#fff8db;border:1px solid #e6c200;padding:.75rem 1rem;border-radius:6px}</style></head><body><h1>sonic-swss-common #1215 — review drafts</h1><p class="warn"><strong>Freshness check:</strong> Reviewed at HEAD <code>4dd92542fd34</code> (BASE <code>60a1716be38d</code>). Verify the target PR has not received new commits before submitting. Nothing is submitted automatically.</p><p>Target: <a href="https://github.com/sonic-net/sonic-swss-common/pull/1215" target="_blank" rel="noopener noreferrer">https://github.com/sonic-net/sonic-swss-common/pull/1215</a> · Report: <a href="REPORT_PR_URL" target="_blank" rel="noopener noreferrer">REPORT_PR_URL</a></p><p>Active draft: <strong id="mode"></strong></p><div><button id="btn-rc" type="button">Request changes draft</button><button id="btn-q" type="button">Questions-only draft</button><button id="btn-open" type="button">Copy draft and open GitHub</button></div><p id="status"></p><textarea id="draft" aria-label="Editable review draft"></textarea><script>const DRAFTS = {"request-changes": {"label": "Request changes with comments (formal review)", "url": "https://github.com/sonic-net/sonic-swss-common/pull/1215/files", "body": "Reviewed at `4dd92542fd34ce465e1bf8bdf132c4285c2a6ffd` (static source review only; no build/package extraction executed; all 16 CI checks passing).\n\nOne blocking packaging defect:\n\n**`dist/BUILD.bazel` installs the shared library under the wrong filename for its own SONAME.** `BUILD.bazel:97` sets `-Wl,-soname,libswsscommon.so.0` on `libswsscommon_consolidated_base`, and `BUILD.bazel:111` notes linking `libswsscommon_shared` produces `DT_NEEDED: libswsscommon.so.0`. But `dist/BUILD.bazel:52` packages the library only as `usr/lib/<multiarch>/libswsscommon.so` \u2014 no `libswsscommon.so.0` file or symlink is added anywhere in `libswsscommon_pkg`. Any consumer dynamically linked against `libswsscommon_shared` (or Make-built binaries) will fail at runtime in a clean image built from this package with `libswsscommon.so.0: cannot open shared object file`.\n\nFix: install the object as `libswsscommon.so.0` (optionally with an unversioned `libswsscommon.so` symlink for dev linking).\n\nNon-blocking: the `//:alwayslink` transition label in `tools/bazel/always_link_transition.bzl` isn't Bazel-6-external-consumer portable (should use `str(Label(\"//:alwayslink\"))`); `common/BUILD.bazel`'s header glob could collide with an in-tree `cfg_schema.h` from a prior `./configure && make` run; `_APT_DEPS` in `tools/bazel/deps.bzl` includes `libyang` unconditionally even when YANG modules are disabled; a couple of comment typos (`cfg_schema_stuf`, `sonic-buidimage`) and a missing leading colon on one `deps` label.\n\nDetailed review report: REPORT_PR_URL"}, "questions": {"label": "Comment as questions (no formal verdict)", "url": "https://github.com/sonic-net/sonic-swss-common/pull/1215", "body": "Reviewed at `4dd92542fd34ce465e1bf8bdf132c4285c2a6ffd` (static source review only; no build/package extraction executed).\n\nOverall this looks like a solid Bazel 8/bzlmod migration with a reasonable Bazel 6 compatibility layer for `p4rt`. One question before merge: `BUILD.bazel:97` sets the shared library's SONAME to `libswsscommon.so.0`, but `dist/BUILD.bazel:52` only packages it as the unversioned `libswsscommon.so`, with no `.so.0` file/symlink anywhere in `libswsscommon_pkg`. Was this intentional (e.g., relying on an external `ldconfig`/repackaging step downstream), or should `dist/BUILD.bazel` install the versioned name directly?\n\nDetailed review report: REPORT_PR_URL"}};
+const box = document.getElementById("draft");
+const status = document.getElementById("status");
+const modeLabel = document.getElementById("mode");
+let active = "request-changes";
+function selectMode(name) {
+  active = DRAFTS[name] ? name : "request-changes";
+  box.value = DRAFTS[active].body;
+  modeLabel.textContent = DRAFTS[active].label;
+  status.textContent = "";
+}
+window.addEventListener("hashchange", () => selectMode(location.hash.slice(1)));
+selectMode(location.hash.slice(1));
+document.getElementById("btn-rc").addEventListener("click", () => { location.hash = "request-changes"; });
+document.getElementById("btn-q").addEventListener("click", () => { location.hash = "questions"; });
+document.getElementById("btn-open").addEventListener("click", async () => {
+  const text = box.value;
+  try {
+    await navigator.clipboard.writeText(text);
+    status.textContent = "Draft copied to clipboard. Opening GitHub in a new tab — paste, choose your verdict, and submit.";
+  } catch (e) {
+    box.focus();
+    box.select();
+    status.textContent = "Clipboard unavailable — draft selected for manual copy. Opening GitHub in a new tab.";
+  }
+  window.open(DRAFTS[active].url, "_blank", "noopener,noreferrer");
+});
+</script></body></html>
