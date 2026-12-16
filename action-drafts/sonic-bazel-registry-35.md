@@ -1,3 +1,18 @@
+<!-- monitor157-reconcile-20261216-1030 -->
+### Current coverage and action status — 2026-12-16 UTC
+
+**Needs Report Update / Coverage Incomplete — target action drafts are inactive.** The original source findings and stable IDs are preserved below; this is a qualification of the earlier full-coverage claim, not a withdrawal of the retained source assessment.
+
+Saved original-role reports and manifests exist, but their collection receipts identify an internal transcript-store source rather than retained supported sanitized history. Live supported session-history and trajectory-export probes cannot resolve the cleaned original role sessions. The claimed retained complete sanitized trajectories are not available in the packet (the trajectory directory is empty or absent). Those saved collection assertions alone cannot establish complete original finals, ordered source-read results or independent full-scope qualification. Recover and qualify only same-original evidence; do not rerun completed roles or substitute a new panel.
+
+The original second-general receipt and a later rerun both record calls outside the read/list-only tool contract. The later rerun is retained as history, not accepted as a compliant replacement. Its cleaned session is also unavailable through supported export. Qualification of the original independent coverage remains open; no new replacement is authorized.
+
+The named page now shows this coverage status without editable target feedback. Earlier findings, drafts, discussion and publication claims remain as clearly qualified history. No target feedback, approval, merge, CI retry, build or native test was performed by this reconciliation.
+
+## Inactive historical drafts — do not submit
+
+<details><summary>Historical text</summary>
+
 # Human-operated target drafts
 
 Target: https://github.com/sonic-net/sonic-bazel-registry/pull/35
@@ -33,3 +48,5 @@ When a `build` attempt exits `36` mid-build due to a `/opt/sonic-runner/cache_cr
 
 Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/157
 ```
+
+</details>
