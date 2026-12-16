@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/SONiC/pull/1901
 - **Reviewed HEAD:** `97b00d33d7ebe538ae8cfc66ac9b078878e7c375`
-- **Report PR:** PENDING_REPORT_PR_URL
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/164
 
 ## Comment as questions without a verdict (`#questions`)
 
@@ -20,7 +20,7 @@ Non-blocking: dangling "and" in the Scope sentence (line 16), stale `_Rev v0.1_`
 
 Given `doc/bazel/bazel_migration_hld.md` is now merged with the real architecture, and `sonic-gnmi/BAZEL.md` documents the live implementation, it may also be worth considering whether this PR should simply be closed as superseded.
 
-Static source review only (no builds or test execution performed). Full report: PENDING_REPORT_PR_URL
+Static source review only (no builds or test execution performed). Full report: https://github.com/yxieca/sonic-review-reports/pull/164
 ```
 
 ## Request changes with comments (`#request-changes`)
@@ -43,5 +43,5 @@ Non-blocking follow-ups / questions:
 
 Given `doc/bazel/bazel_migration_hld.md` is now merged with the real architecture and `sonic-gnmi/BAZEL.md` documents the live implementation, please also consider whether this PR should be closed as superseded rather than updated.
 
-Static source review only (no builds or test execution performed). Full report: PENDING_REPORT_PR_URL
+Static source review only (no builds or test execution performed). Full report: https://github.com/yxieca/sonic-review-reports/pull/164
 ```
