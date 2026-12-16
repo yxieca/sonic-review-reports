@@ -1,3 +1,14 @@
+<!-- monitor39-author-evidence-7764950051 -->
+### Author discussion reconciliation — 2026-12-16 UTC
+
+The [author follow-up](https://github.com/sonic-net/sonic-mgmt/pull/28762#issuecomment-7764950051) confirms the already-reviewed `729885ab1` prefix change and upstream rebase; target HEAD and BASE are unchanged. G1 stays corrected in inherited source, not attributed to the prefix-only patch. The request for renewed external approvals is not itself an approval; the prior-head approval and dismissed review remain distinct from current-head clearance.
+
+The current PR description supplies **author-reported** 202611 evidence: two all-port storm cases passed in 190 seconds on `lt2-min`, plus five passing/one skipped pre/post checks. It explicitly limits that run to no-regression coverage: the fanout is NH-4010, so it does not exercise the edited NH-42 fallback. Listed NH-42 lookup outputs are author-reported off-hardware checks, not measured NH-42 hardware storm qualification. The listed DUT image is `202605.Nexthop.396196-2f8e1f14ad8`; the stated test branch must not be conflated with independently verified release-image qualification. No tests or CI retries were performed by this monitor, and no new source review is claimed for a discussion-only corroboration at unchanged source revisions.
+
+Source recommendation, corrected G1 disposition and completed original/bounded source coverage are unchanged. The historical release-applicability question is now answered to this limited author-reported no-regression extent; no backport PR or broader release qualification is inferred. Formal required Azure CI remains queued; Semgrep and EasyCLA pass. The report remains Awaiting Reviewer, with no target feedback submitted.
+
+---
+
 <!-- monitor39-changed-729885ab-20261215-2130 -->
 ## Current source reconciliation — 2026-12-16 UTC
 
