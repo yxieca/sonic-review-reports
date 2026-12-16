@@ -1,3 +1,14 @@
+<!-- monitor151-reconcile-20261216-0830 -->
+### Discussion reconciliation — 2026-12-16 UTC
+
+The [external approval at the unchanged current head](https://github.com/sonic-net/sonic-buildimage/pull/30514#pullrequestreview-6375541084) credits the BMC port, RESP/wire-budget/deadline behavior and Renovate correction. It reports Redis/stand-in-server checks, Rust formatting/clippy and unit-test results. These are attributed reviewer results, not newly executed or independently reproduced validation by this review. The approval is external; it neither supplies this review's missing original general-pass final provenance nor authorizes target feedback.
+
+Remaining external prerequisites are explicit: HLD vendor-review and multi-ASIC qualification; HLD PyO3, write-atomicity and BMC-behavior documentation; a post-port BMC run on a switch host; and merge-order coordination with the linked concurrent changes. The reviewer still describes required image/CI jobs as unfinished or failing. No readiness or current CI clearance is inferred from approval alone.
+
+An [optional inline allocation-budget suggestion](https://github.com/sonic-net/sonic-buildimage/pull/30514#discussion_r4949348105) distinguishes RESP wire bytes from parsed `Reply` allocation memory. The reviewer reports amplification for a many-element reply and proposes charging per-element allocation overhead; the reviewer explicitly calls this a nit, not a merge gate. This is retained as external evidence pending bounded source reconciliation, not promoted to a new confirmed blocker or silently treated as fixed. [Renovate correction](https://github.com/sonic-net/sonic-buildimage/pull/30514#discussion_r4949349082) is acknowledged, and [the Bazel follow-up](https://github.com/sonic-net/sonic-buildimage/pull/30514#discussion_r4949349852) remains tracked in issue31195 rather than a new gate.
+
+Current R1/N1–N4/Q1 dispositions and historical feedback remain as previously recorded. **Needs Report Update / Coverage Incomplete** and inactive target drafts remain controlling until the exact retained source/final qualifications are resolved. No target review, approval, comment, merge, CI retry or native test was performed.
+
 <!-- monitor151-changed-adf44429-20261215-2230 -->
 ## Documentation and Renovate correction follow-up — 2026-12-16 UTC
 
