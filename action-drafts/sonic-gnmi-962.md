@@ -1,3 +1,35 @@
+<!-- monitor152-changed-abd09078-20261215-2230-decision -->
+## Submitted approval and evidence-retention reconciliation — 2026-12-16 UTC
+
+Target: https://github.com/sonic-net/sonic-gnmi/pull/962 · Report: https://github.com/yxieca/sonic-review-reports/pull/152  
+Target HEAD `abd09078af909af968e147d71089c550962de994` · BASE `a1d5b7c355aa1458f04a808c67f2a05f61a45377` (unchanged).
+
+**A formal target approval has already been submitted and independently verified:** https://github.com/sonic-net/sonic-gnmi/pull/962#pullrequestreview-6366064545. Its exact published draft, applicable target revision, human authorization and submitted body match. This action is recorded, not refused, withdrawn or replayed. No second approval or repeated reviewer decision is requested.
+
+**Report-maintenance state: Needs Report Update / Coverage Incomplete; Target Approved retained.** A remaining supported final-text retention gap is distinct from the existing approval, favorable source conclusion and CI status. This is not a new code defect or a request for another code change or full panel. Target actions remain inactive to prevent duplicate feedback.
+
+### Current issue index and correction credit
+
+| Item | Current disposition |
+|---|---|
+| N1 / N2 | Prior optional hermeticity and test/argument-handling nits remain nonblocking; no new blocking source finding. |
+| Second-general full-file read | The originating review owner completed a bounded correction with full reads of both `tools/bazel/BUILD.bazel` and `tools/bazel/check_pyang_cli.py`. All eight calls were packet-only reads. The earlier missing full-file read is credited as corrected. |
+| First-general / separate SME final retention | Complete visible final texts are retained in the newly requested review's supported exports. |
+| Second-general final retention | The completed correction's final assistant text is still masked in its retained supported export. Its cleaned session is unavailable to live and anchored history lookup; the originating session's retained history response is itself display-capped before a complete final. This remains an evidence-retention qualification, not an inferred source failure. |
+| Actual target action | One APPROVED review exists at the unchanged target head; its exact body and provenance were verified. No duplicate target action performed. |
+
+### Remaining scope and ownership
+
+The originating review owner reports that the correction was favorable and previously observed through live history. The monitor independently verifies the run identity, restricted tool calls, both full-file reads and the actual approval receipt. It cannot independently retain the complete correction final through the currently available supported projections. A legacy raw-store collector flag is not substituted for that missing supported record, and a masked export alone does not establish a provider-wide permanent failure. Preserve and recover only already-existing final evidence; do not launch another review merely to hide the collection limitation.
+
+The target's approval and observed green checks are factual. They do not erase this report-evidence qualification or authorize a merge. Earlier complete-review language, approval drafts and all prior source/retention history remain preserved below as superseded where specified. No approval was dismissed or otherwise reversed. No additional target comment/review, test/evaluator/build, CI retry, merge or replacement review was performed by this reconciliation.
+
+[Named report status page — target actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-gnmi-962.html). The existing submitted review is the action receipt; the next task is report-evidence recovery, not another author fix or reviewer submission.
+
+## Inactive historical drafts — do not submit
+
+<details><summary>Historical draft text</summary>
+
 <!-- monitor152-changed-abd09078-20261215-2230 -->
 ## Current evidence qualification — 2026-12-16 UTC
 
@@ -58,5 +90,7 @@ Reviewed at `abd09078` (static source review; 18/18 CI checks green). No blockin
 
 Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/152
 ```
+
+</details>
 
 </details>
