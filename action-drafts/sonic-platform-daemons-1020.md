@@ -1,3 +1,51 @@
+## Current corrective-source assessment — 2026-12-16 UTC
+
+<!-- monitor147-corrections-20261216-1130 -->
+Target: https://github.com/sonic-net/sonic-platform-daemons/pull/1020 · Report: https://github.com/yxieca/sonic-review-reports/pull/147
+
+HEAD `126f4016b66f6ee7d41ed4132b9980bf48317816`, BASE `3e893ff2e25c005389b20ac81ae0c92cbfc8a21c`; previous assessment `fbfe3fe29baee6b48f06be58d547ca52feee3541`.
+
+**Needs Report Update / Coverage Incomplete.** Two requested corrections are source-verified. Existing current-boot proof lifetime concerns and original full-review evidence gaps remain; target action drafts stay inactive. This is a bounded corrective-source review, not a new whole-PR panel or approval.
+
+| ID | Current disposition |
+|---|---|
+| B1 | Prior startup-policy correction remains credited; no reopening of that original finding. New startup-continuity discussion is tracked separately below. |
+| B2 | **Batch-ordering correction credited; published-proof revocation still open.** No longer claim that later cages wait behind earlier per-port I/O. The distinct already-published-marker window remains current-scope correctness work. |
+| Q2 | **Rx behavioral correction credited.** Boolean false Rx no longer forces reinitialization by itself at cold discovery. Missing/malformed Rx still rejects adoption; cold Tx must remain true. Description wording still needs alignment. |
+| N1 / N2 | Existing nonblocking TX-power follow-up / retired correction remain unchanged. |
+| Q1 | Prior platform, checker/rollback and deployment evidence gates remain; reported hardware/software outcomes are attributed, not independently reproduced. |
+| Q3 | New external startup-continuity question retained for author response, not promoted to a new independently proven hardware failure. |
+| Q4 | New external cage-wide sibling-proof concern retained for author response and complete path qualification; not a new verified blocker from this bounded correction. |
+
+### B2 — credit batch invalidation, retain the distinct stale-proof window
+
+The [new producer helper](https://github.com/sonic-net/sonic-platform-daemons/blob/126f4016b66f6ee7d41ed4132b9980bf48317816/sonic-xcvrd/xcvrd/xcvrd.py#L346-L358) filters all owned insertion/removal events into one list. Its [call before the per-port loop](https://github.com/sonic-net/sonic-platform-daemons/blob/126f4016b66f6ee7d41ed4132b9980bf48317816/sonic-xcvrd/xcvrd/xcvrd.py#L626-L637) precedes device API/Redis work. The [CMIS callback](https://github.com/sonic-net/sonic-platform-daemons/blob/126f4016b66f6ee7d41ed4132b9980bf48317816/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L148-L156) revokes every removed cage under the same lock as [adopted READY publication](https://github.com/sonic-net/sonic-platform-daemons/blob/126f4016b66f6ee7d41ed4132b9980bf48317816/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L180-L209). Callback wiring uses the plural batch interface. This verifies the [author's correction reply](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4951471711) to the prior batching request.
+
+The [new two-cage regression](https://github.com/sonic-net/sonic-platform-daemons/blob/126f4016b66f6ee7d41ed4132b9980bf48317816/sonic-xcvrd/tests/test_xcvrd.py#L7889-L7923) attempts cage-B adoption during cage-A cleanup and checks rejection before event draining, then eventual REMOVED state. This is inspected regression intent, not an executed pass or hardware-atomic guarantee.
+
+**Remaining B2 condition:** if adopted READY/current-boot proof was published *before* removal, the callback only revokes future eligibility and enqueues the event; it does not clear that existing proof. The [later queue drain](https://github.com/sonic-net/sonic-platform-daemons/blob/126f4016b66f6ee7d41ed4132b9980bf48317816/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L158-L178) clears it through the ordinary state publisher. The [worker drains once before iterating ports](https://github.com/sonic-net/sonic-platform-daemons/blob/126f4016b66f6ee7d41ed4132b9980bf48317816/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L1647-L1669), so blocking work on another cage can leave old proof readable after notification. This is a temporary stale-proof window in the introduced adoption-evidence contract, inherited from the preceding PR head rather than introduced by the latest correction. No persistent outage or measured replacement acceptance is claimed. Revoke existing logical-port proof in ordering shared with publication, while deferring slower cleanup; cover an already-adopted port and delayed event drain. The concern is already in [the target thread](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4951539333); no duplicate feedback is needed.
+
+### Q2 — false Rx accepted intentionally; description still says otherwise
+
+The [complete rejection predicate](https://github.com/sonic-net/sonic-platform-daemons/blob/126f4016b66f6ee7d41ed4132b9980bf48317816/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L668-L734) still verifies selected-lane boolean readability on both sides. Only false **Tx** rejects first cold adoption; restore and same-configuration recheck retain their narrower behavior. [Updated regressions](https://github.com/sonic-net/sonic-platform-daemons/blob/126f4016b66f6ee7d41ed4132b9980bf48317816/sonic-xcvrd/tests/test_xcvrd.py#L4511-L4549) cover missing/malformed status, false cold Tx, false Rx acceptance and no repeated output reads. This matches the [author reply](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4951471695). The original external module measurement/spec quotes remain attributed, not universally validated.
+
+The currently collected PR description still says cold adoption requires “valid host RX and media TX outputs.” Align that sentence with readable Rx plus valid Tx if silent-peer adoption is intended; do not revert the deliberate behavioral correction solely to satisfy the old wording. This is already [raised externally](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4951539399).
+
+### New external discussion — questions, not automatically accepted bot findings
+
+- **Q3:** [startup continuity](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4951539233). The [snapshot](https://github.com/sonic-net/sonic-platform-daemons/blob/126f4016b66f6ee7d41ed4132b9980bf48317816/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L130-L139) records occupancy, not module identity, before SFP event consumption begins. A swap before an event is consumed is not ruled out merely by the later publication lock. Clarify/reconcile event-source continuity or decline adoption when it cannot be established. Exact platform event retention and practical replacement readback are not independently established here.
+- **Q4:** [sibling marker revocation during cage decommission](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4951539499). The lead uses full-cage lane masks while readiness/proof is per logical port. Author response and complete sibling/checker-path qualification remain needed; a bot's severity is not confirmation of a new blocking issue.
+
+### Actual evidence and limits
+
+A separate restricted SME completed this bounded cross-check on the configured SME model, with coordinator grounding of the cited symbols, callers, new tests and description. Supported sanitized export retains its complete visible final and audits **20 read/list-only calls, zero out-of-packet/prohibited calls, zero missing results**. Fourteen tool-result projections are masked; this is disclosed, not treated by itself as missing independent coverage. Supported history returned a capped response; the complete final was instead retained from the supported export. SME guidance used the documented buildimage fallback for this repository. Large-file coverage used full production files and selected relevant test ranges; unrelated tests, external dependencies, BASE-wide integration, hardware and specification validation were excluded.
+
+Original ordered-source/final and missing-general-context qualifications remain separately open; this bounded correction does not replace them. Earlier reasoning, stable IDs, dated dispositions and drafts are preserved as history below. No target feedback, approval, thread resolution, merge, CI retry, build or native/DUT test was performed.
+
+## Inactive historical drafts — do not submit
+
+<details><summary>Preserved prior drafts and revisions</summary>
+
 ## Current cold-discovery Rx discussion — 2026-12-15 UTC
 
 <!-- monitor147-bounded-followup-20261215-0030 -->
@@ -272,5 +320,7 @@ Reviewed at `9bfec9bbd2d6` — the CMIS 5.x default-datapath validation and the 
 
 1. **First insertion into an initially empty port (`cmis_manager_task.py:113-136, 1063-1064, 1530-1542`):** Because `process_single_lport()` sets `discovery_config = None` on `not present` without setting `_hotplug_presence[pport] = False`, a first `SFP_STATUS_INSERTED` on an initially empty port (no prior `REMOVED`) is ignored by `_handle_physical_presence_events()`. That leaves stale `discovery_config = None` (forcing `DP_DEINIT` on cold boot) and keeps `_is_reboot_restore()` / `is_fast_reboot` `True` during warm/fast-reboot windows. Recording verified initial absence and adding an initially-empty → `INSERTED` regression test (cold/warm/fast) would close this gap.
 2. **Nonblocking:** `configure_tx_output_power()` (`:1186-1193`) writes TX power before `_default_datapath_rejection()` (`:628-629`) checks it, and `:1539` uses strict `present is True` instead of `bool(present)`.
+
+</details>
 
 </details>
