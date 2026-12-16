@@ -1,3 +1,16 @@
+# Terminal target — report archival pending retained evidence
+
+<!-- monitor23-terminal-20261216-1430 -->
+Target: https://github.com/sonic-net/sonic-platform-common/pull/790 · Report: https://github.com/yxieca/sonic-review-reports/pull/23
+
+The target merged at `2026-12-16T22:42:25Z`, HEAD `f137b1eced87e3f35484c16338d8ee3be8bc0120`, merge commit `76f053eb8ac03f35cf2f97454531a9547ca19833`. No own assistant-submitted approval was found in the target review receipts. This records **Merged Without Our Approval**, not that the report was unused or ignored. No target action was performed.
+
+**Ready to Archive / Coverage Incomplete.** Original required general/final evidence qualifications remain unresolved. The original source owner retains those scoped collection/source-read obligations; the hourly monitor owns report/page lifecycle completion. No source panel is rerun to conceal missing evidence. The report stays open and its branch preserved until the existing required evidence and final grounding can qualify archival; no report merge is attempted for this incomplete review.
+
+The current findings, including the latest R6 and earlier correction credits, retain their prior source dispositions in the preserved report below. Target merge is not proof of correction or reviewer acceptance. All prior actionable drafts are historical and inactive; the named live page/index entry are retired. No source recommendation or evidence limit has been silently rewritten. No tests, builds, CI retries or target merge were performed by this lifecycle update.
+
+## Historical inactive drafts
+
 <!-- live-module-flags-report23-20261211-0330 -->
 # Current live module-flags assessment — 2026-12-11 UTC
 
