@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/31601
 - **Reviewed HEAD:** `90ce92fd321660d04b3e5ead52cec25df8ed03de`
-- **Report PR:** PENDING_REPORT_PR_URL
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/179
 
 ## Approve with comment (`#approve`)
 
@@ -15,7 +15,7 @@ Minor non-blocking notes (not blocking merge):
 1. Please ensure stacked PR #31600 merges first (and regenerate the lock if #31602 merges before this one) and wait for the 12 in-progress KVM Elastictest runs to finish green for end-to-end runtime verification of `redis-dump-load` and `sonic-utilities`.
 2. External caller compatibility tests (`redis-dump-load`, `sonic-utilities`) were reported locally rather than in-repo; retaining the verification command helps future `redis-py` upgrades.
 
-Static source review only (no local build executed). Full report: PENDING_REPORT_PR_URL
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/179
 ```
 
 ## Comment without approval (`#comment`)
@@ -29,5 +29,5 @@ Two non-blocking notes before merge:
 1. Land stacked prerequisite #31600 first (regenerating the lock if #31602 lands earlier) and wait for the 12 in-progress KVM Elastictest jobs to pass.
 2. External caller implementations (`redis-dump-load`, `sonic-utilities`) were outside this diff; keeping the local compatibility test command recorded is helpful for future upgrades.
 
-Static source review only (no local build executed). Full report: PENDING_REPORT_PR_URL
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/179
 ```
