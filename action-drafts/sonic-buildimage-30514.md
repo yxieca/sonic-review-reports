@@ -1,3 +1,40 @@
+## Current empty-platform correction — 2026-12-17 UTC
+
+<!-- monitor151-Q2fix-20261217-1130 -->
+Target: https://github.com/sonic-net/sonic-buildimage/pull/30514 · Report: https://github.com/yxieca/sonic-review-reports/pull/151
+
+HEAD `3f40c64099c4bb02888f497ac689d5682741610c` · observed BASE `c61e075c138b9ebf66a3e6340cbe40bbb2810834` · previous assessed HEAD `6bbab8f06f80dfb5897f6d4271df956abf2bb1ca`.
+
+**Q2 corrected in the reviewed source delta; Needs Report Update / Coverage Incomplete remains controlling. Target action drafts stay inactive.** The [author reply](https://github.com/sonic-net/sonic-buildimage/pull/30514#discussion_r4967600090) directly addresses the [existing nonblocking empty-platform nit](https://github.com/sonic-net/sonic-buildimage/pull/30514#discussion_r4966645278). Credit the correction; do not ask for duplicate feedback or treat that old question as still unfixed.
+
+| ID | Current disposition |
+|---|---|
+| R1 | Prior silent-socket/deadline recovery correction retained. No reintroduction established in this narrow delta. |
+| N1 / N2 / N3 | Previously credited publisher documentation, normal-timeout process-group cleanup and temporary HDEL-connection lifetime corrections retained. |
+| N4 | Optional parsed-array-slot accounting correction retained; not an exact RSS guarantee. |
+| Q1 | Conditional resolver-worker lifetime caveat retained unchanged; caller timeout is not DNS/NSS cancellation. |
+| Q2 | **Source-fixed at this head.** An unresolved platform now logs an error and exits 1 before configuration lookup/idle or vendor import. Known-platform/no-config idle behavior remains. Original question and correction history preserved below. |
+
+### Q2 source and regression evidence
+
+[`healthd/src/main.rs:41–74`](https://github.com/sonic-net/sonic-buildimage/blob/3f40c64099c4bb02888f497ac689d5682741610c/src/sonic-system-health-rs/crates/healthd/src/main.rs#L41-L74) resolves the platform, rejects an empty result at lines51–57, then tests configuration existence at61; vendor platform opening is later at74. [`config.rs:62–78`](https://github.com/sonic-net/sonic-buildimage/blob/3f40c64099c4bb02888f497ac689d5682741610c/src/sonic-system-health-rs/crates/system-health/src/config.rs#L62-L78) and [`device_info.rs:129–167`](https://github.com/sonic-net/sonic-buildimage/blob/3f40c64099c4bb02888f497ac689d5682741610c/src/sonic-rs-common/src/device_info.rs#L129-L167) establish the environment/machine.conf/CONFIG_DB fallbacks. The unit retains `Restart=always`: exit1 allows a subsequent service start to retry discovery, but is not a guarantee of eventual recovery past systemd start limits.
+
+The [new regression source](https://github.com/sonic-net/sonic-buildimage/blob/3f40c64099c4bb02888f497ac689d5682741610c/src/sonic-system-health-rs/crates/healthd/tests/healthd_test.rs#L62-L124) removes PLATFORM, checks exit1 and verifies no vendor-package import; the existing known-platform/no-config case still checks idle, SIGTERM and exit0. Validation limit: the new test returns successfully if `/host/machine.conf` exists and assumes CONFIG_DB provides no platform; it is not hermetically isolated from host metadata/Redis. Exit1 alone also does not uniquely establish that this guard caused the exit. These are bounded test-evidence limitations, not a newly established production blocker. No test was executed here. The author's reported158 tests/Rust versions and old-head failure/new-head pass are attributed external claims, not reproduced results.
+
+The direct previous-to-current tree diff changes **only two healthd files**; both commits have parent `9ffbe3c0a06be3f5bf3b1d11ee0aa09685ba6459`. The observed branch BASE advanced separately. This is not a rebase, a new full-base assessment or a replacement for original missing full-review evidence. Other unchanged contribution evidence is retained only at its prior qualified scope.
+
+The [external approval6397026159](https://github.com/sonic-net/sonic-buildimage/pull/30514#pullrequestreview-6397026159) is now **DISMISSED at the previous head**, superseding the earlier current-approval snapshot; no current approval by this workflow is claimed. The author reports HLD edits, but that linked document was not independently re-reviewed in this bounded check. Vendor-period/release202611-versus202705, multi-ASIC, real switch-host/BMC qualification and integration order with buildimage31656 remain separate evidence gates. An external CI start/retry is not a retry performed by this monitor, and no new passing CI result is inferred.
+
+### Review coverage
+
+One hard read/list-only independent SME source pass plus its **same-original missing-discussion continuation**, followed by direct coordinator source grounding. The first pass detected an incorrectly staged unrelated target discussion and stopped that portion; its source findings were retained. Only the missing correct-target discussion was supplied to the same original job for recovery, not a replacement panel. Both complete supported finals and exact call audit are retained privately. Across the two runs: 38 read/list calls, 20 sanitized result bodies masked; no prohibited calls or missing results. Masking is disclosed, not treated as fresh full raw evidence.
+
+Original first-general/final-provenance and prior bounded-final retention gaps remain. This correction does not qualify whole-PR coverage, release/hardware readiness, target feedback or merge. Earlier issue dispositions below are historical where superseded by this current table.
+
+No target comment/review/approval/merge, target label, native test/build or CI retry was performed. [Named report page](https://yxieca.github.io/sonic-review-reports/sonic-buildimage-30514.html).
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 ## Current target discussion — 2026-12-17 UTC
 
 <!-- monitor151-discussion-20261217-1030 -->
@@ -280,6 +317,8 @@ Reviewed at `abe958ad` (static source review only; no local cargo/dpkg/hardware 
 
 Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/151
 ```
+
+</details>
 
 </details>
 
