@@ -1,0 +1,33 @@
+# Action Drafts: sonic-net/sonic-buildimage#31601
+
+- **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/31601
+- **Reviewed HEAD:** `90ce92fd321660d04b3e5ead52cec25df8ed03de`
+- **Report PR:** PENDING_REPORT_PR_URL
+
+## Approve with comment (`#approve`)
+
+```markdown
+Reviewed at `90ce92fd321660d04b3e5ead52cec25df8ed03de`. Looks good to merge once stacked prerequisite #31600 lands and the in-progress KVM tests finish green.
+
+The unique #31601 commit (`90ce92fd32`) cleanly updates `redis` from `3.5.3` to `8.2.0` across `files/host-python/requirements.in`, `files/host-python/requirements_lock.txt`, and `tools/bazel/ci/vs_host_pypi.lock` with verbatim wheel SHA-256 parity (`4ff649f10fae5e7e97798fb2a84e84a0a66e98310d75cad2b5a572ce0f9f15a7`), no competing `redis` constraints in `files/host-python/requires.in`, and no unexpected transitive dependencies on Python 3.13. All 9 platform/architecture builds, `Python locks match their sources`, and `Redis authentication tests` passed on this head.
+
+Minor non-blocking notes (not blocking merge):
+1. Please ensure stacked PR #31600 merges first (and regenerate the lock if #31602 merges before this one) and wait for the 12 in-progress KVM Elastictest runs to finish green for end-to-end runtime verification of `redis-dump-load` and `sonic-utilities`.
+2. External caller compatibility tests (`redis-dump-load`, `sonic-utilities`) were reported locally rather than in-repo; retaining the verification command helps future `redis-py` upgrades.
+
+Static source review only (no local build executed). Full report: PENDING_REPORT_PR_URL
+```
+
+## Comment without approval (`#comment`)
+
+```markdown
+Reviewed at `90ce92fd321660d04b3e5ead52cec25df8ed03de`. No blocking defects found in the #31601 Redis client update (`3.5.3` -> `8.2.0`).
+
+The 3-file commit (`files/host-python/requirements.in`, `files/host-python/requirements_lock.txt`, `tools/bazel/ci/vs_host_pypi.lock`) has verbatim wheel SHA-256 parity and passes all 9 platform/arch builds, `Python locks match their sources`, and `Redis authentication tests`.
+
+Two non-blocking notes before merge:
+1. Land stacked prerequisite #31600 first (regenerating the lock if #31602 lands earlier) and wait for the 12 in-progress KVM Elastictest jobs to pass.
+2. External caller implementations (`redis-dump-load`, `sonic-utilities`) were outside this diff; keeping the local compatibility test command recorded is helpful for future upgrades.
+
+Static source review only (no local build executed). Full report: PENDING_REPORT_PR_URL
+```
