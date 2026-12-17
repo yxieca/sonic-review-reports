@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/31598
 - **Reviewed HEAD:** `aec8ac653b4146bbcc9d212b032d8f258c33b9cd`
-- **Report PR:** PENDING_REPORT_PR
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/173
 
 ## Approve with comment (`#approve`)
 
@@ -16,7 +16,7 @@ A few minor non-blocking notes/questions (not blocking merge):
 2. `files/host-python/requirements.in` vs `files/build_templates/sonic_debian_extension.j2:356-357,1242-1259`: `systemd-python` is pip-installed unconditionally in `sonic_debian_extension.j2` but mapped to Debian `python3-systemd` in Bazel (`tools/bazel/image/vs/python/BUILD.bazel:80`); a brief comment noting Debian ownership (and confirming optional `include_kubernetes_master` packages are out of scope) would help when H2 wires Make to the lock.
 3. `scripts/host_python_requires.py:15-30`: `spec` is unused, and the single-line `roots = ... [...]` regex has no non-empty guard if `BUILD.bazel` is ever line-wrapped; a `--check` mode or non-empty assertion is a nice follow-up.
 
-Static source review only (no local build executed; multi-arch wheel/sdist validation and #31615 Debian/FIPS `cryptography` protections remain prerequisites before consumer activation). Full report: PENDING_REPORT_PR
+Static source review only (no local build executed; multi-arch wheel/sdist validation and #31615 Debian/FIPS `cryptography` protections remain prerequisites before consumer activation). Full report: https://github.com/yxieca/sonic-review-reports/pull/173
 ```
 
 ## Comment without approval (`#comment`)
@@ -29,5 +29,5 @@ A few non-blocking questions/nits:
 2. `files/host-python/requirements.in` vs `files/build_templates/sonic_debian_extension.j2:356-357,1242-1259`: Worth noting why `systemd-python` is omitted (Debian `python3-systemd` ownership in Bazel vs `pip3 install systemd-python` in Make) and confirming optional `include_kubernetes_master` packages are intentionally out of scope.
 3. `scripts/host_python_requires.py:15-30`: `spec` is unused, and the single-line `roots = ... [...]` regex would fail if `BUILD.bazel` wraps that list across lines. Worth guarding `roots` non-empty and eventually checking `requires.in` freshness in CI.
 
-Static source review only (no local build executed). Full report: PENDING_REPORT_PR
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/173
 ```
