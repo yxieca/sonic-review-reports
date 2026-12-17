@@ -1,3 +1,20 @@
+## Release-link update verified — 2026-12-17 UTC
+
+<!-- monitor167-release-20261217-1430 -->
+Target: https://github.com/sonic-net/SONiC/pull/2714 · Report: https://github.com/yxieca/sonic-review-reports/pull/167
+
+Current HEAD `acd5f38c72cffc9ad4e4450ff3d1eba6db3178be` · BASE `28382f669b68a247e701f988f4bf130a8c1c0960`. Compared with prior HEAD `983ac725f000df860dce6956505ff9a6a4797679`.
+
+**No introduced material defect found in this one-line documentation delta. Needs Report Update / Coverage Incomplete remains the controlling full-review state.** The [P9a table entry](https://github.com/sonic-net/SONiC/blob/acd5f38c72cffc9ad4e4450ff3d1eba6db3178be/doc/sonic-build-system/dependency-locks.md#L523-L543) now links [registry release PR73](https://github.com/sonic-net/sonic-bazel-registry/pull/73). Its description proposes sonic-build-infra 0.0.47 from the same commit that merged [build-infra42](https://github.com/sonic-net/sonic-build-infra/pull/42); it explicitly identifies the requires_file capability and the downstream temporary stand-in. Registry73 is **OPEN, not a verified published release**. The merged annotation still applies only to build-infra42, and P9/P9b retain their registry-release prerequisites. This edit does not remove a release gate or certify downstream consumers.
+
+A bounded independent SME check plus coordinator grounding verified only this release-link addition and the surrounding dependency statements. The check used 13 read/list calls with paired results, no prohibited calls or tool errors, and 4 sanitized result bodies masked; its complete final was retained in the supported export. The session-history projection was flagged truncated and was not used as the completeness proof. Unread document/discussion ranges and implementation/release artifacts remain outside this bounded assessment. This is not a new whole-HLD panel or release approval.
+
+The existing first-general and separate SME evidence from the prior changed-head assessment is preserved. Its **second-general complete-final qualification and final full-coverage grounding remain unresolved**. No completed role was rerun or replaced. Stable IDs N1–N8 and their prior dispositions remain unchanged; the release-link addition does not resolve or upgrade them. No new blocking finding or required correction is introduced by this delta.
+
+Target action drafts remain inactive. No target comment/review/approval/merge, test/build, hardware operation or CI retry was performed. [Named status page — actions inactive](https://yxieca.github.io/sonic-review-reports/SONiC-2714.html).
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 <!-- monitor167-coverage-20261217-1230 -->
 ## Current coverage qualification — 2026-12-17 UTC
 
@@ -57,5 +74,7 @@ AI-assisted source assessment; the submitting reviewer has reviewed this text. S
 
 LGTM — approving the HLD with the non-blocking documentation clarifications above.
 ```
+
+</details>
 
 </details>
