@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/31604
 - **Reviewed HEAD:** `df34297e0f54d2fb7280dccfe37f105f95e118da`
-- **Report PR:** REPORT_PR_URL
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/172
 
 ## Approve with comment (`#approve`)
 
@@ -15,7 +15,7 @@ A couple of minor non-blocking notes (not blocking merge):
 1. The PR description's "grpcio, grpcio-tools and protobuf stay" bullet is slightly stale now that `sonic-platform-daemons#1026` has landed, but no code change is needed.
 2. Worth confirming the still-in-progress arm64 builds (`nvidia_bluefield`, `aspeed_arm64`, `marvell_prestera_arm64`) and the Elastictest KVM matrix finish green before merging.
 
-Static source review only (no local Bazel/uv build executed). Full report: REPORT_PR_URL
+Static source review only (no local Bazel/uv build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/172
 ```
 
 ## Comment without approval (`#comment`)
@@ -28,5 +28,5 @@ A few minor non-blocking notes/questions:
 2. Exact Make/Bazel version parity isn't fully verifiable from the Dockerfiles alone (`docker-base-trixie` installs unversioned `jinjanator`; `docker-config-engine-trixie` mixes Debian `python3-redis` with locally built wheels) — an amd64/arm64 resolved-version comparison in the description would make the parity claim self-contained.
 3. Several arm64 builds and the Elastictest KVM matrix were still `in_progress` at review time; worth confirming they land green before merge.
 
-Static source review only (no local Bazel/uv build executed). Full report: REPORT_PR_URL
+Static source review only (no local Bazel/uv build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/172
 ```
