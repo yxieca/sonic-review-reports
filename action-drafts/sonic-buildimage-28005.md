@@ -1,3 +1,23 @@
+<!-- monitor177-coverage-20261217-0930 -->
+## Current coverage qualification — 2026-12-17 UTC
+
+Target: https://github.com/sonic-net/sonic-buildimage/pull/28005 · Report: https://github.com/yxieca/sonic-review-reports/pull/177  
+HEAD `54eb0632ba9dc93e784665280ce4ec19c122cef1` · BASE `ad5af67060b35d460f45541f1e7159f22676a7d9`.
+
+**Needs Report Update / Coverage Incomplete — target action drafts inactive.** The original report, stable issue IDs, source assessment and discussion are preserved below. Its full-panel completion claim is qualified by supported retained evidence, not replaced by a coordinator-only review.
+
+Both original general finals are masked in supported sanitized exports and their text is explicitly truncated in supported session history. The separate SME final is complete in the supported export. Scheduler success and partial conclusions therefore do not establish complete retained general-final coverage. Original R1–R5 and N1–N5 and coordinator reasoning are preserved as historical source assessment. In particular, R1 merge conflicts, CI and DCO state are readiness observations, not proof of an introduced source regression; overlap with current master does not itself prove the proposed merge would overwrite upstream changes. No missing sign-off or future rebase regression is newly established by this coverage audit.
+
+Fresh supported sanitized exports match all three original completed run/session receipts; live configuration verifies disabled read/list-only tool restrictions. All 143 distinct tool calls have paired results and no tools other than read/list were used. Malformed calls, if any, are excluded from qualified source-read evidence; no orchestration or peer-findings read is inferred. Sanitized tool-result masking is separately disclosed and is not, by itself, the reason for this hold. Missing complete finals and source-read qualification must not be inferred from raw-store collection flags, capped summaries, manifest claims or another role's conclusion.
+
+The original source/completion owner and disabled jobs are retained for missing-only recovery. No completed-role rerun, unrestricted replacement panel or new source review was launched. No finding is accepted, withdrawn or upgraded by this evidence qualification. Historical drafts are inactive and the named page serves status only. No target comment, review, approval, merge, CI retry, build or native test was performed.
+
+[Named report status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-buildimage-28005.html). Earlier source reasoning and issue history remain below.
+
+## Inactive historical drafts
+
+<details><summary>Historical text — do not submit</summary>
+
 # Action Drafts: sonic-net/sonic-buildimage#28005
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/28005
@@ -46,3 +66,5 @@ Reviewed at `54eb0632ba9dc93e784665280ce4ec19c122cef1`. Before moving forward, c
 
 Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/177
 ```
+
+</details>
