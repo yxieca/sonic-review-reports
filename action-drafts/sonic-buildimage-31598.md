@@ -1,0 +1,33 @@
+# Action Drafts: sonic-net/sonic-buildimage#31598
+
+- **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/31598
+- **Reviewed HEAD:** `aec8ac653b4146bbcc9d212b032d8f258c33b9cd`
+- **Report PR:** PENDING_REPORT_PR
+
+## Approve with comment (`#approve`)
+
+```markdown
+Reviewed at `aec8ac653b4146bbcc9d212b032d8f258c33b9cd`. Looks good to merge as a preparatory lock.
+
+`files/host-python/requirements_lock.txt` cleanly stages a universal Python 3.13 lock from `files/host-python/requirements.in` and `files/host-python/requires.in`, `scripts/host_python_requires.py` reproduces `requires.in` byte-for-byte from `tools/bazel/image/vs/python/requirements.in` and `BUILD.bazel`, `Python locks match their sources` passes at this head, and nothing consumes the lock yet.
+
+A few minor non-blocking notes/questions (not blocking merge):
+1. `renovate.json:92-102`: Both `**/requires.in` and `files/host-python/**` use `"enabled": false`, which `vulnerabilityAlerts` overrides. If you want Renovate to never edit the generated `requires.in` even during a security alert (and avoid matching unrelated future `requires.in` files), consider excluding `files/host-python/requires.in` via `pip-compile` `ignorePaths` or scoping the glob.
+2. `files/host-python/requirements.in` vs `files/build_templates/sonic_debian_extension.j2:356-357,1242-1259`: `systemd-python` is pip-installed unconditionally in `sonic_debian_extension.j2` but mapped to Debian `python3-systemd` in Bazel (`tools/bazel/image/vs/python/BUILD.bazel:80`); a brief comment noting Debian ownership (and confirming optional `include_kubernetes_master` packages are out of scope) would help when H2 wires Make to the lock.
+3. `scripts/host_python_requires.py:15-30`: `spec` is unused, and the single-line `roots = ... [...]` regex has no non-empty guard if `BUILD.bazel` is ever line-wrapped; a `--check` mode or non-empty assertion is a nice follow-up.
+
+Static source review only (no local build executed; multi-arch wheel/sdist validation and #31615 Debian/FIPS `cryptography` protections remain prerequisites before consumer activation). Full report: PENDING_REPORT_PR
+```
+
+## Comment without approval (`#comment`)
+
+```markdown
+Reviewed at `aec8ac653b4146bbcc9d212b032d8f258c33b9cd`. No blocking defects found; `scripts/host_python_requires.py` reproduces `files/host-python/requires.in` byte-for-byte, `Python locks match their sources` passes at this head, and nothing consumes the lock yet.
+
+A few non-blocking questions/nits:
+1. `renovate.json:92-102`: Because `vulnerabilityAlerts` overrides `"enabled": false` (and lines 103-112 enable automerge for vulnerability alerts), could a security alert on a package pinned in `files/host-python/requires.in` (e.g., `netaddr==0.8.0`, `scp==0.14.5`, `protobuf<8,>=5.29.6`) cause Renovate to edit the generated `requires.in` directly? Scoping or using `ignorePaths` for `files/host-python/requires.in` would prevent that.
+2. `files/host-python/requirements.in` vs `files/build_templates/sonic_debian_extension.j2:356-357,1242-1259`: Worth noting why `systemd-python` is omitted (Debian `python3-systemd` ownership in Bazel vs `pip3 install systemd-python` in Make) and confirming optional `include_kubernetes_master` packages are intentionally out of scope.
+3. `scripts/host_python_requires.py:15-30`: `spec` is unused, and the single-line `roots = ... [...]` regex would fail if `BUILD.bazel` wraps that list across lines. Worth guarding `roots` non-empty and eventually checking `requires.in` freshness in CI.
+
+Static source review only (no local build executed). Full report: PENDING_REPORT_PR
+```
