@@ -1,3 +1,29 @@
+# Current reader drafts — platform-common837
+
+Reviewed HEAD `01d845a17eace965d42dac4b288193060739d2cb` · BASE `76f053eb8ac03f35cf2f97454531a9547ca19833` · Report https://github.com/yxieca/sonic-review-reports/pull/162
+
+N1/N2 are already in target discussion; no duplicate feedback is needed. The #790/rebase gate is fulfilled. Recheck exact revision, current CI and distinct reviewer purpose before submission.
+
+## Comment
+
+Source-only review of https://github.com/sonic-net/sonic-platform-common/pull/837 at `01d845a17eace965d42dac4b288193060739d2cb` found no introduced blocking correctness defect. Caller-provided lane flags independently gate fault/warning codes without rereading clear-on-read flags; no-flags raw behavior and Bailly signature compatibility remain. The rebase onto platform-common#790 preserves the contribution and upstream regression tests; its old dependency/conflict hold is fulfilled. NVIDIA source integration was checked, not hardware-certified. Optional Bailly keyword-test coverage and testing-description corrections already exist in human discussion; this adds no duplicate request. Preserve platform-common-before/with-daemon#997 rollout order. Original independent source coverage was reused with a bounded rebase integration cross-check, not a repeated full panel. No tests or hardware validation were run by this review. CI readiness and qualified external approval are separate from source acceptance.
+
+Full report: https://github.com/yxieca/sonic-review-reports/pull/162
+
+AI-assisted source assessment; human submission signifies the submitting reviewer's review of this text.
+
+## Approve
+
+Source-only review of https://github.com/sonic-net/sonic-platform-common/pull/837 at `01d845a17eace965d42dac4b288193060739d2cb` found no introduced blocking correctness defect. Caller-provided lane flags independently gate fault/warning codes without rereading clear-on-read flags; no-flags raw behavior and Bailly signature compatibility remain. The rebase onto platform-common#790 preserves the contribution and upstream regression tests; its old dependency/conflict hold is fulfilled. NVIDIA source integration was checked, not hardware-certified. Optional Bailly keyword-test coverage and testing-description corrections already exist in human discussion; this adds no duplicate request. Preserve platform-common-before/with-daemon#997 rollout order. Original independent source coverage was reused with a bounded rebase integration cross-check, not a repeated full panel. No tests or hardware validation were run by this review. CI readiness and qualified external approval are separate from source acceptance.
+
+Full report: https://github.com/yxieca/sonic-review-reports/pull/162
+
+AI-assisted source assessment; human submission signifies the submitting reviewer's review of this text.
+
+Source approval only; not integration, release or merge authorization.
+
+<details><summary>Historical drafts — obsolete revisions, do not submit</summary>
+
 ## Dependency transition — 2026-12-16 UTC
 
 <!-- monitor162-dependency790-merged-20261216-1430 -->
@@ -26,3 +52,5 @@ Full report: https://github.com/yxieca/sonic-review-reports/pull/162
 AI-assisted source assessment; human submission signifies the submitting reviewer's review of this text.
 
 Source approval only; not integration, release or merge authorization.
+
+</details>
