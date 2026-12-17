@@ -1,3 +1,24 @@
+# Archived source review — target MERGED
+
+<!-- monitor158-terminal-archive-20261217-0730 -->
+Target: https://github.com/sonic-net/sonic-build-infra/pull/42 · Report: https://github.com/yxieca/sonic-review-reports/pull/158
+
+The target merged at `2026-12-17T14:40:07Z`, terminal HEAD `7a5f8d31c5e855a7a786e20f92db4a43b75be146`, merge commit `84fb39b27be2aeaf9555edaf31360decf599afa9`. Original completed source review covered HEAD `210b012805478592db0c111a96ba3763bb8896a5` and BASE `fb1a3bbe27ac9315522ec36f236583cf5bae37a5`. The final rebased target uses BASE `ada427e6a6ed4afbdc39e239c4ce8af8f6ed0fea`. All four contribution files and the forwarding macro have identical Git blobs at the reviewed and terminal heads; the intervening upstream dependency update is not newly reviewed or runtime-qualified here. This archival preserves the completed original two-general plus separate SME and coordinator-grounded assessment; it is not a new whole-base integration review.
+
+## Terminal finding outcomes
+
+| ID | Outcome |
+|---|---|
+| N1 | Nonblocking URL-fragment/comment-stripping limitation retained. Matching contribution bytes do not establish an optional fix. |
+| N2 | Nonblocking Python-builder mutual-exclusion suggestion retained; the Starlark guard remains. No fix is claimed. |
+| N3 | Nonblocking Bazel-level wiring/regression-coverage suggestion retained. No additional test was run or credited as ours. |
+
+No own assistant-submitted approval was found in the target review receipts: **Merged Without Our Approval** records that fact, not that the report was unused or ignored. The external approval remains attributed to its actual reviewer. Target merge is not proof that optional suggestions were implemented or accepted. Earlier action drafts and readiness snapshots are historical and inactive. No target comment, review, approval, merge, CI retry, native test or build was performed by this lifecycle update.
+
+The named live page/index entry are retired. Permanent Markdown and discussion history remain preserved; report archival is distinct from approval of the target implementation.
+
+## Historical inactive drafts
+
 # Action drafts — sonic-build-infra #42
 
 Target: https://github.com/sonic-net/sonic-build-infra/pull/42
