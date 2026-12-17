@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/sonic-build-infra/pull/3
 - **Reviewed HEAD:** `b47f6a2fc918a101a43770ee19e6eb8a246a9f06`
-- **Report PR:** Pending PR creation
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/178
 
 ## Request changes with comments (`#request-changes`)
 
@@ -15,7 +15,7 @@ Static review of https://github.com/sonic-net/sonic-build-infra/pull/3 at `b47f6
 
 **Suggested resolution:** Close PR #3 as superseded since the registry URL change is already on `master`.
 
-Reviewed source report: Pending PR creation
+Reviewed source report: https://github.com/yxieca/sonic-review-reports/pull/178
 
 AI-assisted source assessment; the submitting reviewer has reviewed this text. Static source and git-history review only (no Bazel builds or tests executed).
 ```
@@ -29,7 +29,7 @@ Static review of https://github.com/sonic-net/sonic-build-infra/pull/3 at `b47f6
 2. **Was commit `9b0d74b7f556` intentionally included (`tests/hello_deploy_tar_debug.expected.txt`, `binary/strip_binary.bzl`, R2)?** Its formatting changes are already on `master`, `binary/strip_binary.bzl` has since diverged, and the `tests/hello_deploy_tar_debug.expected.txt` build-id/mode/ownership change does not match `master`.
 3. **DCO check failing (`b47f6a2fc918`, R3):** If any change is still needed after rebasing, could the commit be amended with `Signed-off-by:` to satisfy DCO?
 
-Reviewed source report: Pending PR creation
+Reviewed source report: https://github.com/yxieca/sonic-review-reports/pull/178
 
 AI-assisted source assessment; the submitting reviewer has reviewed this text. Static source and git-history review only (no Bazel builds or tests executed).
 ```
