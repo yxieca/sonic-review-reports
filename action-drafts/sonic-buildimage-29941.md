@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/29941
 - **Reviewed HEAD:** `9ffeda47cac956b8f5c63a2d568ff812dda4f9f1`
-- **Report PR:** PENDING_REPORT_PR
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/174
 
 ## Request changes with comments (`#request-changes`)
 
@@ -22,7 +22,7 @@ Reviewed at `9ffeda47cac956b8f5c63a2d568ff812dda4f9f1`. The goal of moving the d
 ### Optional notes
 - As noted in existing review discussion, Bazel does not auto-prune `--disk_cache` and `/var/cache/sonic/bazel` may require host provisioning on CI agents where `/var/cache/sonic` is root-owned (`0755`). Worth documenting cache cleanup/opt-out (`SONIC_BAZEL_CACHE_SOURCE=`) when rebasing.
 
-Static source review only (no local build executed). Full report: PENDING_REPORT_PR
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/174
 ```
 
 ## Comment as questions, no verdict (`#questions`)
@@ -34,5 +34,5 @@ Reviewed at `9ffeda47cac956b8f5c63a2d568ff812dda4f9f1`. Before this can move for
 2. **Interaction with `BUILD_WITH_BAZEL_WHEN_AVAILABLE=y` (`Makefile.work:252,520`):** On `master`, `BUILD_WITH_BAZEL_WHEN_AVAILABLE=y` can run Bazel while `BAZEL_MIN_READINESS` remains `bazel_disabled`, and `SONIC_BAZEL_CACHE_SOURCE=` is the documented way to disable the cache mount. Should the rebased PR keep `master`'s independent cache contract (moving only the default path out of `SONIC_DPKG_CACHE_SOURCE`), or gate on both `BUILD_WITH_BAZEL_WHEN_AVAILABLE=y` and `BAZEL_MIN_READINESS != bazel_disabled`?
 3. **CI status:** `Azure.sonic-buildimage` (`impacted-area-kvmtest-dualtor-aa-vpp`) failed on the 2026-10-03 run; can we re-trigger CI after rebasing?
 
-Static source review only (no local build executed). Full report: PENDING_REPORT_PR
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/174
 ```
