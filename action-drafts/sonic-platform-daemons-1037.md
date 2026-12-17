@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/sonic-platform-daemons/pull/1037
 - **Reviewed HEAD:** `6a2164c61db338df3818fe11c9c6fdbc80f37ec5`
-- **Report PR:** _pending_
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/169
 
 ## Approve with comment (`#approve`)
 
@@ -15,7 +15,7 @@ A couple of minor non-blocking nits (not blocking merge):
 1. `sonic-ycabled/setup.py:29` imports `packaging.version.Version`, while `setup_requires` (lines 97–100) only lists `'wheel'` and `'grpcio-tools'`. Active Make (`python3 -m build -n`), isolated PEP 517 (`wheel>=0.46`), and Bazel builds all have `packaging` transitively, so this works today, though adding `'packaging'` explicitly to `setup_requires` would protect minimal `setup.py` environments.
 2. In `sonic-ycabled/setup.py:31-32` and `renovate.json:15`, "need grpcio and protobuf at least as new as the generator" could be phrased as "runtime versions required by the generator" since `grpcio` and `protobuf` have separate version series.
 
-Static source review only (no local build executed). Full report: _pending_
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/169
 ```
 
 ## Comment without approval (`#comment`)
@@ -28,5 +28,5 @@ A few minor non-blocking notes/questions:
 2. Note that when a Make container runs with a newer `grpcio-tools` before `GRPC_VERSION`/`PROTOBUF_VERSION` are bumped, the wheel's `install_requires` still floors at `1.71.0`/`5.29.6` (relying on coordinated container runtime pins during the transition).
 3. In `sonic-ycabled/setup.py:31-32` and `renovate.json:15`, "at least as new as the generator" could be tightened to "at least as new as the runtime versions required by that generator" since `grpcio` and `protobuf` have separate version series.
 
-Static source review only (no local build executed). Full report: _pending_
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/169
 ```
