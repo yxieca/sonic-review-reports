@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/29162
 - **Reviewed HEAD:** `c5654a82056b968c612af017ffa5e1126cd6b08e`
-- **Report PR:** _pending_
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/170
 
 ## Request changes with comments (`#request-changes`)
 
@@ -16,7 +16,7 @@ Reviewed at `c5654a82056b968c612af017ffa5e1126cd6b08e`. The wheel metadata and t
 
 Non-blocking nits: `src/sonic-frr-mgmt-framework/MODULE.bazel:10` uses placeholder version `"0.0.0"` for `sonic-build-infra` (preventing standalone resolution), `aspect_rules_py`'s unstable `uv` extension diverges from `master`'s `rules_python` `pip.parse`, and CI (`Azure.sonic-buildimage`) is currently red on KVM t0/t0-vpp without Bazel CI coverage.
 
-Static source review only (no local Bazel build executed). Full report: _pending_
+Static source review only (no local Bazel build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/170
 ```
 
 ## Comment as questions, no verdict (`#questions`)
@@ -30,5 +30,5 @@ Reviewed at `c5654a82056b968c612af017ffa5e1126cd6b08e`. A few questions before t
 
 Note: `Azure.sonic-buildimage` is also currently red on KVM t0/t0-vpp at this head, and no Bazel CI job ran on this older base.
 
-Static source review only (no local Bazel build executed). Full report: _pending_
+Static source review only (no local Bazel build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/170
 ```
