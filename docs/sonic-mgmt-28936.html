@@ -1,33 +1,35 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sonic-mgmt28936 review status</title></head><body><!-- monitor92-changed-5889afa9-20261216-1830 --><h1>sonic-mgmt28936 — current review status</h1><p>Needs Report Update; target actions inactive.</p><pre style="white-space:pre-wrap">&lt;!-- monitor92-changed-5889afa9-20261216-1830 --&gt;
-## Current line-ending correction — 2026-12-17 UTC
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sonic-mgmt28936 review status</title></head><body><!-- monitor92-changed-91a54feb-20261216-2230 --><h1>sonic-mgmt28936 — current review status</h1><p>Needs Report Update; target actions inactive.</p><pre style="white-space:pre-wrap">&lt;!-- monitor92-changed-91a54feb-20261216-2230 --&gt;
+## Current documentation clarification — 2026-12-17 UTC
 
 Target: https://github.com/sonic-net/sonic-mgmt/pull/28936 · Report: https://github.com/yxieca/sonic-review-reports/pull/92  
-Inspected HEAD `5889afa95ae7589cdcf2ac733e80a5d985df04dc` · BASE `ebbd23da7a9733c856c2cbb57c41e71d4e7db5b6` · previous inspected HEAD `2db857d2deac0b51c9067ad24adec9687e382714`.
+Inspected HEAD `91a54feba6e8088dc5a1bc5709c4522c02310021` · BASE `ebbd23da7a9733c856c2cbb57c41e71d4e7db5b6` · previous inspected HEAD `5889afa95ae7589cdcf2ac733e80a5d985df04dc`.
 
-**Needs Report Update / Coverage Incomplete — target action drafts inactive.** The current change normalizes line endings in one existing unit-test file; no Python statement or assertion changes. No new blocking source defect was established in this bounded delta. Earlier independent general-role final/source qualifications remain unresolved; this update does not replace the original full review or clear hardware/external-review gates.
+**Needs Report Update / Coverage Incomplete — target action drafts inactive.** This revision adds nine documentation lines describing an existing setup prerequisite and console-fixture lifecycle; executable source is unchanged. No new blocking source defect was established in this bounded delta. Earlier independent general-role final/source and risk-lens qualifications remain unresolved; this update does not replace the original full review or clear hardware/external-review gates.
 
 ### Current issue index
 
 | ID | Current disposition |
 |---|---|
-| R1 | Previously credited console-disable/save and saved-file restoration corrections retained; no complete running-CONFIG_DB rollback guarantee claimed. |
+| R1 | Previously credited console-disable/save and saved-file restoration corrections retained; current documentation now describes them. Saved-file restoration is not a complete running-CONFIG_DB rollback guarantee. |
 | R2 | Previously credited asynchronous-restart/UART sequencing correction retained. |
 | R3 | Previously credited standalone BMC API cleanup correction and resolved cleanup discussion retained. |
 | N1 / N3 | Previously credited recovery-finally and asynchronous connection-error handling retained. |
-| N2 / N4 / Q1 / Q2 | Prior availability, diagnostic-delay, conditional DUT-selector alignment and immediate-UART-failure limitations retain their existing nonblocking/conditional dispositions. |
-| Coverage | Earlier required general-role final/source qualifications remain outstanding; no fresh full-panel acceptance. |
+| N2 / N4 / Q1 / Q2 | Prior availability, diagnostic-delay, conditional DUT-selector alignment and immediate-UART-failure limitations retain their existing nonblocking/conditional dispositions. The initial powered-on/reachable requirement is now explicit, not newly implemented recovery. |
+| Coverage | Earlier required general-role final/source and risk-lens qualifications remain outstanding; no fresh full-panel acceptance. |
 
-### Exact changed scope
+### Exact changed scope and correction credit
 
-The only changed path is [`tests/common/unit_tests/connections/unit_test_ssh_console_conn.py`](https://github.com/sonic-net/sonic-mgmt/blob/5889afa95ae7589cdcf2ac733e80a5d985df04dc/tests/common/unit_tests/connections/unit_test_ssh_console_conn.py#L159-L186). Direct revision-pinned byte comparison shows all 858 logical lines unchanged after CRLF-to-LF normalization: the previous file had 831 CRLF and 27 bare LF endings; the current file has 858 CRLF and no bare LF endings. The apparent 27 additions/deletions are solely this normalization, not new tests or runtime behavior.
+Only [`BMC-serial-console-auto-switch-test-plan.md`](https://github.com/sonic-net/sonic-mgmt/blob/91a54feba6e8088dc5a1bc5709c4522c02310021/docs/testplan/bmc/sonic-bmc/BMC-serial-console-auto-switch-test-plan.md#L94-L146) changed: two lines add the powered-on/SSH-reachable prerequisite before module setup, and seven lines describe the existing module-scoped console fixture. All executable files and the target base remain unchanged from the previous inspected revision.
 
-The existing console-only preparation test still asserts no UART read/write/buffer clearing; the cleanup test still asserts a single transport close without prompt probing or UART I/O. The reached [`session_preparation`](https://github.com/sonic-net/sonic-mgmt/blob/5889afa95ae7589cdcf2ac733e80a5d985df04dc/tests/common/connections/ssh_console_conn.py#L194-L197) and [`cleanup`](https://github.com/sonic-net/sonic-mgmt/blob/5889afa95ae7589cdcf2ac733e80a5d985df04dc/tests/common/connections/ssh_console_conn.py#L665-L673) guards are unchanged. This credits a formatting correction, not newly executed regression coverage.
+The prerequisite accurately separates setup from per-case recovery: [`switch_host`](https://github.com/sonic-net/sonic-mgmt/blob/91a54feba6e8088dc5a1bc5709c4522c02310021/tests/bmc/conftest.py#L43-L46) constructs the paired host before the per-case `ensure_host_on` fixture can execute. The constructor gathers remote facts on uncached initialization; a cached fact result can avoid that particular read, but does not establish a general initially-offline recovery path. This does not claim support for initially powered-off hosts or a newly passing physical test.
+
+The lifecycle description matches [`console_switch_disabled`](https://github.com/sonic-net/sonic-mgmt/blob/91a54feba6e8088dc5a1bc5709c4522c02310021/tests/bmc/conftest.py#L69-L104): disable/save/wait only when originally enabled, restore enabled state during teardown, and require proxy recovery only if initially active. Its dependency on the [`saved-config backup/restore fixture`](https://github.com/sonic-net/sonic-mgmt/blob/91a54feba6e8088dc5a1bc5709c4522c02310021/tests/common/fixtures/duthost_utils.py#L32-L64) restores the original saved file after dependent fixture teardown on the normal finalization path. This preserves the saved-file contents; it does not promise rollback of every running database mutation or success after an underlying restore-command failure.
 
 ### Discussion, CI and evidence limits
 
-The two new target comments are another participant&#x27;s pipeline command and its bot acknowledgment; they do not establish a new technical response or passing result. Existing inline-comment text and review-thread dispositions are unchanged; several API commit associations advanced with the target SHA. No duplicate target feedback was posted. Earlier lint corrections and all finding history remain preserved below.
+The only two new target conversation comments are another participant&#x27;s pipeline command and its bot acknowledgment, not a new technical reply or passing result. Inline comment text is unchanged; commit associations advanced with the target SHA. No duplicate target feedback was posted. All stable IDs and original issue history are retained below.
 
-One bounded independent restricted read/list-only SME cross-check and coordinator byte/source grounding cover this newline-only change and the reached console-only guards. Complete role/final/call-range receipts are retained privately; sanitized tool-result masking is distinguished from final-text visibility. No original missing-role qualification, broader integration, hardware/runtime testing, local test/linter execution, CI retry, target comment/review/approval/merge or new source blocker is claimed.
+One bounded independent restricted read/list-only SME cross-check plus coordinator revision-pinned source grounding cover this documentation-only delta and reached fixture/setup contracts. Original missing-role qualifications remain separate. No runtime/native/hardware tests, test or linter execution, CI retry, target comment/review/approval/merge or fresh full-panel verdict is claimed.
 
-[Named report status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-28936.html). Stable IDs and prior reasoning remain accessible below.
+[Named report status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-28936.html).
 </pre><a href="https://github.com/yxieca/sonic-review-reports/pull/92">Full report and history</a></body></html>
