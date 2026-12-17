@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/SONiC/pull/2585
 - **Reviewed HEAD:** `7b90fcdd3ba0b66b4d936dfedcc2547d731390ac`
-- **Report PR:** REPORT_PR_URL
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/171
 
 ## Request changes with comments (`#request-changes`)
 
@@ -17,7 +17,7 @@ Reviewed at `7b90fcdd3ba0b66b4d936dfedcc2547d731390ac`. This HLD update cleans u
 
 Non-blocking nits: leftover boolean phrasing for `BAZEL_MIN_READINESS` (lines 122, 166, 256), the binary vs. non-binary artifact-equivalence split reads ambiguously (line 186), several pinned commit links/Bookworm references are stale (lines 60, 240, 275, 296, 317), and a minor grammar nit plus an unresolved "November release" timeline reference remain (lines 144-157, 188).
 
-Static documentation review only (no build executed). Full report: REPORT_PR_URL
+Static documentation review only (no build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/171
 ```
 
 ## Comment as questions, no verdict (`#questions`)
@@ -31,5 +31,5 @@ Reviewed at `7b90fcdd3ba0b66b4d936dfedcc2547d731390ac`. A few questions before t
 4. Section 14 (line 561) writes `BAZEL_READINESS=experimental/stable` rather than `$(DOCKER_FOO)_BAZEL_READINESS` used elsewhere in the doc and in master — is this just a typo?
 5. Once `BAZEL_MIN_READINESS` defaults to `stable` in Phase 2, will `experimental`-declared components remain covered by any blocking CI, or purely advisory?
 
-Static documentation review only (no build executed). Full report: REPORT_PR_URL
+Static documentation review only (no build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/171
 ```
