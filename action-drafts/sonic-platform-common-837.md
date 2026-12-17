@@ -1,3 +1,23 @@
+## Current target discussion — 2026-12-17 UTC
+
+<!-- monitor162-discussion-20261217-1030 -->
+Target: https://github.com/sonic-net/sonic-platform-common/pull/837 · Report: https://github.com/yxieca/sonic-review-reports/pull/162
+
+Unchanged HEAD `01d845a17eace965d42dac4b288193060739d2cb` · BASE `76f053eb8ac03f35cf2f97454531a9547ca19833`.
+
+**Source-favorable; N1/N2 remain optional, already raised, and not approval conditions.** The [new current-head external approval](https://github.com/sonic-net/sonic-platform-common/pull/837#pullrequestreview-6397056456) confirms the prior rebase assessment, including preservation of both `CmisCdbFw` and `NvidiaCpoElsCodes` factory checks. The external reviewer reports 2395 tests passing on the target and a newer-master merge, mutation controls, and successful Azure build1311017. These are attributed external results, not tests performed by this workflow.
+
+| ID | Current disposition |
+|---|---|
+| N1 | Optional Bailly `status_flags` keyword regression assertion remains absent. The [latest existing-thread reply](https://github.com/sonic-net/sonic-platform-common/pull/837#discussion_r4966669695) explicitly says no push solely for this line is necessary; the bank1 correction remains credited. No duplicate target feedback. |
+| N2 | Optional description/test-list refresh remains as previously recorded; not a source blocker. |
+
+Formal required `Merge readiness` is now **SUCCESS**, superseding the earlier PENDING snapshot. The aggregate target review decision is APPROVED and the target is mergeable. The old qualified-approval bot table still references the prior head; it is not current-head folder-coverage proof. Existing optional discussion follow-up remains `Waiting Author Response`, without implying a blocking source objection or requesting another report decision. The established integration order remains: platform-common837 before downstream platform-daemons997, with the buildimage platform-common pointer updated before or together with the daemon pointer. This ordering is not a request to merge either target.
+
+The original completed independent coverage and unchanged contribution are preserved; no new full panel was run. No new technical finding or changed source scope was introduced by this external review. Existing N1/N2 history, self-contained drafts and human-operated controls remain unchanged; this update does not submit or reinstate an approval.
+
+No target comment/review/approval/merge, target label, native test/build or CI retry was performed. [Named report page](https://yxieca.github.io/sonic-review-reports/sonic-platform-common-837.html).
+
 # Current reader drafts — platform-common837
 
 Reviewed HEAD `01d845a17eace965d42dac4b288193060739d2cb` · BASE `76f053eb8ac03f35cf2f97454531a9547ca19833` · Report https://github.com/yxieca/sonic-review-reports/pull/162
