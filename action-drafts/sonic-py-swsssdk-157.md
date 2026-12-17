@@ -1,3 +1,23 @@
+<!-- monitor166-coverage-20261216-1830 -->
+## Current coverage qualification — 2026-12-17 UTC
+
+Target: https://github.com/sonic-net/sonic-py-swsssdk/pull/157 · Report: https://github.com/yxieca/sonic-review-reports/pull/166  
+HEAD `8d4e76d39ce16d72e25eade0854eaecd1b99ba86` · BASE `2107e8aa6dc16afed7b71626b031ab987970e22f`.
+
+**Needs Report Update / Coverage Incomplete — target action drafts inactive.** The original report, stable issue IDs, source assessment and discussion are preserved below. Its full-panel completion claim is qualified by supported evidence retention, not replaced by a coordinator-only review.
+
+The separate SME has a complete supported exported final. Both general passes have masked exported finals and truncated supported history final text. Their complete final reasoning is therefore not qualified through the supported interfaces. Existing R1–R6 and N1–N3 remain in the history. Direct source reinspection supports the retained runner/entrypoint/data/dependency/packaging concerns (R1/R2/R3/R4/R6) with their original static-evidence limits. R3 is conditional on actually invoking the tests; R4 concerns a hermetic consumer reaching the dependency imports, not every ordinary package import because the existing deprecation guard can fail first. R5’s exact Bazel-version/lockfile-format incompatibility remains an unqualified retained assertion here, not a newly verified failure. N3 is an external CLA gate, not a source-code nit; the Redis API compatibility item remains a question, not a demonstrated break.
+
+Fresh supported sanitized exports of all three original sessions match the exact completed run/session receipts; live job configuration confirms disabled read/list-only tool restrictions. All 115 distinct tool calls have paired results and remain within staged source/discussion boundaries, without reading panel tasks/manifests, peer reports or coordinator findings. Sanitized tool-result masking is separately disclosed and is not, by itself, the reason for this hold. The affected both general passes completed successfully, but their missing complete supported finals must not be inferred from a capped scheduler summary, raw-store collection flag, or another role's conclusion.
+
+Current actionable feedback remains held until the original affected-role final qualification and final coverage-grounding reconciliation are resolved. Existing qualified source evidence is retained; no completed-role rerun, unrestricted replacement panel or new target technical review was launched. Original source/completion ownership and disabled jobs are preserved for missing-only recovery. All historical target drafts are inactive and the named page serves status only. No tests, builds, CI retries, target comment/review/approval/merge or target labels were performed.
+
+[Named report status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-py-swsssdk-157.html). Earlier source reasoning and issue history remain below.
+
+## Inactive historical drafts
+
+<details><summary>Historical text — do not submit</summary>
+
 # Action Drafts: sonic-net/sonic-py-swsssdk#157
 
 - **Target PR:** https://github.com/sonic-net/sonic-py-swsssdk/pull/157
@@ -39,3 +59,5 @@ A few questions on this bzlmod skeleton before it lands:
 
 Static source review only (no local Bazel builds or pytest execution performed). Full report: https://github.com/yxieca/sonic-review-reports/pull/166
 ```
+
+</details>
