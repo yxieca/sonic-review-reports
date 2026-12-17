@@ -1,3 +1,15 @@
+<!-- monitor172-external-discussion-20261217-0630 -->
+## Discussion update — 2026-12-17 UTC
+
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31604 · Report: https://github.com/yxieca/sonic-review-reports/pull/172  
+Unchanged HEAD `df34297e0f54d2fb7280dccfe37f105f95e118da` · BASE `c204ca91d95b20a9ce9378b02b9374534d268e08`.
+
+An [external approval at the current head](https://github.com/sonic-net/sonic-buildimage/pull/31604#pullrequestreview-6392687676) includes a [non-blocking documentation correction](https://github.com/sonic-net/sonic-buildimage/pull/31604#discussion_r4963249492). The report's N1–N3 and original review history remain unchanged. The additional discussion is recorded as **N4 — documentation version drift (externally raised, non-blocking, awaiting author response)**: [`src/sonic-config-engine/README.bazel.md:149–150`](https://github.com/sonic-net/sonic-buildimage/blob/df34297e0f54d2fb7280dccfe37f105f95e118da/src/sonic-config-engine/README.bazel.md#L149-L150) still says that the shared lock selects Redis 4.5.4, while [`requirements_lock.txt`](https://github.com/sonic-net/sonic-buildimage/blob/df34297e0f54d2fb7280dccfe37f105f95e118da/src/sonic-config-engine/requirements_lock.txt) pins `redis==6.1.0`. Updating the explanatory sentence would align the documentation with the already-changed lock. This is documentation drift, not evidence of a dependency-resolution or runtime failure. The comment is currently unresolved with no author reply; no duplicate target feedback is needed.
+
+**Needs Report Update / Coverage Incomplete remains the controlling state.** An external approval does not repair the original second-general source-scope/independence-provenance qualification or final coverage-grounding gap. This narrow coordinator check verifies only the quoted documentation and lock version; it is not a new independent pass, replacement panel, completed full review or CI qualification. Historical N3 records the earlier CI snapshot and is not a fresh CI result. Existing source assessment, stable IDs and original owner remain preserved.
+
+Target action drafts remain inactive. No target comment, review, approval, merge, CI retry, build or native test was performed. [Named status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-buildimage-31604.html).
+
 <!-- monitor172-coverage-20261217-0330 -->
 ## Current coverage qualification — 2026-12-17 UTC
 
