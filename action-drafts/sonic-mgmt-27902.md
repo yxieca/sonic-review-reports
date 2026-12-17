@@ -1,3 +1,14 @@
+<!-- report-decision-sync-7790157468 -->
+## Current approval disposition — 2026-12-17 UTC
+
+**Approval not submitted; comment-only assessment unchanged.** This target changes only `docs/` files. The published drafts provide Comment and Questions, not an approval draft; the docs-only approval caution requires an explicit override before a formal approval can be submitted. No substitute target comment or review was posted. The previously corrected Q1/Q2 and nonblocking Q3 remain as recorded. Existing earlier target-question history is preserved.
+
+Target: https://github.com/sonic-net/sonic-mgmt/pull/27902 · Report: https://github.com/yxieca/sonic-review-reports/pull/33
+
+Covered HEAD `af0fa70af966032f46d90f0173411142e5d0e25a` · BASE `d0f1689605c5198308646a272c8bd0caba9ed7b8`.
+
+---
+
 # Current reader drafts: sonic-mgmt #27902
 
 Report: https://github.com/yxieca/sonic-review-reports/pull/33
