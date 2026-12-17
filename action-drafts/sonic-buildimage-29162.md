@@ -1,3 +1,23 @@
+<!-- monitor170-coverage-20261217-0130 -->
+## Current coverage qualification — 2026-12-17 UTC
+
+Target: https://github.com/sonic-net/sonic-buildimage/pull/29162 · Report: https://github.com/yxieca/sonic-review-reports/pull/170  
+HEAD `c5654a82056b968c612af017ffa5e1126cd6b08e` · BASE `da4cbd99ef1600024a73060d565a99b4887de5c0`.
+
+**Needs Report Update / Coverage Incomplete — target action drafts inactive.** The original report, stable issue IDs, source assessment and discussion are preserved below. Its full-panel completion claim is qualified by supported evidence retention, not replaced by a coordinator-only review.
+
+The separate SME has a complete supported exported final. Both general passes have masked exported finals and explicitly truncated supported history final text. Existing R1–R4 and N1–N4 and the original source recommendation remain visible as history, not replaced by a coordinator-only review. The SME independently corroborates integration, infrastructure provenance, test-dependency parity and install-payload concerns, while distinguishing integration with current master from a claim that the historical additive diff deletes master files. Complete original general finals and final coverage-grounding/discussion reconciliation remain missing. CI failures are separate readiness evidence, not proof this PR caused them.
+
+Fresh supported sanitized exports of all three original sessions match the exact completed run/session receipts; live job configuration confirms disabled read/list-only tool restrictions. All 101 distinct tool calls have paired results and remain within staged source/discussion boundaries, without reading panel tasks/manifests, peer reports or coordinator findings. Sanitized tool-result masking is separately disclosed and is not, by itself, the reason for this hold. The affected both general passes completed successfully, but their missing complete supported finals must not be inferred from a capped scheduler summary, raw-store collection flag, or another role's conclusion.
+
+Current actionable feedback remains held until the original affected-role final qualification and final coverage-grounding reconciliation are resolved. Existing qualified source evidence is retained; no completed-role rerun, unrestricted replacement panel or new target technical review was launched. Original source/completion ownership and disabled jobs are preserved for missing-only recovery. All historical target drafts are inactive and the named page serves status only. No tests, builds, CI retries, target comment/review/approval/merge or target labels were performed.
+
+[Named report status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-buildimage-29162.html). Earlier source reasoning and issue history remain below.
+
+## Inactive historical drafts
+
+<details><summary>Historical text — do not submit</summary>
+
 # Action Drafts: sonic-net/sonic-buildimage#29162
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/29162
@@ -32,3 +52,5 @@ Note: `Azure.sonic-buildimage` is also currently red on KVM t0/t0-vpp at this he
 
 Static source review only (no local Bazel build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/170
 ```
+
+</details>
