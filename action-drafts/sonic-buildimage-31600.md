@@ -1,3 +1,33 @@
 # Action Drafts: sonic-net/sonic-buildimage#31600
 
-Pending report PR binding.
+- **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/31600
+- **Reviewed HEAD:** `824aaba49ff76c5f97828ddd2be725d605be8c3d`
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/176
+
+## Approve with comment (`#approve`)
+
+```markdown
+Reviewed at `824aaba49ff76c5f97828ddd2be725d605be8c3d`. Looks good to merge once stacked prerequisite #31598 lands and KVM CI finishes.
+
+The stacked #31600 commits cleanly wire `files/host-python/requirements_lock.txt` into the host rootfs build info (`scripts/prepare_debian_image_buildinfo.sh` -> `scripts/python_lock_pins.py`), enforce non-releasable locked pins in `src/sonic-build-hooks/scripts/buildinfo_base.sh`, drop the five now-redundant inline pins in `files/build_templates/sonic_debian_extension.j2`, update Make/Bazel cache keys and `tools/bazel/ci/vs_host_pypi.lock` (`bitarray==2.8.5`), and reorder the non-isolated source-build retry ahead of pin release (`BackendUnavailable|has inconsistent version`).
+
+A few minor non-blocking notes/questions (not blocking merge):
+1. `src/sonic-build-hooks/scripts/buildinfo_base.sh:451-468`: While locked pins are host-scoped by the presence of `locked-versions-py3`, the reordered/expanded isolated-build retry is in the shared `run_pip_command` path (affecting Docker/slave builds too). Worth clarifying the PR description ("Docker and slave builds are unchanged") and documenting the validated pip version / offline-build boundary.
+2. `src/sonic-build-hooks/scripts/buildinfo_base.sh:358-368`: Applying `-c "$locked_file"` even when `ENABLE_VERSION_CONTROL_PY != "y"` matches the PR intent, though an inline comment noting this intentional change to version-control-off semantics would help future maintainers.
+3. `scripts/python_lock_pins.py:29-36`: Adding `"implementation_version": version + ".0"` to `environment` would avoid inheriting the build host's Python `implementation_version` during marker evaluation; adding a small unit test for marker filtering and malformed-line rejection is a nice follow-up.
+
+Static source review only (no local build executed; all 9 Azure platform/arch builds passed on this head). Full report: https://github.com/yxieca/sonic-review-reports/pull/176
+```
+
+## Comment without approval (`#comment`)
+
+```markdown
+Reviewed at `824aaba49ff76c5f97828ddd2be725d605be8c3d`. No blocking defects found in the stacked #31600 changes.
+
+A few non-blocking questions/nits:
+1. `src/sonic-build-hooks/scripts/buildinfo_base.sh:451-468`: Because the reordered isolated-build retry (`BackendUnavailable|has inconsistent version`) is not gated on `locked_file`, it applies to Docker/slave pip installs as well as host builds. Could we clarify that in the PR description and note the offline/no-index boundary for isolated retries?
+2. `src/sonic-build-hooks/scripts/buildinfo_base.sh:358-368`: Applying `-c "$locked_file"` when `ENABLE_VERSION_CONTROL_PY != "y"` is intentional per the PR description; a brief inline comment would prevent future refactors from reverting it to pass-through.
+3. `scripts/python_lock_pins.py:29-36` & `scripts/prepare_debian_image_buildinfo.sh:31-34`: Adding `"implementation_version": version + ".0"` makes marker evaluation fully host-independent, and writing to a temp file before moving to `locked-versions-py3` avoids leaving a 0-byte file on error.
+
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/176
+```
