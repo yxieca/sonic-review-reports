@@ -1,6 +1,6 @@
 # Reader drafts — sonic-buildimage30221
 
-Reviewed HEAD `ec93950fe5ad27452401d018532502c584305c79` · Report https://github.com/yxieca/sonic-review-reports/tree/review/sonic-buildimage-30221
+Reviewed HEAD `ec93950fe5ad27452401d018532502c584305c79` · Report https://github.com/yxieca/sonic-review-reports/pull/175
 
 Revalidate revision and review/CI gates before use. No automatic target submission.
 
@@ -10,7 +10,7 @@ Static source review of https://github.com/sonic-net/sonic-buildimage/pull/30221
 
 Optional test precision: `src/sonic-yang-models/tests/yang_model_tests/tests_config/bgp.json:232-253` names a case NO_ADVERTISE_ALL_VNI but explicitly supplies `advertise-all-vni: "false"`. Retain that explicit-false case and add an EVPN case omitting the prerequisite while enabling `advertise-all-vni-l3vni-neigh`, asserting the intended validation error. This improves missing-field regression coverage; it is not evidence that the present YANG constraint is wrong and is not a merge-blocking request. The dependency placeholder correction already exists in prior discussion and need not be reposted.
 
-Reviewed source report: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-buildimage-30221
+Reviewed source report: https://github.com/yxieca/sonic-review-reports/pull/175
 
 AI-assisted source assessment; the submitting reviewer has reviewed this text. Source acceptance is separate from pending CI, current qualified approval, release qualification and merge permission.
 
@@ -20,7 +20,7 @@ Static source review of https://github.com/sonic-net/sonic-buildimage/pull/30221
 
 Optional test precision: `src/sonic-yang-models/tests/yang_model_tests/tests_config/bgp.json:232-253` names a case NO_ADVERTISE_ALL_VNI but explicitly supplies `advertise-all-vni: "false"`. Retain that explicit-false case and add an EVPN case omitting the prerequisite while enabling `advertise-all-vni-l3vni-neigh`, asserting the intended validation error. This improves missing-field regression coverage; it is not evidence that the present YANG constraint is wrong and is not a merge-blocking request. The dependency placeholder correction already exists in prior discussion and need not be reposted.
 
-Reviewed source report: https://github.com/yxieca/sonic-review-reports/tree/review/sonic-buildimage-30221
+Reviewed source report: https://github.com/yxieca/sonic-review-reports/pull/175
 
 AI-assisted source assessment; the submitting reviewer has reviewed this text. Source acceptance is separate from pending CI, current qualified approval, release qualification and merge permission.
 
