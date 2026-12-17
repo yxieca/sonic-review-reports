@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/sonic-mgmt-common/pull/301
 - **Reviewed HEAD:** `542134bd8fafe2a82506ea9fc854365eac0cb580`
-- **Report PR:** PENDING_REPORT_PR_URL
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/180
 
 ## Approve with comment (`#approve`)
 
@@ -17,7 +17,7 @@ Merge-readiness gates & minor non-blocking nits:
 3. **`.github/workflows/bazel.yml:59-60`:** Adding `env: BAZELISK_GITHUB_TOKEN: ""` to the new `Compile standalone database examples` step would keep it consistent with the other Bazel steps in that workflow.
 4. **`tests/consumer/MODULE.bazel:3`:** A one-line comment noting that bare `version = "1.0.2"` is intended for `--override_module` (whereas registry builds require a commit-suffixed version per `README.bazel.md`) helps local contributors.
 
-Static source review only (no local build executed). Full report: PENDING_REPORT_PR_URL
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/180
 ```
 
 ## Comment without approval (`#comment`)
@@ -31,5 +31,5 @@ Before merging, two merge-readiness items and a few small nits:
 3. **`.github/workflows/bazel.yml:59-60`:** Consider adding `env: BAZELISK_GITHUB_TOKEN: ""` to `Compile standalone database examples` to match the other Bazel steps.
 4. **`tests/consumer/MODULE.bazel:3`:** Consider a brief inline comment noting that bare `1.0.2` expects `--override_module` (or a commit-suffixed registry pin for standalone builds).
 
-Static source review only (no local build executed). Full report: PENDING_REPORT_PR_URL
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/180
 ```
