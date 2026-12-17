@@ -1,3 +1,16 @@
+<!-- report-decision-sync-7790112439 -->
+## Current target feedback — 2026-12-17 UTC
+
+**Source approval submitted and verified at HEAD `62787dfad8def18081ef16e961b3ece2968ecb22`.** [Approval receipt](https://github.com/sonic-net/sonic-buildimage/pull/31194#pullrequestreview-6382936327). The exact published approval draft and its evidence limits were used; this does not assert new tests, source coverage or hardware qualification. The original source findings, correction credit and dated history remain preserved below. Feedback has already been submitted; do not duplicate it.
+
+**Remaining gate: Waiting CI.** Formal required Azure, Semgrep and EasyCLA checks pass, but the existing `ms_conflict` check remains failed and undiagnosed. This known repository-check gate is not erased merely because it is nonrequired; no all-green or merge-readiness claim is made. Separate schema/CLI/GCU/Rust-package and six-daemon template integration scope remains unchanged. No target or report merge, CI retry, build or native test was performed.
+
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31194 · Report: https://github.com/yxieca/sonic-review-reports/pull/113
+
+Covered HEAD `62787dfad8def18081ef16e961b3ece2968ecb22` · BASE `eb714dacc74f576b66b399ce608b187288a07e70`.
+
+---
+
 # Feedback drafts — sonic-buildimage #31194
 
 Report PR: https://github.com/yxieca/sonic-review-reports/pull/113
