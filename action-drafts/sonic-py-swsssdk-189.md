@@ -9,7 +9,7 @@ Non-blocking suggestions:
 - Add unit test coverage for `generated_module_overlay: true` (configured live for this module).
 - Clarify that `GH_TOKEN` alone won't unblock publication until the one-time registry recipe refresh for the newly added upstream `MODULE.bazel` is merged.
 
-Static source review + local unit tests + live registry recipe cross-check only (no workflow execution or live publication run). Full report: https://github.com/yxieca/sonic-review-reports/pull/__REPORT_PR__
+Static source review + local unit tests + live registry recipe cross-check only (no workflow execution or live publication run). Full report: https://github.com/yxieca/sonic-review-reports/pull/196
 
 ## Draft: Comment (no approval)
 
@@ -17,4 +17,4 @@ Reviewed at `2a188c3eae64ba781f562e36c38ccd7ef7138db5`. The two-phase `plan` -> 
 
 1. In `.github/workflows/bazel-registry.yml:101-116`, if `secrets.GH_TOKEN` is not configured, the `publish` job will fail every 6 hours once a candidate is ready; checking for empty `GH_TOKEN` and exiting 0 with a notice avoids recurring failed scheduled runs.
 
-Static source review + local unit tests + live registry recipe cross-check only. Full report: https://github.com/yxieca/sonic-review-reports/pull/__REPORT_PR__
+Static source review + local unit tests + live registry recipe cross-check only. Full report: https://github.com/yxieca/sonic-review-reports/pull/196
