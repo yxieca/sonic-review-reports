@@ -1,3 +1,67 @@
+## Current expanded-source assessment — 2026-12-18 UTC
+
+<!-- monitor147-expanded-20261217-1630 -->
+Target: https://github.com/sonic-net/sonic-platform-daemons/pull/1020 · Report: https://github.com/yxieca/sonic-review-reports/pull/147
+
+HEAD `0471e06905a790cdba340b90c91af9ead3ac60e5` · BASE `01c973a24a9f604a5e914638bbfa5f8b43c174c0` · prior assessed HEAD `126f4016b66f6ee7d41ed4132b9980bf48317816`.
+
+**Needs Report Update / Coverage Incomplete.** The delivered-removal proof correction, startup module comparison, decommission sibling recovery and centralized discovery invalidation are credited. Two current source concerns remain, both already raised in existing target discussion; no duplicate target feedback is needed. Historical full-review evidence qualifications remain separately parked and target drafts stay inactive. This update is not whole-PR acceptance, runtime certification or permission to submit feedback.
+
+### Current issue index
+
+| ID | Current disposition |
+|---|---|
+| B1 | Original startup-policy correction remains credited; not reopened. |
+| B2 | **Corrected for delivered removal events.** Published proof is now revoked in the producer callback under the publication lock, before per-port I/O/queue draining. Prior batching correction remains credited. |
+| B3 | **P2, current:** a platform API-construction exception can escape the new startup scan and abort daemon startup. Existing discussion; author correction needed. |
+| B4 | **P2, current:** continuity-read failure revokes an adopted sibling's proof without moving it out of terminal READY. Existing discussion; recovery needed. |
+| Q2 | False-Rx behavior and description now aligned: cold discovery requires readable Rx and valid Tx. Prior wording correction credited. |
+| Q3 | Direct EEPROM module comparison and final revalidation credited. Same-module reseat/event-source continuity remains an explicitly unverified platform question, not a proven replacement acceptance. |
+| Q4 | Application-decommission sibling revocation/requeue credited. Separate all-lane low-power/CPO interactions remain conditional discussion items, not automatically upgraded to blocking from a bot summary. |
+| Q5 | Retained same-boot rows absent from the startup mapping: conditional stale-proof cleanup question already raised externally. Not newly introduced by this update; complete checker/recreation path is not qualified here. |
+| N1 / N2 | Prior nonblocking TX-power follow-up / retired correction unchanged. |
+| Q1 | New author-reported software/hardware evidence credited below with its exact limits; checker/rollout/rollback and original coverage gates remain distinct. |
+
+### Credited corrections
+
+The [new revocation helper and callback](https://github.com/sonic-net/sonic-platform-daemons/blob/0471e06905a790cdba340b90c91af9ead3ac60e5/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L172-L206) remove eligibility and clear existing adoption markers across original and current logical rows using the caller's Redis connections, under the same lock as [adopted READY publication](https://github.com/sonic-net/sonic-platform-daemons/blob/0471e06905a790cdba340b90c91af9ead3ac60e5/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L229-L257). The [producer](https://github.com/sonic-net/sonic-platform-daemons/blob/0471e06905a790cdba340b90c91af9ead3ac60e5/sonic-xcvrd/xcvrd/xcvrd.py#L347-L358) supplies its mapping/tables before per-port processing. The [updated batch regression](https://github.com/sonic-net/sonic-platform-daemons/blob/0471e06905a790cdba340b90c91af9ead3ac60e5/sonic-xcvrd/tests/test_xcvrd.py#L8017-L8070) checks pre-drain revocation across namespaces and rejects a concurrent later proof write. This resolves B2's delivered-event stale-proof window, without claiming physical-event atomicity or uninterrupted presence.
+
+The [startup scan and raw EEPROM comparison](https://github.com/sonic-net/sonic-platform-daemons/blob/0471e06905a790cdba340b90c91af9ead3ac60e5/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L129-L196) compare vendor OUI/serial rather than cached vendor getters and revalidate after inventory refresh before publication. [New regressions](https://github.com/sonic-net/sonic-platform-daemons/blob/0471e06905a790cdba340b90c91af9ead3ac60e5/sonic-xcvrd/tests/test_xcvrd.py#L4322-L4409) cover changed/missing module data, final-validation timing, CMIS-only raw reads and sibling requeue before application decommission. [_DISCOVERY_ENDING_STATES and _end_discovery](https://github.com/sonic-net/sonic-platform-daemons/blob/0471e06905a790cdba340b90c91af9ead3ac60e5/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L860-L871), state publication, retries and the [explicit host Apply path](https://github.com/sonic-net/sonic-platform-daemons/blob/0471e06905a790cdba340b90c91af9ead3ac60e5/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L1536-L1552) preserve the requirement for ConfigSuccess after host control. These are inspected source/assertions, not executed tests.
+
+### B3 — isolate platform API construction failures per cage
+
+The complete [_get_startup_modules](https://github.com/sonic-net/sonic-platform-daemons/blob/0471e06905a790cdba340b90c91af9ead3ac60e5/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L129-L139) calls `device.get_xcvr_api()` inside an outer handler limited to AttributeError, NotImplementedError, OSError and RuntimeError. A ValueError/UnicodeDecodeError from that API construction does not enter the inner EEPROM-reader handler. The constructor calls this scan before worker setup, and [daemon run constructs the manager synchronously](https://github.com/sonic-net/sonic-platform-daemons/blob/0471e06905a790cdba340b90c91af9ead3ac60e5/sonic-xcvrd/xcvrd/xcvrd.py#L1194-L1202); the later per-port worker's broad exception handling cannot isolate this startup failure.
+
+This is new startup-probe exposure in the current update, rather than a claim that every EEPROM read fails. The [pinned platform factory](https://github.com/sonic-net/sonic-platform-common/blob/e314079dc0d8d5d572cd9bc5646088b00af450f7/sonic_platform_base/sonic_xcvr/xcvr_api_factory.py#L83-L89) reads vendor fields whose [decoder](https://github.com/sonic-net/sonic-platform-common/blob/e314079dc0d8d5d572cd9bc5646088b00af450f7/sonic_platform_base/sonic_xcvr/eeprom_rw.py#L45-L56) can raise a decoding exception; this is a concrete dependency-source example, not certification of every deployed platform version. Guard platform/API probing per cage, log the failure and leave adoption disabled there; add constructor-failure coverage. Already raised in [r4970932569](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4970932569); use that thread, not another request.
+
+### B4 — revoked sibling proof needs a recovery transition
+
+When one breakout logical port's live continuity read fails, [_matches_startup_module](https://github.com/sonic-net/sonic-platform-daemons/blob/0471e06905a790cdba340b90c91af9ead3ac60e5/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L186-L196) calls cage-wide revocation. An already-adopted sibling loses its current-boot marker, but this path neither ends that sibling's discovery state nor requeues it. The [terminal-state shortcut](https://github.com/sonic-net/sonic-platform-daemons/blob/0471e06905a790cdba340b90c91af9ead3ac60e5/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L1634-L1640) skips READY ports, so normal worker polling does not restore proof or initialize that sibling absent another event. This establishes stale software state/lost proof, not an observed link drop or independently run companion-checker failure.
+
+This is introduced by the new cage-wide read-failure revocation. Reuse an appropriately scoped recovery transition for affected adopted siblings, like the new [application-decommission path](https://github.com/sonic-net/sonic-platform-daemons/blob/0471e06905a790cdba340b90c91af9ead3ac60e5/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L490-L510), and add a transient-read-failure/breakout-sibling regression. Already raised in [r4970932722](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4970932722); no duplicate feedback.
+
+### Other discussion and grounded dissent
+
+- **Q3:** [insertion-only/same-module reseat](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4970932607) is not proven safe by OUI/serial equality, but a different serial cannot simply be assumed to match. Platform initial-sample/event guarantees and physical reseat were not independently verified. Keep this as a conditional continuity question.
+- **Q4:** [ModuleLowPwr/all-lane and CPO interactions](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4970932645) are distinct from the fixed application-decommission path. The widened reset existed on BASE; the new proof's interaction remains relevant. CPO override source was read during coordinator grounding, not shared full-panel coverage; no broad hardware-failure claim is made.
+- **Q5:** [all-row startup cleanup](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4970932689) remains conditional. [Startup](https://github.com/sonic-net/sonic-platform-daemons/blob/0471e06905a790cdba340b90c91af9ead3ac60e5/sonic-xcvrd/xcvrd/xcvrd.py#L1123-L1125) clears mapped rows only. A crash/retained same-boot orphan row plus later disabled-CMIS recreation requires separate end-to-end qualification; do not describe target closure or an unrun test as proof.
+- **Warm precoding:** the [current policy](https://github.com/sonic-net/sonic-platform-daemons/blob/0471e06905a790cdba340b90c91af9ead3ac60e5/sonic-xcvrd/xcvrd/cmis/cmis_manager_task.py#L1350-L1355) and updated description deliberately preserve BASE's warm-upgrade precoding-update requirement, deferring only fast restore. The [external proposal](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4970932774) to defer on warm adoption is a policy disagreement, not a newly demonstrated regression. One general lens initially treated it as an unfixed gap; that claim was not retained as a blocker after BASE/description grounding. [Fast-reboot profile loading](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r4970932748) is inherited, not a new unconditional blocker. DOM gating and CI/build changes visible only in old-to-new history belong to the upstream rebase.
+- A suggested HIGH missing-None-table failure was not retained: the helper initializes namespace table objects and directly indexes that map; no concrete valid admitted mapping returning None was established. Defensive hardening is not a proven new failure. Preserve this rejected candidate in review history rather than adding an unsupported condition.
+
+### Attributed validation and limits
+
+The current PR description reports **226 selected tests / 584 full xcvrd tests** at `0471e06`; an Arista7050CX3 on SONiC20260510.25 with source replacement, two vendors and24 modules;20 preserved cold defaults and four ConfigSuccess controls;25 recovered warm links with unchanged flap counters; daemon restarts, admin cycling and101 isolated PMON checks. It also reports a ConfigSuccess link-down observation reproduced on an unmodified boot, no isolated cause, no packet-loss measurement and **no physical swap**. These are author-attributed results, not independently reproduced validation, fleet-wide behavior or release qualification. Companion-checker sequencing and rollback drain/backport guidance remain documented requirements, not resolved merely by source acceptance.
+
+### Actual expanded-update coverage
+
+Two independent general source roles and a separate independent SME ran through platform-enforced read/list-only jobs. Only their own missing direct regression/enclosing-source ranges were recovered in same-original restricted continuations; no completed historical role was replaced. Supported exports audit **113 distinct calls, 87 masked paired-result projections, zero prohibited/out-of-packet calls and zero missing results**. Two wrong-path reads were retried successfully at the pinned full path; failed reads are not counted as source coverage. All five original/supplement final reports are complete and visibly end normally. Supported history responses are capped and are not represented as uncapped canonical raw transcripts. SME guidance used the documented buildimage fallback. Shared production coverage is bounded to affected complete state-machine symbols, startup/event callers and selected direct regression ranges; unrelated large-file tests, whole-repository source, external CPO/platform/checker implementations and hardware/spec qualification are not shared full-panel coverage.
+
+The second general supplement overstates contiguous test, full-diff and discussion coverage: actual direct reads were selected ranges, not the entire3380–8070 test span; its additional diff-tail read was not executed, and the raw thread file exceeds the extent it claimed complete. These source/statement qualifications remain open rather than being silently counted as full expanded-scope coverage. Actual per-call extents are retained privately. The grounded current findings do not depend on those whole-file claims. Original ordered-source/result, general-context and historical final-projection qualifications remain independently parked. Expanded-update review does not clear them. Earlier stable findings, dispositions, discussion and inactive drafts remain preserved below. Both current retained concerns already have target threads; author correction/response is next, with Needs Report Update taking precedence while coverage is incomplete. No target review/comment/approval, thread resolution, merge, CI retry, build or native/DUT test was performed.
+
+## Inactive historical drafts — do not submit
+
+<details><summary>Preserved prior drafts and revisions</summary>
+
 ## Current corrective-source assessment — 2026-12-16 UTC
 
 <!-- monitor147-corrections-20261216-1130 -->
@@ -320,6 +384,8 @@ Reviewed at `9bfec9bbd2d6` — the CMIS 5.x default-datapath validation and the 
 
 1. **First insertion into an initially empty port (`cmis_manager_task.py:113-136, 1063-1064, 1530-1542`):** Because `process_single_lport()` sets `discovery_config = None` on `not present` without setting `_hotplug_presence[pport] = False`, a first `SFP_STATUS_INSERTED` on an initially empty port (no prior `REMOVED`) is ignored by `_handle_physical_presence_events()`. That leaves stale `discovery_config = None` (forcing `DP_DEINIT` on cold boot) and keeps `_is_reboot_restore()` / `is_fast_reboot` `True` during warm/fast-reboot windows. Recording verified initial absence and adding an initially-empty → `INSERTED` regression test (cold/warm/fast) would close this gap.
 2. **Nonblocking:** `configure_tx_output_power()` (`:1186-1193`) writes TX power before `_default_datapath_rejection()` (`:628-629`) checks it, and `:1539` uses strict `present is True` instead of `bool(present)`.
+
+</details>
 
 </details>
 
