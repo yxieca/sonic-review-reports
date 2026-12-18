@@ -1,3 +1,27 @@
+## Draft: Request changes with comment
+
+Static source review at `752fae6b856faba07a7a5b14491be6d39355a109` identifies a conditional archive-selection correctness issue in `tools/bazel/ci/vs_host_pypi.py:34–46,49–68` (`rank()` / `locked_archive()`). Any manylinux/x86-64 `abi3` wheel ranks ahead of a source archive without checking its minimum CPython version, and manylinux's glibc requirement is not bounded. If the hash-allowlisted files include an incompatible wheel and usable source archive, the resolver selects only the wheel for the offline `--no-index` wheelhouse (`121–125`). A locked digest authenticates bytes but does not make the wheel compatible. For example, an abi3 wheel requiring CPython3.14 is not usable by the documented3.13 consumer.
+
+Please filter candidates against the target interpreter/ABI/platform compatibility set, including abi3's minimum CPython and manylinux's glibc floor, before ranking. Add offline regression fixtures for incompatible-wheel/source fallback and valid older-abi3 candidates. The original resolver test was removed; missing tests are a nonblocking regression-evidence gap, not a separately proven runtime failure.
+
+Evidence limits: original independent source coverage is reused after patch-equivalence verification and a bounded rebase SME with direct grounding. No current locked pin/PyPI occurrence or present native image failure was established. No native build/test, package install, dependency resolution, multi-architecture/FIPS validation or CI retry was performed. Prerequisite/required-CI readiness remains separate.
+
+Report and history: https://github.com/yxieca/sonic-review-reports/pull/183
+
+
+## Draft: Questions (no approval)
+
+Static source review at `752fae6b856faba07a7a5b14491be6d39355a109` identifies a conditional archive-selection correctness issue in `tools/bazel/ci/vs_host_pypi.py:34–46,49–68` (`rank()` / `locked_archive()`). Any manylinux/x86-64 `abi3` wheel ranks ahead of a source archive without checking its minimum CPython version, and manylinux's glibc requirement is not bounded. If the hash-allowlisted files include an incompatible wheel and usable source archive, the resolver selects only the wheel for the offline `--no-index` wheelhouse (`121–125`). A locked digest authenticates bytes but does not make the wheel compatible. For example, an abi3 wheel requiring CPython3.14 is not usable by the documented3.13 consumer.
+
+Could candidates be filtered against the target interpreter/ABI/platform compatibility set, including abi3's minimum CPython and manylinux's glibc floor, before ranking? Could you add offline regression fixtures for incompatible-wheel/source fallback and valid older-abi3 candidates? The original resolver test was removed; missing tests are a nonblocking regression-evidence gap, not a separately proven runtime failure.
+
+Evidence limits: original independent source coverage is reused after patch-equivalence verification and a bounded rebase SME with direct grounding. No current locked pin/PyPI occurrence or present native image failure was established. No native build/test, package install, dependency resolution, multi-architecture/FIPS validation or CI retry was performed. Prerequisite/required-CI readiness remains separate.
+
+Report and history: https://github.com/yxieca/sonic-review-reports/pull/183
+
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 ## Revision freshness warning — 2026-12-18 UTC
 
 <!-- monitor183-stale-rebase-20261218-0930 -->
@@ -41,5 +65,7 @@ Reviewed at `a7c5dae9b639dbab083900ed806b600f3999a09d` (commit 6 stacked on #316
 
 Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/183
 ```
+
+</details>
 
 </details>
