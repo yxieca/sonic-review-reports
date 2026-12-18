@@ -1,3 +1,7 @@
+
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 ## Current revision freshness warning — 2026-12-18 UTC
 
 <!-- monitor149-freshness-20261218-1030 -->
@@ -69,5 +73,7 @@ This comment doesn't resolve the existing request for physical ordered-ECMP / cS
 
 Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/149
 ```
+
+</details>
 
 </details>
