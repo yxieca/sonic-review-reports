@@ -9,7 +9,7 @@ A few items worth addressing before or shortly after merge:
 
 Non-blocking: `scripts/host_python_requires.py:45`'s `roots` regex lacks `re.DOTALL` (fragile to reformatting); an unused `local para` in `buildinfo_base.sh`.
 
-Static source review only (no Debian chroot build or image build executed). This PR is stacked on `#31613` — merge order matters. Full report: https://github.com/yxieca/sonic-review-reports/pull/__REPORT_PR__
+Static source review only (no Debian chroot build or image build executed). This PR is stacked on `#31613` — merge order matters. Full report: https://github.com/yxieca/sonic-review-reports/pull/194
 
 ## Draft: Comment (no approval)
 
@@ -19,4 +19,4 @@ Items worth a reply:
 1. Please confirm whether `python3-bcrypt` is still installed by Debian after dropping `python3-paramiko` (the lock shows `bcrypt` depending on `paramiko`, not `cryptography`).
 2. `renovate.json`'s new `files/host-python/**` disable rule's description is already contradicted by this PR's own `vs_host_pypi.py` change — worth clarifying or narrowing its scope.
 
-Static source review only. Full report: https://github.com/yxieca/sonic-review-reports/pull/__REPORT_PR__
+Static source review only. Full report: https://github.com/yxieca/sonic-review-reports/pull/194
