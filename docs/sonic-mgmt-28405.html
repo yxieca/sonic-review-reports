@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sonic-mgmt28405 review status</title></head><body><!-- monitor35-weightshare-20261216-1330 --><h1>sonic-mgmt28405 — Needs Report Update</h1><p>Coverage Incomplete; target actions inactive.</p><pre style="white-space:pre-wrap">## Current weighted-share correction and author evidence — 2026-12-16 UTC
+
+&lt;!-- monitor35-weightshare-20261216-1330 --&gt;
+Target: https://github.com/sonic-net/sonic-mgmt/pull/28405 · Report: https://github.com/yxieca/sonic-review-reports/pull/35
+
+Observed HEAD `f30cfbef5d90c4252df1051c80b508424c935acb` · BASE `1c5ef53f5841909c9a41201fb8b01e74d3b949cb` · previous HEAD `7b615aaf8dfd170a263ff163635ebdb5d2fd3b17`.
+
+**Needs Report Update / Coverage Incomplete — target action drafts inactive.**
+
+### Current issue index — controlling dispositions
+
+| ID | Current disposition |
+|---|---|
+| R1 | Historical flat-rate correction remains credited. |
+| R2 | Direct weight-proportional comparison replaces the measured-Tx-capped expected-rate assertion. The original vacuous-oracle defect is corrected for admitted positive multi-queue rows. Sample completeness remains R4; backlog/load qualification is not established by positive Rx alone. |
+| R3 | Declared helper integration prerequisite remains OPEN; no claim that the author ignored it. |
+| R5 / P1 | New deterministic single-queue regression: no cross-queue rows are constructed for either single_q3 case, yet Check10 unconditionally queries the columnless frame. |
+| R4 / P2 | Positive/finite sampled-rate validation remains unresolved in reduced-rank dual cases. The new filter changes the failure mode; do not repeat the old NaN-error comparison description as the current implementation. |
+| N1 | Historical Tx/Rx correction retained. |
+| N2 | Scenario tiering remains credited; larger-box preference is optional coverage. |
+| N3 | Existing five-port diagnostic-count nit remains: ranks are2/1, not universally1/1. |
+| Q1–Q5 | Earlier correction credits and source/platform qualifications retained. |
+| Q6 | Two new dual-queue hardware passes credited as author-reported dependency-composed evidence. Workload-size/T2-placement confirmation remains external discussion, not a new reviewer demand. |
+
+### Source correction, remaining limits and existing discussion
+
+The author explicitly acknowledges and corrects the circular expected-rate calculation in the [round-3 response](https://github.com/sonic-net/sonic-mgmt/pull/28405#issuecomment-7786393677). For each admitted egress group, the new code derives expected rates as total measured Rx multiplied by each configured weight divided by the summed weights. The previous `byq_df` water-fill table is diagnostic only; the asserted table is now `ratio_df`. Thus an unfair positive Q3/Q4 split no longer receives zero error merely because congestion-controlled Tx equals Rx. Credit that concrete correction rather than retaining R2&#x27;s old code description as an unresolved defect.
+
+**R5 — new single-queue regression (P1, introduced in this update); R4 — sampled admission remains a separate gate (P2).** At [test lines238–253](https://github.com/sonic-net/sonic-mgmt/blob/f30cfbef5d90c4252df1051c80b508424c935acb/tests/snappi_tests/rocev2/test_rocev2_qp_fairness_dcqcn.py#L238-L253), the new code discards nonpositive/nonnumeric Rx and nonpositive weights, then emits no rows when fewer than two survive. `ratio_df = pd.DataFrame(ratio_rows)` has no declared columns when empty, yet [Check10 at lines345–351](https://github.com/sonic-net/sonic-mgmt/blob/f30cfbef5d90c4252df1051c80b508424c935acb/tests/snappi_tests/rocev2/test_rocev2_qp_fairness_dcqcn.py#L345-L351) unconditionally queries `pct_err` and selects its diagnostic columns. With the actual published [`assert_queries()` implementation](https://github.com/sonic-net/sonic-mgmt/blob/f30cfbef5d90c4252df1051c80b508424c935acb/tests/snappi_tests/rocev2/files/helper.py#L733-L761) this is an undefined-column/query failure, not a proven false PASS. Even healthy `single_q3` cases have only one queue, so no ratio rows are produced; once the declared helper dependency is composed, the cross-queue check needs scenario-aware omission plus an explicit expected-queue/positive-finite sample guard. Do not mask malformed or missing dual-queue samples as a legitimate single-queue case. Positive infinity is also admitted by `&gt;0` and can yield nonfinite derived errors; require finite inputs and outputs, without claiming the supplied hardware produced such samples. Keep positive/finite per-rank validation independent of whether within-queue spread is meaningful. This is static source reasoning; no pandas, evaluator or DUT execution was performed. The prior unconditional claim that zero samples necessarily slip through the current cross-queue predicate is superseded.
+
+**R3 — explicit sequencing retained.** The author says #29644 must merge first, followed by a rebase and contract recheck. The current published helper remains unchanged and lacks the map/queue selection symbols and cleanup keyword required by this test. Proposed dependency-composed runs do not establish that the exact published branch contains those contracts. No workaround is demanded merely to bypass the declared sequencing.
+
+The PR description now correctly attributes the chassis-wide modular flag to `duthosts[0]`, while the chosen box supplies its DSCP-to-TC map. The author reports `dual_q3q4` with one rank per queue, **2 passed in772.39s**, using #29644&#x27;s helper plus this fix. Supplied rates159.048/79.640 compare with independent weight-derived expectations159.125/79.563 (about0.05%/0.10% error), rather than the old identically zero offered-aware table. These are useful attributed observations, not reviewer-reproduced results or single-queue validation. Positive Rx alone does not demonstrate persistent backlog in every supported workload; retain that evidence limit without inventing a separate reproduced scheduler defect. The author also acknowledges the requested descriptive squash message; no target merge is authorized here.
+
+### Evidence, scope and reader actions
+
+The current three-dot contribution adds only the373-line TC6 test. Its update is29additions/5deletions; the broad old-to-new history also contains upstream master changes, not all newly contributed test code. Shared RoCE helper, common snappi fixtures/helpers, QoS fixtures and snappi conftest are byte-identical to their prior reviewed versions. This bounded pass does not certify every upstream change.
+
+A separate independent **SME lens** completed the bounded weighted-share and source-contract cross-check under platform-enforced read/list-only tools: 32packet-only source/list calls,0prohibited/outside calls,0missing/error results. Its complete unmasked final was retained through the supported sanitized export; 17tool-result bodies are masked, separately disclosed and directly source-grounded. Latest and anchored history views flag contentTruncated even though the final prose ends normally; no raw transcript store was accessed, and the complete unmasked supported export is the retained final evidence. Actual reads cover the full373-line head test and1087-line helper; prior test90–349/base helper702–1036 and selected fixture/discussion ranges were inspected, not all transitive implementation. The job used some larger-than-requested chunks; no packet/tool boundary violation occurred. No fresh full-panel acceptance is claimed. Original general-final qualifications and prior review/decision history remain preserved; this correction cross-check does not replace missing historical roles.
+
+Existing external discussion already raises the corrected oracle and explicit dependency; no duplicate target feedback was submitted. R5 is newly source-grounded in the fix, while R4 retains its stable ID and corrected current failure mode. [Named report status page — target actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-28405.html). No target comment/review/approval/merge/label, native/DUT/hardware test, build/import/evaluator or CI retry was performed. Earlier conclusions are preserved below as history, not current recommendations.
+</pre><p><a href="https://github.com/yxieca/sonic-review-reports/pull/35">Report and full history</a></p></body></html>
