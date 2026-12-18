@@ -1,3 +1,33 @@
+## Draft: Comment (no approval)
+
+Static review of preparatory host Python lock staging at `a3e33ac159658b6b686f4fc99aceb952bd437ff8` found no blocking source defect. Original independent source coverage is reused after a bounded rebase SME and contribution/integration check; no new native build, lock regeneration, multi-architecture or runtime test was performed. Current CI and follow-up consumer dependency/ownership validation remain separate.
+
+Optional, nonblocking follow-ups:
+- `renovate.json:92–102`: confirm the generated `requires.in` rule's repository-wide scope and intended vulnerability-alert behavior; no unsafe update is established here.
+- `files/host-python/requirements.in` and `files/build_templates/sonic_debian_extension.j2:357`: clarify Debian-versus-pip ownership of `systemd-python` and whether optional Kubernetes packages are intentionally outside this preparatory lock before switching the installer.
+- `scripts/host_python_requires.py:15–30`: consider explicit parsing errors/roots validation and a generated-input freshness check. Existing supported inputs are unchanged; this is not an approval condition.
+- `files/host-python/requires.in:4,6,13–14,17–18`: duplicate intersecting constraints are cosmetic only.
+
+Review report and evidence limits: https://github.com/yxieca/sonic-review-reports/pull/173
+
+
+## Draft: Approve with comment
+
+Source acceptance for preparatory lock staging only; this does not approve follow-up consumer activation or certify runtime/FIPS/multi-architecture readiness.
+
+Static review of preparatory host Python lock staging at `a3e33ac159658b6b686f4fc99aceb952bd437ff8` found no blocking source defect. Original independent source coverage is reused after a bounded rebase SME and contribution/integration check; no new native build, lock regeneration, multi-architecture or runtime test was performed. Current CI and follow-up consumer dependency/ownership validation remain separate.
+
+Optional, nonblocking follow-ups:
+- `renovate.json:92–102`: confirm the generated `requires.in` rule's repository-wide scope and intended vulnerability-alert behavior; no unsafe update is established here.
+- `files/host-python/requirements.in` and `files/build_templates/sonic_debian_extension.j2:357`: clarify Debian-versus-pip ownership of `systemd-python` and whether optional Kubernetes packages are intentionally outside this preparatory lock before switching the installer.
+- `scripts/host_python_requires.py:15–30`: consider explicit parsing errors/roots validation and a generated-input freshness check. Existing supported inputs are unchanged; this is not an approval condition.
+- `files/host-python/requires.in:4,6,13–14,17–18`: duplicate intersecting constraints are cosmetic only.
+
+Review report and evidence limits: https://github.com/yxieca/sonic-review-reports/pull/173
+
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 ## Revision freshness warning — 2026-12-18 UTC
 
 <!-- monitor173-stale-rebase-20261218-0930 -->
@@ -40,5 +70,7 @@ A few non-blocking questions/nits:
 
 Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/173
 ```
+
+</details>
 
 </details>
