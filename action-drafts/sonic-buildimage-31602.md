@@ -1,3 +1,27 @@
+## Draft: Request changes with comment
+
+**P2 — migrate the native Bazel VS Python runtime with the shared uploader.** At `d2955675a4da00b144783c4a362be90bed3a9da6`, `files/image_config/corefile_uploader/core_uploader.py:10–12` imports `azure.core.credentials`, `azure.core.exceptions` and `azure.storage.fileshare`. The native image still installs that script through `tools/bazel/image/vs/host/BUILD.bazel:241–243`; `defs.bzl:35–37` combines the static payload with the separate Python runtime selected by `sources.bzl:99`. However, `tools/bazel/image/vs/python/BUILD.bazel:114`, its generated requirements/lock and runtime input metadata still select legacy `azure-storage==0.36.0`, without the modern file-share SDK/azure-core. The exact infrastructure-pinned native APT package set supplies no alternate Azure SDK. The modern wheels in `tools/bazel/ci/vs_host_pypi.lock` serve the separate configured-host path, not this native runtime.
+
+The native image's uploader therefore lacks providers for its new unconditional imports and cannot reach its upload/retry logic. Please update the native runtime roots and regenerate the runtime requirements/lock/input metadata with the shared-script migration, or retain an explicitly compatible uploader payload for that image path. Include a focused import/payload regression check. This is newly discovered in the original migration contribution, not a defect introduced by the rebase. No boot, import or Azure upload test was run here.
+
+Optional grounded nit: `core_uploader.py:223–240` constructs `ShareClient` repeatedly without deterministic close/context-manager cleanup; consider managing its lifetime explicitly. This nit is not an approval condition. The existing target thread about `files/build/versions-public` placement is separate and is not duplicated as a required fix.
+
+Original independent source coverage is reused after bounded rebase and native-runtime/pinned-APT source cross-checks, with exact evidence limits in https://github.com/yxieca/sonic-review-reports/pull/181
+
+
+## Draft: Comment (no approval)
+
+**Could the native Bazel VS runtime be updated with the shared uploader?** At `d2955675a4da00b144783c4a362be90bed3a9da6`, `files/image_config/corefile_uploader/core_uploader.py:10–12` imports `azure.core.credentials`, `azure.core.exceptions` and `azure.storage.fileshare`. The native image still installs that script through `tools/bazel/image/vs/host/BUILD.bazel:241–243`; `defs.bzl:35–37` combines the static payload with the separate Python runtime selected by `sources.bzl:99`. However, `tools/bazel/image/vs/python/BUILD.bazel:114`, its generated requirements/lock and runtime input metadata still select legacy `azure-storage==0.36.0`, without the modern file-share SDK/azure-core. The exact infrastructure-pinned native APT package set supplies no alternate Azure SDK. The modern wheels in `tools/bazel/ci/vs_host_pypi.lock` serve the separate configured-host path, not this native runtime.
+
+The native image's uploader therefore lacks providers for its new unconditional imports and cannot reach its upload/retry logic. Could you update the native runtime roots and regenerate the runtime requirements/lock/input metadata with the shared-script migration, or retain an explicitly compatible uploader payload for that image path, and include a focused import/payload regression check? This is newly discovered in the original migration contribution, not a defect introduced by the rebase. No boot, import or Azure upload test was run here.
+
+Optional grounded nit: `core_uploader.py:223–240` constructs `ShareClient` repeatedly without deterministic close/context-manager cleanup; consider managing its lifetime explicitly. This nit is not an approval condition. The existing target thread about `files/build/versions-public` placement is separate and is not duplicated as a required fix.
+
+Original independent source coverage is reused after bounded rebase and native-runtime/pinned-APT source cross-checks, with exact evidence limits in https://github.com/yxieca/sonic-review-reports/pull/181
+
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 ## Revision freshness warning — 2026-12-18 UTC
 
 <!-- monitor181-stale-rebase-20261218-0930 -->
@@ -42,5 +66,7 @@ Three non-blocking notes:
 
 Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/181
 ```
+
+</details>
 
 </details>
