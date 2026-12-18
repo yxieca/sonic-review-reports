@@ -1,9 +1,36 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>sonic-mgmt29521 — stale review</title></head><body><h1>Review requires current-revision assessment</h1><p>Coverage Incomplete. Target actions inactive.</p><pre style="white-space:pre-wrap">## Current revision freshness warning — 2026-12-18 UTC
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>sonic-mgmt29521 — actions inactive</title></head><body><h1>Target action drafts inactive</h1><pre style="white-space:pre-wrap">## Current exception-test/rebase reconciliation — 2026-12-18 UTC
 
-&lt;!-- monitor149-freshness-20261218-1030 --&gt;
+&lt;!-- monitor149-rebase-20261218-1130 --&gt;
 Target: https://github.com/sonic-net/sonic-mgmt/pull/29521 · Report: https://github.com/yxieca/sonic-review-reports/pull/149
 
-**Needs Report Update / Coverage Incomplete. Target action drafts remain inactive.** HEAD changed from `f08fe115e259b82de4fbd531d5d6d38ed87a3ff2` to `5970176227ffbfafa68624b6e2171347895a1161` / BASE `41f26cdbbb1c4962b6461defcc9b170cd0ffe33f`. Previous source conclusions, N1/N2 and the existing [physical-DUT evidence request](https://github.com/sonic-net/sonic-mgmt/pull/29521#pullrequestreview-6316650446) are preserved historically, not presumed satisfied or automatically current. A new CodeQL unreachable-code annotation is a checker input, not a confirmed defect; earlier similar diagnostics were previously explained by `pytest.raises` control flow. New bot review and pipeline-start notices do not prove source acceptance, native evidence or green CI.
+HEAD `5970176227ffbfafa68624b6e2171347895a1161` · BASE `41f26cdbbb1c4962b6461defcc9b170cd0ffe33f` · previous reviewed HEAD `f08fe115e259b82de4fbd531d5d6d38ed87a3ff2`.
 
-The prior Questions decision remains recorded as **not submitted** because the active matching draft was absent and the evidence question already existed in target discussion. It is not replayed against this new revision. Full prior source coverage and exact receipt history are preserved; the current revision needs changed-scope reconciliation before any new action. No target comment/review/approval/merge, test, build or CI retry was performed.
-</pre><a href="https://github.com/yxieca/sonic-review-reports/pull/149">Report and preserved history</a></body></html>
+**Source assessment remains favorable; no introduced actionable defect identified in the changed exception test. Waiting Author Response remains the useful workflow.** Original qualified independent two-general/separate-SME static coverage is retained for unchanged source, supplemented by an independent bounded changed-scope SME and coordinator grounding. The existing external physical ordered-ECMP and cSONiC T1-LAG evidence request remains outstanding. This assessment does not establish hardware or current-CI readiness; action drafts remain inactive to avoid duplicating that request.
+
+### Current issue index
+
+| ID | Current disposition |
+|---|---|
+| N1 | Intentional nonblocking VS tradeoff, unchanged. VS skips fanout and BGP lifecycle; the helper docstring explains the behavior. No new required correction. |
+| N2 | Optional tests for caller wiring and stop/toggle/recovery failure, unchanged; the AST-isolated unit tests do not qualify real DUT integration. |
+| Exception-test correction | Source-corrected assertion form, not a previously proven propagation defect. New try/except/else retains failure propagation and stop/start/recovery assertions. |
+| External evidence | [Already requested](https://github.com/sonic-net/sonic-mgmt/pull/29521#pullrequestreview-6316650446); no passing physical ordered-ECMP run or claimed cSONiC tuple evidence was supplied. Author evidence or an explicit description correction is the next useful action. |
+
+### Exception path and checker reconciliation
+
+The production [`bgp_stopped_for_nhop_link_flap():330–367`](https://github.com/sonic-net/sonic-mgmt/blob/5970176227ffbfafa68624b6e2171347895a1161/tests/ipfwd/test_nhop_group.py#L330-L367) is byte-identical to the previous reviewed head. The unique new source correction is in [`unit_test_nhop_group_bgp_lifecycle.py:100–114`](https://github.com/sonic-net/sonic-mgmt/blob/5970176227ffbfafa68624b6e2171347895a1161/tests/ipfwd/unit_tests/unit_test_nhop_group_bgp_lifecycle.py#L100-L114): catch the expected RuntimeError, verify its exact message, fail in `else` if the exception is suppressed, then assert stop/start counts and final recovery ordering. The former `pytest.raises` form already consumed the expected exception correctly; the correction does not prove that earlier assertions were unreachable.
+
+The new CodeQL annotation points at the defensive `else` failure. That branch is unused on the current successful exception-propagation path but is needed to detect suppression regressions. It does not show that the later recovery assertions are unreachable and is not grounds to remove the guard. Resolved checker threads do not themselves prove fixes. No test or evaluator was executed by this cadence.
+
+The helper still looks up the fanout before entering `try`; stop/toggle/body are within it, and `finally` attempts start and convergence. A cleanup exception can replace the original body exception. Restoration occurs before flow-consistency assertions; the second loop no longer redundantly restarts BGP. Those behaviors already existed at the previous reviewed revision, rather than being new in this correction. Outer route cleanup does not guarantee ARP cleanup if route-removal validation itself fails.
+
+### Rebase/caller scope and limits
+
+Relevant service delegation and start/stop interfaces remain compatible in the supplied source. The raw SonicHost BGP method has a different signature; coordinator inspection of the actual [`MultiAsicSonicHost.check_bgp_session_state():661–683`](https://github.com/sonic-net/sonic-mgmt/blob/5970176227ffbfafa68624b6e2171347895a1161/tests/common/devices/multi_asic.py#L661-L683) confirms the neighbor-only wrapper signature used here. That missing wrapper was an explicit SME packet omission, not a demonstrated new defect. Upstream topology/fanout inventory and single-ASIC socket-selection changes are distinguished from this target&#x27;s unchanged production contribution; no incompatibility was established by this bounded check.
+
+The original qualified independent two-general plus separate-SME reports and their omissions remain retained. The new bounded SME has a complete supported final and39 paired packet-only read/list calls;29 sanitized result bodies were masked, with no prohibited calls or missing results. Its full final is retained via supported trajectory export; the chat history&#x27;s envelope cap is not claimed to be complete canonical raw evidence. Coordinator grounding separately inspected the complete exception test, context-manager/caller cleanup and effective wrapper. Other fanout/Ansible integration and physical runtime behavior remain unverified. No native test/build, dependency resolution, hardware/DUT action or CI retry was performed.
+
+The earlier Questions decision remains recorded as **not submitted** because the matching active draft was absent and the evidence request already existed. It is not replayed against this new head. The existing external Changes Requested review is not ours to dismiss; static source favorability does not satisfy its requested evidence. No target feedback or approval was submitted.
+
+[Named report page](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-29521.html) remains informational with action controls inactive. Earlier source findings and decision history below remain visible as historical material.
+</pre></body></html>
