@@ -1,18 +1,3 @@
-<!-- monitor156-reconcile-20261216-1030 -->
-### Current coverage and action status — 2026-12-16 UTC
-
-**Needs Report Update / Coverage Incomplete — target action drafts are inactive.** The original source findings and stable IDs are preserved below; this is a qualification of the earlier full-coverage claim, not a withdrawal of the retained source assessment.
-
-Saved original-role reports and manifests exist, but their collection receipts identify an internal transcript-store source rather than retained supported sanitized history. Live supported session-history and trajectory-export probes cannot resolve the cleaned original role sessions. The claimed retained complete sanitized trajectories are not available in the packet (the trajectory directory is empty or absent). Those saved collection assertions alone cannot establish complete original finals, ordered source-read results or independent full-scope qualification. Recover and qualify only same-original evidence; do not rerun completed roles or substitute a new panel.
-
-The original SME receipt additionally records failed completion and explicitly reports incomplete staged surrounding and submodule sources. Its available findings are retained as bounded static evidence, not a completed full-scope SME or FIPS compliance sign-off. The missing original evidence and source-scope qualification remain open.
-
-The named page now shows this coverage status without editable target feedback. Earlier findings, drafts, discussion and publication claims remain as clearly qualified history. No target feedback, approval, merge, CI retry, build or native test was performed by this reconciliation.
-
-## Inactive historical drafts — do not submit
-
-<details><summary>Historical text</summary>
-
 # Human-operated target drafts
 
 Target: https://github.com/sonic-net/sonic-fips/pull/106
@@ -54,5 +39,3 @@ Three questions before merge:
 
 Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/156
 ```
-
-</details>
