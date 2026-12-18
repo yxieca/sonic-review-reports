@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/31613
 - **Reviewed HEAD:** `a7c5dae9b639dbab083900ed806b600f3999a09d`
-- **Report PR:** REPORT_PR_URL
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/183
 - **Action page:** https://yxieca.github.io/sonic-review-reports/sonic-buildimage-31613.html
 
 ## Request changes (`#request_changes`)
@@ -19,7 +19,7 @@ Non-blocking notes:
 - Use `key=lambda item: (rank(item["filename"]), item["filename"])` in `sorted()` and match `manylinux` per dot-separated platform tag.
 - Land stacked prerequisite #31600 first and wait for `kvmtest-t2` to finish green.
 
-Static source review only (no local build executed). Full report: REPORT_PR_URL
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/183
 ```
 
 ## Comment without verdict (`#comment`)
@@ -30,5 +30,5 @@ Reviewed at `a7c5dae9b639dbab083900ed806b600f3999a09d` (commit 6 stacked on #316
 1. In `tools/bazel/ci/vs_host_pypi.py:34-46`, `rank()` should bound `abi3` wheels to `cp3X` (`X <= 13`) and `manylinux_X_Y` tags to Trixie's glibc (`<= 2.41`) per dot-separated platform token so incompatible `--universal` lock wheels cannot win over compatible wheels/sdists.
 2. In `tools/bazel/tests/vs_configured_host_cache_test.py`, removing the only `vs_host_pypi` test leaves the new `rank()`/`locked_archive()`/`archives()` logic untested offline; please add mocked-`open_https` unit tests.
 
-Static source review only (no local build executed). Full report: REPORT_PR_URL
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/183
 ```
