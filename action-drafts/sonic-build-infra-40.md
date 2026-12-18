@@ -1,3 +1,7 @@
+## Current coverage note — 2026-12-18 UTC
+
+The full required independent static source assessment is now qualified at `3de43dee008bd617206f304321c95cbe9d068ca9`. N1 is nonblocking; N2 is optional. No target feedback submitted. Generated-lock record-level, runtime and downstream integration limits remain; use the existing self-contained drafts below after freshness checks.
+
 # Action Drafts: sonic-net/sonic-build-infra#40
 
 - **Target PR:** https://github.com/sonic-net/sonic-build-infra/pull/40
