@@ -1,0 +1,31 @@
+<!-- report32-external-review-6299199013 -->
+## Current external review and author gate — 2026-12-11 UTC
+
+**Waiting Author Response.** Target HEAD remains `0b39ab2cb3b720cba3f128280ade05273e554ebc`. A current-head [external Changes Requested review](https://github.com/sonic-net/sonic-mgmt/pull/27014#pullrequestreview-6299199013) is effective. This is another reviewer’s verdict, not an assistant-submitted target action. No report decision or second target feedback is requested for concerns already in that discussion.
+
+The external review challenges the APPL_DB default-VRF skip and its vrfmgrd attribution, asks which image creates the CONFIG_DB default row and how it survives fixture setup, and requests real-platform test evidence. It also notes the unresolved issue placeholder and consistency of other VRF loops. Image/representation questions overlap the existing report gate; the APPL_DB behavior, fixture and CI-skip claims are retained as external assertions, not independently confirmed new findings. The earlier source-favorable assessment and stable IDs remain historical evidence; they do not clear this effective Changes Requested review. The next action is an author explanation or correction in that existing discussion; no duplicate target feedback is needed.
+
+Earlier source findings, stable IDs, full-review coverage and discussion/submission history remain preserved. No source recommendation is changed merely from an external verdict. Historical target drafts are inactive while this external gate is unresolved; source acceptance, CI and product/hardware qualification remain separate. No target feedback, merge, native test, build or CI retry was performed.
+
+## Historical drafts — inactive while external author gate remains
+
+# Human-operated target feedback drafts
+
+## Comment without approval
+
+Source review observations: The two assertions preserve named-VRF checks while accounting for the implicit default virtual router. No introduced blocker was found. The existing image/post-setup evidence request remains relevant; this does not certify every default-VRF assumption elsewhere in the suite.
+
+Completed three-general plus separate SME source review and coordinator grounding are reused at the same head. No new source panel/test or DUT/HW operation is performed by this publication.
+Reviewed HEAD: 0b39ab2cb3b720cba3f128280ade05273e554ebc
+Report: https://github.com/yxieca/sonic-review-reports/pull/32
+Check the current target head/replies before using this edited draft. Nothing is submitted automatically.
+
+## Approve with comment
+
+Source approval draft, subject to independent reader review and current gates: The two assertions preserve named-VRF checks while accounting for the implicit default virtual router. No introduced blocker was found. The existing image/post-setup evidence request remains relevant; this does not certify every default-VRF assumption elsewhere in the suite.
+
+Completed three-general plus separate SME source review and coordinator grounding are reused at the same head. No new source panel/test or DUT/HW operation is performed by this publication.
+Reviewed HEAD: 0b39ab2cb3b720cba3f128280ade05273e554ebc
+Report: https://github.com/yxieca/sonic-review-reports/pull/32
+Check the current target head/replies before using this edited draft. Nothing is submitted automatically.
+
