@@ -1,3 +1,12 @@
+## Revision freshness warning — 2026-12-18 UTC
+
+<!-- monitor183-stale-rebase-20261218-0930 -->
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31613 · Report: https://github.com/yxieca/sonic-review-reports/pull/183
+
+**Needs Report Update / Coverage Incomplete. Target action drafts are inactive.** The target changed from previously observed HEAD `a7c5dae9b639dbab083900ed806b600f3999a09d` to HEAD `752fae6b856faba07a7a5b14491be6d39355a109` / BASE `ece472e4d25947c7c0e084f7909d65ec0a6e60a7`. Earlier findings, conclusions and validation below apply only to their recorded revisions, not automatically to this new head. This freshness warning is not a new source assessment or an assertion that historical findings remain unfixed. Original coverage, independent review evidence, decisions and discussion history are preserved. No target feedback or CI retry has been performed by this monitor.
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 # Action Drafts: sonic-net/sonic-buildimage#31613
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/31613
@@ -32,3 +41,5 @@ Reviewed at `a7c5dae9b639dbab083900ed806b600f3999a09d` (commit 6 stacked on #316
 
 Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/183
 ```
+
+</details>
