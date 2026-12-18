@@ -1,3 +1,7 @@
+
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 ## Current rebase reconciliation — 2026-12-18 UTC
 
 <!-- monitor151-rebase-20261218-0930 -->
@@ -352,6 +356,8 @@ Reviewed at `abe958ad` (static source review only; no local cargo/dpkg/hardware 
 
 Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/151
 ```
+
+</details>
 
 </details>
 
