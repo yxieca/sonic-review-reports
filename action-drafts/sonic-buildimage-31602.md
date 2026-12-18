@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/31602
 - **Reviewed HEAD:** `b29dc56fc783be035577431975d3dc9c3b34c120`
-- **Report PR:** https://github.com/yxieca/sonic-review-reports/pulls
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/181
 
 ## Approve with comment (`#approve`)
 
@@ -16,7 +16,7 @@ Minor non-blocking notes (not blocking merge):
 2. Wrapping `ShareClient(...)` in a `with ShareClient(...) as share:` context manager in `files/image_config/corefile_uploader/core_uploader.py:225-240` would ensure deterministic session cleanup on success/retry.
 3. Land stacked prerequisite #31600 first (regenerating the lock if #31601 lands earlier) and wait for the 3 in-progress KVM Elastictest jobs (`kvmtest-t2`, `kvmtest-t0-sonic`, `kvmtest-multi-asic-t1`) to pass.
 
-Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pulls
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/181
 ```
 
 ## Comment without approval (`#comment`)
@@ -31,5 +31,5 @@ Three non-blocking notes:
 2. Consider wrapping `ShareClient(...)` in a `with` context manager in `files/image_config/corefile_uploader/core_uploader.py:225-240` for deterministic cleanup.
 3. Land stacked prerequisite #31600 first (regenerating the lock if #31601 lands earlier) and wait for the 3 in-progress KVM Elastictest jobs to finish green.
 
-Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pulls
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/181
 ```
