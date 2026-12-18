@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/sonic-swss-common/pull/1331
 - **Reviewed HEAD:** `423ca51ce450e8997150314954e7029382ab8abc`
-- **Report PR:** https://github.com/yxieca/sonic-review-reports/pulls
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/182
 
 ## Approve with comment (`#approve`)
 
@@ -15,7 +15,7 @@ Minor non-blocking notes:
 1. `Azure.sonic-swss-common (Test vstest)` failed on Bookworm VS tests untouched by this PR; a `/azp run` and `.azure-pipelines/` CODEOWNER approval are still needed before merge.
 2. `build-ubuntu-template.yml` is currently instantiated once in `azure-pipelines.yml`, so the fixed `BazelTrixie` job name and `sonic-swss-common-bazel-trixie-amd64` artifact name do not collide; if this template is ever matrixed across releases/arches, parameterizing both names will avoid collisions.
 
-Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pulls
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/182
 ```
 
 ## Comment without approval (`#comment`)
@@ -29,5 +29,5 @@ Non-blocking notes:
 1. Re-run `/azp run` to clear the unrelated Bookworm `Test vstest` failure and obtain `.azure-pipelines/` CODEOWNER approval before merge.
 2. If `build-ubuntu-template.yml` is ever instantiated more than once in `azure-pipelines.yml`, parameterizing `BazelTrixie` and `sonic-swss-common-bazel-trixie-amd64` will prevent name collisions.
 
-Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pulls
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/182
 ```
