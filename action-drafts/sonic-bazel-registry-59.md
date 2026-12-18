@@ -10,7 +10,7 @@ Non-blocking suggestions:
 - Add a defensive `fail()` check in `apt/payload.bzl`'s `_deb_payload_set_impl` if `ctx.attr.prepared[DebPayloadInfo].entries` ever has more than one entry.
 - Extend `prepare_deb_payload_test.py` to cover plain symlinks (`SYMTYPE`), sparse-file members, and the `.zst` decompression path.
 
-Static source review + incremental-diff reconstruction + SRI-hash recomputation only (no Bazel build or registry CI re-execution performed). Full report: https://github.com/yxieca/sonic-review-reports/pull/__REPORT_PR__
+Static source review + incremental-diff reconstruction + SRI-hash recomputation only (no Bazel build or registry CI re-execution performed). Full report: https://github.com/yxieca/sonic-review-reports/pull/59
 
 ## Draft: Comment (no approval)
 
@@ -18,4 +18,4 @@ Reviewed at `da6af5bb1cbc7489ad518b30c61c92130bc9953f`. The shared Debian payloa
 
 1. The ARM64 `Validate module` CI check is currently red due to what the logs show is a runner proxy connectivity failure during Debian APT setup, before Bazel started. Please re-run CI to confirm this is transient infra flakiness and not a regression.
 
-Static source review + incremental-diff reconstruction + SRI-hash recomputation only. Full report: https://github.com/yxieca/sonic-review-reports/pull/__REPORT_PR__
+Static source review + incremental-diff reconstruction + SRI-hash recomputation only. Full report: https://github.com/yxieca/sonic-review-reports/pull/59
