@@ -9,14 +9,14 @@ A few items worth addressing before or shortly after merge:
 
 Non-blocking: `scripts/host_python_requires.py:45`'s `roots` regex lacks `re.DOTALL` (fragile to reformatting); an unused `local para` in `buildinfo_base.sh`.
 
-Static source review only (no Debian chroot build or image build executed). This PR is stacked on `#31613` — merge order matters. Full report: https://github.com/yxieca/sonic-review-reports/pull/194
+Static source review only (no Debian chroot build or image build executed). This PR is stacked on `#31613` -- merge order matters. Full report: https://github.com/yxieca/sonic-review-reports/pull/194
 
 ## Draft: Comment (no approval)
 
-Reviewed at `34f2cc6189007ee4d635580968ca9ecc4e6a016a`. No blocking defects found in the H7 changes or the stacked `#31613` base — Debian/pip package ownership transition, FIPS `cryptography` handling, and cache-key coverage all look correct.
+Reviewed at `34f2cc6189007ee4d635580968ca9ecc4e6a016a`. No blocking defects found in the H7 changes or the stacked `#31613` base -- Debian/pip package ownership transition, FIPS `cryptography` handling, and cache-key coverage all look correct.
 
 Items worth a reply:
 1. Please confirm whether `python3-bcrypt` is still installed by Debian after dropping `python3-paramiko` (the lock shows `bcrypt` depending on `paramiko`, not `cryptography`).
-2. `renovate.json`'s new `files/host-python/**` disable rule's description is already contradicted by this PR's own `vs_host_pypi.py` change — worth clarifying or narrowing its scope.
+2. `renovate.json`'s new `files/host-python/**` disable rule's description is already contradicted by this PR's own `vs_host_pypi.py` change -- worth clarifying or narrowing its scope.
 
 Static source review only. Full report: https://github.com/yxieca/sonic-review-reports/pull/194
