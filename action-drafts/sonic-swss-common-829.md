@@ -1,23 +1,3 @@
-## Current coverage qualification — 2026-12-16 UTC
-
-<!-- monitor161-coverage-20261216-1230 -->
-Target: https://github.com/sonic-net/sonic-swss-common/pull/829 · Report: https://github.com/yxieca/sonic-review-reports/pull/161
-HEAD `1875539072fbed080bb0121849ddfa219e136234` · BASE `0cbceed343dc88237acff20bc1fd0855b06c1c3c`.
-
-**Needs Report Update / Coverage Incomplete — target action drafts inactive.** The retained source assessment, R1/N1/Q1, original role outputs, coordinator grounding, prior recommendation and discussion remain visible below as history. This qualification does not introduce or withdraw a technical finding and is not target feedback.
-
-The three original jobs were platform-restricted to read/list and all terminated successfully. Supported sanitized exports and paired call audits were retained against their exact original sessions. However, the current evidence does not establish a qualified full independent panel:
-
-- **Original general pass 1:** its supported export masks the final assistant text; both latest and exact-message supported history truncate the final itself. The original source-only reads are retained, but a complete supported final remains unavailable.
-- **Original general pass 2:** read both the panel execution manifest and task specification, beyond source/discussion. These contain coordinator/role metadata rather than independent source inputs, so its independent source-only qualification is not established.
-- **Original SME lens:** also read the panel execution manifest. Read/list-only enforcement and an in-packet pathname do not by themselves establish independence from coordinator or peer execution material.
-
-The retained R1/N1/Q1 technical assessment and historical recommendation are not withdrawn by this evidence qualification. The current actionable recommendation remains held until original-final retention, affected-role independence and final coverage-grounding reconciliation are resolved. No fresh panel, replacement, tests, builds, target feedback, target label changes or merge was performed. Original source/completion ownership and all discussion history are preserved. Tool-result masking alone is not the reason for this hold. The named page is now a status page without editable target actions; historical drafts must not be submitted.
-
-## Inactive historical drafts
-
-<details><summary>Historical text — do not submit</summary>
-
 # Action drafts — sonic-swss-common #829
 
 Target: https://github.com/sonic-net/sonic-swss-common/pull/829
@@ -56,5 +36,3 @@ Reviewed HEAD: `1875539072fbed080bb0121849ddfa219e136234` (base `0cbceed343dc882
 > Static source review only (no builds or archive downloads executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/161
 
 **Evidence limits:** Static source review only; no builds, archive downloads, or live merge dry-runs executed. Zero CI checks recorded at reviewed HEAD.
-
-</details>
