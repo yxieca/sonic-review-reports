@@ -1,0 +1,22 @@
+## Draft: Approve with comment
+
+Reviewed at `34f2cc6189007ee4d635580968ca9ecc4e6a016a` (H7 in the Python dependency-lock series, stacked on H8 `#31613`). Removing the 6 `python3-*` Debian packages that duplicated pip-owned lock entries (`cffi`, `paramiko`, `scp`, `requests`, `click`, `lxml`) while correctly retaining `python3-cryptography` for the system FIPS OpenSSL and armhf-only `lxml`/`cffi`/`nacl` is clean and well-reasoned. Static review found no blocking defects.
+
+A few items worth addressing before or shortly after merge:
+
+1. **Verify `python3-bcrypt` still installs after dropping `python3-paramiko`**: `requirements_lock.txt` shows `bcrypt` as a dependency of `paramiko` (not `cryptography`, as the commit message states). Please confirm in the built host image that another Debian package still pulls it in; if not, `provided.txt`/`renovate.json`'s `ignoreDeps` for `bcrypt` should be dropped since pip would then own it.
+2. **`renovate.json`'s new `files/host-python/**` disable rule has a stale description**: this PR's own commit `752fae6b` makes `vs_host_pypi.py` read the host lock, contradicting the rule's stated reason ("Bazel's VS image does not read the host Python lock yet"). Consider updating the description or narrowing the rule's scope to only the generated artifacts so hand-curated `requirements.in` pins keep getting normal Renovate updates.
+
+Non-blocking: `scripts/host_python_requires.py:45`'s `roots` regex lacks `re.DOTALL` (fragile to reformatting); an unused `local para` in `buildinfo_base.sh`.
+
+Static source review only (no Debian chroot build or image build executed). This PR is stacked on `#31613` -- merge order matters. Full report: https://github.com/yxieca/sonic-review-reports/pull/194
+
+## Draft: Comment (no approval)
+
+Reviewed at `34f2cc6189007ee4d635580968ca9ecc4e6a016a`. No blocking defects found in the H7 changes or the stacked `#31613` base -- Debian/pip package ownership transition, FIPS `cryptography` handling, and cache-key coverage all look correct.
+
+Items worth a reply:
+1. Please confirm whether `python3-bcrypt` is still installed by Debian after dropping `python3-paramiko` (the lock shows `bcrypt` depending on `paramiko`, not `cryptography`).
+2. `renovate.json`'s new `files/host-python/**` disable rule's description is already contradicted by this PR's own `vs_host_pypi.py` change -- worth clarifying or narrowing its scope.
+
+Static source review only. Full report: https://github.com/yxieca/sonic-review-reports/pull/194
