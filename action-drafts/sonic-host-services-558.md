@@ -9,7 +9,7 @@ Non-blocking suggestions:
 - Consider bounding decompressed tar-member reads in `registry_adapter.py:125-136` (defense-in-depth; archives are already provenance-verified).
 - Add `timeout-minutes` to the `unit` job for consistency with `plan`/`publish`.
 
-Static source review + local unit tests + live registry recipe cross-check only (no workflow execution or live publication run). Full report: https://github.com/yxieca/sonic-review-reports/pull/__REPORT_PR__
+Static source review + local unit tests + live registry recipe cross-check only (no workflow execution or live publication run). Full report: https://github.com/yxieca/sonic-review-reports/pull/193
 
 ## Draft: Comment (no approval)
 
@@ -17,4 +17,4 @@ Reviewed at `ba65376a58542266b3563ba92a3438ef0d4f8073`. The two-phase `plan` -> 
 
 1. In `.github/workflows/bazel-registry.yml:101-116`, if `secrets.GH_TOKEN` is not configured, the `publish` job will fail with exit 1 every 6 hours once a candidate is ready; checking for empty `GH_TOKEN` and exiting 0 with a notice avoids recurring failed scheduled runs.
 
-Static source review + local unit tests + live registry recipe cross-check only. Full report: https://github.com/yxieca/sonic-review-reports/pull/__REPORT_PR__
+Static source review + local unit tests + live registry recipe cross-check only. Full report: https://github.com/yxieca/sonic-review-reports/pull/193
