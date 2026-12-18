@@ -1,18 +1,3 @@
-<!-- monitor154-reconcile-20261216-0830 -->
-### Current coverage and action status — 2026-12-16 UTC
-
-**Needs Report Update / Coverage Incomplete — target action drafts are inactive.** The source findings and their stable IDs below are retained, not withdrawn or represented as a newly completed review. This correction qualifies the earlier claim that full uncapped role transcripts had been verified.
-
-Original independent-role manifests record two general passes and a separate SME pass through restricted read/list-only jobs, with saved reports. However, the supported session-history probe and sanitized trajectory export cannot currently resolve the original role sessions after cleanup. Saved local reports and collection assertions alone do not verify the complete original role finals and source-read provenance. Only same-original evidence recovery and qualification remain requested; this is not authorization for a replacement panel or rerunning completed work.
-
-No target REQUEST_CHANGES submission receipt exists in the inspected target conversation/reviews for this report. The former Target Changes Requested label described a recommendation rather than verified submitted feedback and has been removed. Source concerns remain separate from any formal review verdict. No target feedback, approval, merge, build, native test or CI retry was performed by this reconciliation.
-
-The named page now shows this status without an editable target draft. Historical report reasoning and drafts remain available below for audit, but must not be submitted as current qualified feedback.
-
-## Inactive historical drafts — do not submit
-
-<details><summary>Historical text</summary>
-
 # Human-operated target drafts
 
 Target: https://github.com/sonic-net/SONiC/pull/2510
@@ -57,5 +42,3 @@ A few questions on the design before it's finalized:
 
 Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/154
 ```
-
-</details>
