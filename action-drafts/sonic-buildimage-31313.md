@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/31313
 - **Reviewed HEAD:** `a052b7700b051ded97bc5f73d795f539856b3fc6`
-- **Report PR:** REPORT_PR_URL
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/184
 - **Action page:** https://yxieca.github.io/sonic-review-reports/sonic-buildimage-31313.html
 
 ## Approve with comment (`#approve`)
@@ -17,7 +17,7 @@ Minor non-blocking notes:
 2. Adjacent `tools/bazel/README.md:356` still omits `/$(USER)` from the documented default `SONIC_BAZEL_CACHE_SOURCE` (`rules/config:202`).
 3. Please resolve the failing `ms_conflict` check (likely a rebase against current `master`) and obtain CODEOWNER approval before merge.
 
-Static source review only (no local build executed). Full report: REPORT_PR_URL
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/184
 ```
 
 ## Comment without approval (`#comment`)
@@ -30,5 +30,5 @@ Three non-blocking notes:
 2. Adjacent `tools/bazel/README.md:356` omits `/$(USER)` from the documented default `SONIC_BAZEL_CACHE_SOURCE`.
 3. Resolve `ms_conflict` (likely rebase onto current `master`) and obtain CODEOWNER approval before merge.
 
-Static source review only (no local build executed). Full report: REPORT_PR_URL
+Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/184
 ```
