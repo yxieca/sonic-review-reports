@@ -1,21 +1,3 @@
-## Current coverage qualification — 2026-12-16 UTC
-
-<!-- monitor164-coverage-20261216-1530 -->
-Target: https://github.com/sonic-net/SONiC/pull/1901 · Report: https://github.com/yxieca/sonic-review-reports/pull/164
-HEAD `97b00d33d7ebe538ae8cfc66ac9b078878e7c375` · BASE `6056424cfd6e718136ab717c1f89d623d738825e`.
-
-**Needs Report Update / Coverage Incomplete — target action drafts inactive.** The original R1–R4/N1–N3, source assessment, coordinator grounding and discussion remain visible below as history. This qualification does not introduce or withdraw a technical finding and is not target feedback.
-
-Fresh supported sanitized exports of the three original sessions confirm only read/list source/discussion calls (44 distinct paired calls), with no coordinator/peer-manifest or review-task-specification reads. The separate SME has a complete supported visible final. Both original general finals, however, are replaced by diagnostic-redaction markers in the supported export; live supported history also truncates the final texts themselves. Thus the original assertion that all three complete uncapped finals were retained is not qualified through the supported evidence interfaces. Tool-result masking is separately disclosed and is not, by itself, the reason for this hold.
-
-The original source-call scope and SME evidence remain useful; a completed full-panel recommendation must wait for the two original general finals and final coverage-grounding/discussion reconciliation. No raw session stores were used to bypass that limit. Keep the existing technical findings and discussion links, but do not submit historical target drafts or treat the report as a newly qualified unanimous verdict. Existing human questions must be reconciled before any distinct new target feedback.
-
-Original source/completion ownership and disabled original jobs are preserved for missing-only recovery. No replacement panel, rerun of completed roles, new technical review or target action was started. The named page serves status only. No tests, builds, CI retries, target approval/comment/review/merge or target labels were performed.
-
-## Inactive historical drafts
-
-<details><summary>Historical text — do not submit</summary>
-
 # Action Drafts: sonic-net/SONiC#1901
 
 - **Target PR:** https://github.com/sonic-net/SONiC/pull/1901
@@ -63,5 +45,3 @@ Given `doc/bazel/bazel_migration_hld.md` is now merged with the real architectur
 
 Static source review only (no builds or test execution performed). Full report: https://github.com/yxieca/sonic-review-reports/pull/164
 ```
-
-</details>
