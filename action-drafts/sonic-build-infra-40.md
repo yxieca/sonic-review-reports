@@ -1,21 +1,3 @@
-## Current coverage qualification — 2026-12-16 UTC
-
-<!-- monitor163-coverage-20261216-1530 -->
-Target: https://github.com/sonic-net/sonic-build-infra/pull/40 · Report: https://github.com/yxieca/sonic-review-reports/pull/163
-HEAD `3de43dee008bd617206f304321c95cbe9d068ca9` · BASE `fb1a3bbe27ac9315522ec36f236583cf5bae37a5`.
-
-**Needs Report Update / Coverage Incomplete — target action drafts inactive.** The retained source-favorable assessment, N1/N2, original role outputs, coordinator grounding and discussion remain visible below as history. This does not introduce or withdraw a technical finding and is not target feedback.
-
-Fresh supported sanitized exports of the three original sessions confirm only read/list tool calls (85 distinct paired calls). General pass 1 and the separate SME have complete supported visible finals; general pass 2's supported final is replaced by a diagnostic-redaction marker and is not qualified as a complete retained final. Read/list tool-result masking is separately disclosed and is not, by itself, the reason for this hold.
-
-Original general pass 2 also read the panel execution manifest and review-task specification, which contain coordinator/peer execution material rather than exclusively source/discussion. An in-packet pathname does not establish source-only independence. Its claimed full-scope source evidence requires qualification: recorded calls read the patch/lock summary, MODULE and selected context, but do not establish full source coverage of all changed package requests/sources/lockfile. General pass 1 used selected package/lock ranges plus the patch/summary; the retained assessment must not claim every regenerated lockfile row was read. The separate SME read the complete requests file and source context, plus selected lockfile rows and the summary, not every generated row. Preserve this distinction rather than inventing exhaustive generated-file coverage.
-
-The actionable recommendation is held until the original second-general supported final, source-read scope/independence and final coverage-grounding reconciliation are resolved. Existing findings and qualified evidence remain. Original source/completion ownership is preserved; original disabled jobs are retained for missing-only recovery. No replacement panel, rerun of completed roles, new technical review or target action was started. Historical drafts are inactive and the named page now serves status only. No tests, builds, CI retries, target approval/comment/review/merge or target labels were performed.
-
-## Inactive historical drafts
-
-<details><summary>Historical text — do not submit</summary>
-
 # Action Drafts: sonic-net/sonic-build-infra#40
 
 - **Target PR:** https://github.com/sonic-net/sonic-build-infra/pull/40
@@ -49,5 +31,3 @@ Optional non-blocking follow-ups:
 
 Static source review only (no local Bazel builds or mirror downloads executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/163
 ```
-
-</details>
