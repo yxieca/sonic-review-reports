@@ -1,3 +1,31 @@
+## Draft: Comment (no approval)
+
+Static source review at `0f8968b4b456133e7b48ce8be7ff117f7d91e732` remains favorable for the host/configured-host Redis client lock update to8.2.0. The contribution remains patch-equivalent after rebase and the host lock matches the configured-host wheel digest. Original independent source coverage is reused after a bounded rebase SME and direct source/integration comparison; no new native build, Redis caller/server test, dependency resolution, multi-architecture/FIPS or runtime validation was performed.
+
+Nonblocking questions/readiness notes:
+- Preserve prerequisite #31600. If sibling #31602 changes the shared host lock first, reconcile the combined lock rather than assuming old lock/CI results apply. Current required CI remains separate from source acceptance.
+- Keep reproducible compatibility evidence for the `redis-dump-load` and `sonic-utilities` callers. Author-reported local tests were not independently rerun; external callers were not fully reviewed in this bounded rebase pass.
+- The separate Bazel VS Python plan (`tools/bazel/image/vs/python/BUILD.bazel:114`) remains at Redis3.5.3. This source update must not be described as upgrading every image path; the divergence is not a demonstrated failure of the configured-host installer.
+
+Report and evidence limits: https://github.com/yxieca/sonic-review-reports/pull/179
+
+
+## Draft: Approve with comment
+
+Source acceptance for the reviewed Redis client lock update only; not external caller/runtime or downstream release qualification.
+
+Static source review at `0f8968b4b456133e7b48ce8be7ff117f7d91e732` remains favorable for the host/configured-host Redis client lock update to8.2.0. The contribution remains patch-equivalent after rebase and the host lock matches the configured-host wheel digest. Original independent source coverage is reused after a bounded rebase SME and direct source/integration comparison; no new native build, Redis caller/server test, dependency resolution, multi-architecture/FIPS or runtime validation was performed.
+
+Nonblocking questions/readiness notes:
+- Preserve prerequisite #31600. If sibling #31602 changes the shared host lock first, reconcile the combined lock rather than assuming old lock/CI results apply. Current required CI remains separate from source acceptance.
+- Keep reproducible compatibility evidence for the `redis-dump-load` and `sonic-utilities` callers. Author-reported local tests were not independently rerun; external callers were not fully reviewed in this bounded rebase pass.
+- The separate Bazel VS Python plan (`tools/bazel/image/vs/python/BUILD.bazel:114`) remains at Redis3.5.3. This source update must not be described as upgrading every image path; the divergence is not a demonstrated failure of the configured-host installer.
+
+Report and evidence limits: https://github.com/yxieca/sonic-review-reports/pull/179
+
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 ## Revision freshness warning — 2026-12-18 UTC
 
 <!-- monitor179-stale-rebase-20261218-0930 -->
@@ -40,5 +68,7 @@ Two non-blocking notes before merge:
 
 Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/179
 ```
+
+</details>
 
 </details>
