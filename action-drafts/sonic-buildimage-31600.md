@@ -1,3 +1,35 @@
+## Draft: Comment (no approval)
+
+Static source review at `ddab3211cfb4196cc28825539e81f01a29623346` remains favorable for the host-lock consumer/retry contribution. Original independent source coverage was reused after a bounded rebase SME and direct source/integration comparison; no new native build, lock regeneration, multi-architecture/FIPS or runtime validation was run. Version-constraint enforcement is not archive-hash enforcement. Prerequisite #31598 and downstream ownership protections remain separate readiness gates; current CI is not certified by historical snapshots.
+
+Optional, nonblocking follow-ups:
+- `src/sonic-build-hooks/scripts/buildinfo_base.sh:429–468`: document that retry changes affect the shared hook and that isolated retries need available build backends; do not describe all Docker/slave paths as unchanged.
+- Hook `358–382`: document intentional locked constraints with Python version control disabled unless the hook is skipped.
+- `scripts/python_lock_pins.py:29–45`: make marker defaults independent of the executing interpreter and document the target micro-version assumption; current inputs are not shown to fail.
+- `scripts/prepare_debian_image_buildinfo.sh:28–35` and hook helper paths: consider temp-file-and-move output and quoting to preserve failure diagnostics.
+- Stubbed-pip installer tests do not establish resolver, backend or Debian-owned package compatibility; targeted regression evidence is useful before downstream activation.
+
+Report and evidence limits: https://github.com/yxieca/sonic-review-reports/pull/176
+
+
+## Draft: Approve with comment
+
+Source acceptance for the reviewed preparatory integration/retry scope only; not downstream release qualification.
+
+Static source review at `ddab3211cfb4196cc28825539e81f01a29623346` remains favorable for the host-lock consumer/retry contribution. Original independent source coverage was reused after a bounded rebase SME and direct source/integration comparison; no new native build, lock regeneration, multi-architecture/FIPS or runtime validation was run. Version-constraint enforcement is not archive-hash enforcement. Prerequisite #31598 and downstream ownership protections remain separate readiness gates; current CI is not certified by historical snapshots.
+
+Optional, nonblocking follow-ups:
+- `src/sonic-build-hooks/scripts/buildinfo_base.sh:429–468`: document that retry changes affect the shared hook and that isolated retries need available build backends; do not describe all Docker/slave paths as unchanged.
+- Hook `358–382`: document intentional locked constraints with Python version control disabled unless the hook is skipped.
+- `scripts/python_lock_pins.py:29–45`: make marker defaults independent of the executing interpreter and document the target micro-version assumption; current inputs are not shown to fail.
+- `scripts/prepare_debian_image_buildinfo.sh:28–35` and hook helper paths: consider temp-file-and-move output and quoting to preserve failure diagnostics.
+- Stubbed-pip installer tests do not establish resolver, backend or Debian-owned package compatibility; targeted regression evidence is useful before downstream activation.
+
+Report and evidence limits: https://github.com/yxieca/sonic-review-reports/pull/176
+
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 ## Revision freshness warning — 2026-12-18 UTC
 
 <!-- monitor176-stale-rebase-20261218-0930 -->
@@ -40,5 +72,7 @@ A few non-blocking questions/nits:
 
 Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/176
 ```
+
+</details>
 
 </details>
