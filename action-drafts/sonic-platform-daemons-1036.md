@@ -8,7 +8,7 @@ Optional non-blocking nits:
 - `.github/scripts/registry_adapter.py:71-76`: check `isinstance(name, str)` before `PurePosixPath(name)` in `safe_relative()` so non-string inputs raise `ValueError` rather than `TypeError`.
 
 Static source review only (no live registry publication or Bazel build executed).
-Full report: __REPORT_PR_URL__
+Full report: https://github.com/yxieca/sonic-review-reports/pull/200
 
 ## Draft: Comment without approval
 
@@ -20,4 +20,4 @@ Optional non-blocking nits:
 - `.github/scripts/registry_adapter.py:71-76`: move `isinstance(name, str)` before `PurePosixPath(name)` in `safe_relative()`.
 
 Static source review only.
-Full report: __REPORT_PR_URL__
+Full report: https://github.com/yxieca/sonic-review-reports/pull/200
