@@ -1,5 +1,23 @@
 ## Draft: Request changes with comments
 
+Reviewed at `015348bc9b4f03eafbb9774b19403cf8a90e4e7b`. One distinct concern remains for this feedback; the documentation mismatch and public-registry token question already have target discussions and are not repeated.
+
+- **Reject truncated archive downloads before hashing into `source.json` (R1)** — `.github/scripts/registry_common.py:94-123`, `.github/scripts/publish_registry.py:122`, `.github/scripts/registry_adapter.py:127`: `download_archive()` reads chunks until `b""` without validating an advertised `Content-Length` header or verifying complete gzip decompression (CRC32/ISIZE trailer), and its retry loop does not catch `http.client.HTTPException` / premature EOFs. For a new upstream commit (where `source` has no expected `integrity`), a truncated download can pass `tarfile.open(..., mode="r:gz")` and publish a mismatched SHA-256 into `source.json`, breaking Bazel consumers and blocking subsequent registry PRs until manually closed. Please validate `Content-Length` when present, verify full gzip stream completion before returning, retry premature EOFs / `http.client.HTTPException`, and add unit tests in `registry_test.py`.
+
+Static source review only; no tests, builds or live publication were run.
+Full report: https://github.com/yxieca/sonic-review-reports/pull/204
+
+## Draft: Comment as questions (no verdict)
+
+Reviewed at `015348bc9b4f03eafbb9774b19403cf8a90e4e7b`. **Truncated archive download handling (`.github/scripts/registry_common.py:94-123`, `.github/scripts/publish_registry.py:122`, `.github/scripts/registry_adapter.py:127`):** For new commits without a pre-known integrity, chunked reads may reach an early EOF without validating Content-Length or the complete gzip trailer; http.client.HTTPException is not in the retry loop. Could we validate advertised lengths and complete gzip decompression and retry premature EOFs before recording source.json integrity, with regression cases for truncated bodies and trailers? A partial archive can otherwise receive a digest that differs from the later complete archive fetched by Bazel.
+
+The documentation/config mismatch already has its own target discussion and is not repeated here. Static source review only; no tests, builds or live publication were run.
+Full report: https://github.com/yxieca/sonic-review-reports/pull/204
+
+<details><summary>Superseded original drafts — history only, do not submit</summary>
+
+## Draft: Request changes with comments
+
 Reviewed at `015348bc9b4f03eafbb9774b19403cf8a90e4e7b`. Overall the two-phase Bazel registry publication workflow (`.github/workflows/bazel-registry.yml`) and Python automation scripts are well-structured with strong privilege separation and provenance checks. Two blocking issues remain open before merge:
 
 **Blocking:**
@@ -25,3 +43,5 @@ Reviewed at `015348bc9b4f03eafbb9774b19403cf8a90e4e7b`. The workflow separation 
 
 Static source review only.
 Full report: https://github.com/yxieca/sonic-review-reports/pull/204
+
+</details>
