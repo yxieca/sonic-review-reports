@@ -13,7 +13,7 @@ Optional non-blocking nits:
 
 Note on CI: `sonic_python_wheels_test` (`Requires-Dist` mismatch for `sonic-py-common` and `sonic-config-engine`) and `sonic_py_common_full_test` failures appear unrelated to this PR.
 Static source review only.
-Full report: __REPORT_PR_URL__
+Full report: https://github.com/yxieca/sonic-review-reports/pull/201
 
 ## Draft: Comment as questions (no verdict)
 
@@ -22,4 +22,4 @@ Reviewed at `9c36644f8199c58eb94b8d01a78cd56b782a44c0`. The `gawk_toolchain`, `d
 - Switching `common_runtime_test` from `sh_test` to `py_test` without `legacy_create_init = False` injects empty `__init__.py` files into runfiles and breaks `//src/sonic-dhcp-utilities:installed_wheel_test` (as reproduced in `r4971162003`, outside PR CI). Could we add `legacy_create_init = False,` to `py_test(...)` in `runtime.bzl` and cover it in `tools/bazel/tests/swss_owner_workflow_test.py`?
 
 Static source review only.
-Full report: __REPORT_PR_URL__
+Full report: https://github.com/yxieca/sonic-review-reports/pull/201
