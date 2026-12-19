@@ -1,3 +1,7 @@
+# Historical drafts — inactive while existing target discussion awaits author response
+
+**Workflow: Waiting Author Response.** R1 is already raised in [the existing target discussion](https://github.com/sonic-net/sonic-dash-api/pull/80#discussion_r4939620351); an author response or correction is the next useful action. No duplicate target feedback or additional reviewer decision is needed for that concern. Optional N1–N4 remain nonblocking. Source recommendation and original split conclusions are unchanged. Earlier request-changes/question drafts below are historical and inactive while they duplicate that discussion.
+
 ## Draft: Request changes with comments
 
 Reviewed at `d4815d50bd8bdcbe8fbe825f0494c48d7eb38d64`. Overall the two-phase Bazel registry publication workflow (`.github/workflows/bazel-registry.yml`) and Python automation scripts are well-structured with strong privilege separation and provenance checks. One blocking issue remains open before merge:
