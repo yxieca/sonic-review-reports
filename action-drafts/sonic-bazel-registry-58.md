@@ -10,7 +10,7 @@ Reviewed at `5430348b1ac894bcfc4c957a972281b21bdc91d2`. The `sonic-sairedis` `0.
 - Consider updating the PR description to note the 8th test (`test_syncd_init_common`) and the `ci/runner_resources.py` change.
 
 Static source review + live CI log inspection.
-Full report: __REPORT_PR_URL__
+Full report: https://github.com/yxieca/sonic-review-reports/pull/205
 
 ## Draft: Comment as questions (no verdict)
 
@@ -19,4 +19,4 @@ Reviewed at `5430348b1ac894bcfc4c957a972281b21bdc91d2`. The `sonic-sairedis` `0.
 1. **`sonic-sairedis` CI job cap (`ci/runner_resources.py:122`):** In the HEAD CI run (`50414419026`), both `amd64` (`job/155570790450`) and `arm64` (`job/155570857425`) still hit `oom_kill: 1` compiling `syncd/FlexCounter.cpp` with `bazel_jobs: 2` on the 6 GiB runner. Should we drop `sonic-sairedis` to `jobs = 1` (like `sonic-swss` on `arm64`) and re-run `Registry CI`?
 
 Static source review + live CI log inspection.
-Full report: __REPORT_PR_URL__
+Full report: https://github.com/yxieca/sonic-review-reports/pull/205
