@@ -1,3 +1,58 @@
+## Current restart/readiness response reconciliation — 2026-12-18 UTC
+
+<!-- monitor151-rebase-20261218-1130 -->
+Target: https://github.com/sonic-net/sonic-buildimage/pull/30514 · Report: https://github.com/yxieca/sonic-review-reports/pull/151
+
+HEAD `c246646c6ea77ef6e241b2690aed68791d0840cd` · observed BASE `8b98c10c95d38ccf88222cb7d54717b18863d2a5` · previous assessed HEAD `6bd182a7d3f4efa58d9518297785b653a683525b`. The new commit retains actual parent `ece472e4d25947c7c0e084f7909d65ec0a6e60a7`; the upstream branch base advanced separately.
+
+**Credit the first-scan readiness correction. No new blocking source defect is established in this bounded response assessment. Needs Report Update / Coverage Incomplete remains controlling, and target action drafts stay inactive.** The independent original first-general/final-provenance and earlier bounded-final qualifications are unchanged; this narrow review does not replace them or claim whole-PR acceptance. Existing native/release/integration gates remain separate.
+
+### Current issue index
+
+| ID | Current disposition |
+|---|---|
+| R1 | Previously credited BMC silent-socket/deadline correction retained. This is separate from local Redis and does not establish a deadline for all database calls. |
+| N1 / N2 / N3 | Previously credited publication-documentation, normal-timeout process-group cleanup and temporary HDEL-connection lifetime corrections retained. |
+| N4 | Optional parsed-array-slot accounting correction retained; not a precise RSS bound. |
+| Q1 | Resolver-worker lifetime caveat retained: caller timeout does not cancel DNS/NSS. |
+| Q2 | Prior empty-platform correction retained. No reintroduction established in this two-file delta. |
+| Q3 | **Source-fixed:** surviving readiness is no longer deleted before the first scan after an unclean restart. Existing [review concern](https://github.com/sonic-net/sonic-buildimage/pull/30514#discussion_r4981475777) and [author correction](https://github.com/sonic-net/sonic-buildimage/pull/30514#discussion_r4982378740) remain the discussion; no duplicate feedback needed. |
+| Q4 | Nonblocking inherited timeout/recovery limitation and comparative-runtime question. Local synchronous Redis calls can stall the shared executor; dependency-internal retries mean socket closure does not necessarily surface promptly to the daemon's exit/restart logic. [Existing author response](https://github.com/sonic-net/sonic-buildimage/pull/30514#discussion_r4982378999) and [external reviewer acceptance](https://github.com/sonic-net/sonic-buildimage/pull/30514#discussion_r4989098470) retained: the reviewer explicitly accepts a timeout-interface follow-up as sufficient for this PR. This is a nonblocking external deferral, not an implemented timeout fix, proof of prompt exit on every API path, or clearance of this report's independent evidence holds. |
+| Q5 | Nonblocking inherited publication-recovery limitation. Failed HSET plus an immediately failing fresh-connection probe can leave in-memory state ahead of persistent state; repairing data later does not itself force same-state republication. Already part of the [restart discussion](https://github.com/sonic-net/sonic-buildimage/pull/30514#discussion_r4981475777), not a newly introduced regression. |
+
+### Q3 — correction credited, with exact restart scope
+
+[`sysmonitor.rs:300–328`](https://github.com/sonic-net/sonic-buildimage/blob/c246646c6ea77ef6e241b2690aed68791d0840cd/src/sonic-system-health-rs/crates/system-health/src/sysmonitor.rs#L300-L328) now scans before removing an earlier process's readiness key. Surviving UP remains throughout a healthy first scan; an observed DOWN removes it after the scan unless a connection error was recorded. Do not retain the old delete-before-scan claim as unfixed. Keeping UP while the scan is incomplete is a deliberate freshness tradeoff, not proof of present health.
+
+Clean shutdown still removes readiness, as the Python baseline does; loss of Redis data likewise leaves no readiness to preserve. The CLI reports no data without service rows and otherwise treats a status other than UP as not ready. These are distinct from the corrected unclean-restart case. The new startup tests cover retained UP during a healthy scan, down-scan removal and retention after a recorded Redis error; their source was inspected, but neither the author's reported failure/pass comparison nor tests were executed here. The linked HLD update was reported by the author and was not independently reviewed in this bounded check.
+
+### Q4 — distinguish blocking local calls, internal retries and BMC deadlines
+
+Current [`healthd/main.rs:107–111,127–168`](https://github.com/sonic-net/sonic-buildimage/blob/c246646c6ea77ef6e241b2690aed68791d0840cd/src/sonic-system-health-rs/crates/healthd/src/main.rs#L107-L168) runs checker, sysmonitor and signal handling on the same current-thread runtime. [`db.rs:96–179`](https://github.com/sonic-net/sonic-buildimage/blob/c246646c6ea77ef6e241b2690aed68791d0840cd/src/sonic-system-health-rs/crates/system-health/src/db.rs#L96-L179) invokes synchronous swss wrappers there. A stalled native call is not preempted by a neighboring async select/timer; `Restart=always` is a restart policy, not a hang watchdog. No bounded SIGTERM/cleanup/exit guarantee follows from it.
+
+The exact pinned [swss-common `dbinterface.cpp:172–239,325–359`](https://github.com/sonic-net/sonic-swss-common/blob/7f13f3ffc929e1937859060e4c4c4b82b93c3084/common/dbinterface.cpp#L172-L359) matters: zero-timeout local connections are used, and `blockable()` catches RedisError and internally reconnects/retries even when its `blocking` argument is false. That argument is not a wall-clock deadline or a universal no-reconnect flag. Consequently, the blanket statement that all local reads never reconnect—or that closing a Redis socket necessarily promptly reaches the daemon's error-and-exit path—is too broad. Other direct-write/connector paths have different propagation; no claim that every API retries is made.
+
+Python also uses unbounded local calls, and its sysmonitor uses a separate ordinary thread. Coordinator inspection of the baseline task base confirms it is not configured as a daemon thread; a join timeout does not kill it. The rewrite adds shared-executor coupling rather than introducing the underlying lack of local read deadlines. Exact comparative responsiveness and the benefit/cost of a timeout-interface follow-up need current-head stalled-call/SIGTERM evidence. No native Redis outage or signal timing was measured here. Existing corrected BMC worker/deadline behavior remains separate and credited.
+
+### Q5 — immediate retry classification is not eventual recovery
+
+[`publish_system_status():371–390`](https://github.com/sonic-net/sonic-buildimage/blob/c246646c6ea77ef6e241b2690aed68791d0840cd/src/sonic-system-health-rs/crates/system-health/src/sysmonitor.rs#L371-L390) assigns in-memory state before HSET and suppresses equal-state publication. The Python baseline likewise updates its state before attempting persistent publication. The fresh-connection probe in `db.rs:38–64` classifies an immediately repeated failure as data rather than a lost connection. A wrong-type key can later be repaired without another state transition; the current code does not thereby republish. This qualifies the author's immediate-repeat rationale, but is inherited rather than a new blocker in this correction. A future robustness change could commit state only after successful publication or preserve a retry-pending state; no unsolicited target change is requested here.
+
+### Q4 discussion outcome — 2026-12-19 UTC
+
+<!-- monitor151-q4-discussion-4989098470 -->
+At unchanged reviewed HEAD `c246646c6ea77ef6e241b2690aed68791d0840cd`, the [external reviewer explicitly accepted a follow-up issue](https://github.com/sonic-net/sonic-buildimage/pull/30514#discussion_r4989098470) for local Redis read timeouts in the swss-common C API. Credit that acceptance; do not describe the original timeout question as still awaiting this reviewer's answer or require duplicate feedback. No follow-up issue URL was supplied in that reply, so issue creation or completion is not asserted.
+
+This records a discussion outcome, not a source correction or a new approval: the accompanying formal review is COMMENTED. Q4 remains a nonblocking inherited limitation, and the previously grounded dependency-internal retry/shared-executor qualifications remain intact. Socket closure alone is not newly established to guarantee prompt daemon exit on every native API path. Q3's credited readiness fix and all other stable issue dispositions are unchanged. Original first-general/final-provenance and earlier bounded-final qualifications still control Needs Report Update / Coverage Incomplete; target action drafts remain inactive. No target feedback, native test, CI retry, merge or new/replacement source panel was performed.
+
+### Contribution, coverage and remaining gates
+
+The direct previous/current source delta changes only `sysmonitor.rs` and its test file. Production BMC and the previously credited corrections are unchanged by this delta; the observed upstream BASE advance is not silently described as a full new-base review. Existing author replies are reconciled in their original threads, not inferred accepted from resolution state or repeated as new target comments.
+
+A separate independent hard read/list-only bounded SME reviewed current/prior affected source, callers/tests, Python baseline, exact pinned swss Redis implementation and CLI consumer. Its complete supported final and32 paired packet-only calls are retained;28 sanitized result bodies were masked, with no prohibited calls or missing results. Complete final text is retained through the supported trajectory export despite the history envelope's cap. Coordinator grounding independently checked first-scan/error ordering, transition/HSET semantics, concrete dependency retry behavior and baseline thread construction. This does not repair missing original role evidence or certify every native timeout path.
+
+Original source/coverage history is preserved below. Vendor-period/release scope, multi-ASIC and real switch-host/BMC evidence, integration order, current required CI and original full-review evidence holds remain distinct. No target comment/review/approval/merge, native test/build, package install, CI dispatch or retry was performed. [Named informational page](https://yxieca.github.io/sonic-review-reports/sonic-buildimage-30514.html) remains without active submission drafts.
+
 
 
 <details><summary>Historical inactive drafts — do not submit</summary>
