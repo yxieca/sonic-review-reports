@@ -8,7 +8,11 @@ Optional non-blocking nits:
 - `modules/sonic-build-infra/0.0.47-.../PATCHES.md:3`: "Their changed lines are unchanged" is slightly imprecise since patch 0001 updates the version string (0002-0005 are unchanged).
 - `modules/sonic-build-infra/0.0.47-.../presubmit.json:115-116`: if sonic-build-infra#42 added a dedicated `requires_file` test target, consider listing it explicitly.
 
-Static source review only (no local Bazel build/test executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/TBD
+Static source review only (no local Bazel build/test executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/213
+
+Reviewed target: https://github.com/sonic-net/sonic-bazel-registry/pull/73 at `47c3c5a6d857f4416929c57fa371f1fde1b98343`.
+Review report: https://github.com/yxieca/sonic-review-reports/pull/213
+
 
 ## Draft: Comment (no approval)
 
@@ -20,4 +24,8 @@ Minor non-blocking suggestions:
 
 Note the aggregate CI failure (`rules_distroless` ARM64) is a pre-existing runner proxy issue unrelated to this diff, also failing on `main`; a green rerun after #72 lands would be good before merge.
 
-Static source review only. Full report: https://github.com/yxieca/sonic-review-reports/pull/TBD
+Static source review only. Full report: https://github.com/yxieca/sonic-review-reports/pull/213
+
+Reviewed target: https://github.com/sonic-net/sonic-bazel-registry/pull/73 at `47c3c5a6d857f4416929c57fa371f1fde1b98343`.
+Review report: https://github.com/yxieca/sonic-review-reports/pull/213
+
