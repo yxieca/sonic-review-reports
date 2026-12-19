@@ -12,7 +12,7 @@ Reviewed at `d4815d50bd8bdcbe8fbe825f0494c48d7eb38d64`. Overall the two-phase Ba
 - `.github/workflows/bazel-registry.yml:26-33`: consider adding `timeout-minutes` to the `unit` job.
 
 Static source review only (no live registry publication or Bazel build executed).
-Full report: TBD
+Full report: https://github.com/yxieca/sonic-review-reports/pull/202
 
 ## Draft: Comment as questions (no verdict)
 
@@ -22,4 +22,4 @@ Reviewed at `d4815d50bd8bdcbe8fbe825f0494c48d7eb38d64`. The workflow separation 
 2. **Legacy repository provenance (`.github/scripts/registry-modules.json:11`):** Can you confirm `"legacy_repository": "securely1g/sonic-dash-api"` matches the prior reviewed registry recipe?
 
 Static source review only.
-Full report: TBD
+Full report: https://github.com/yxieca/sonic-review-reports/pull/202
