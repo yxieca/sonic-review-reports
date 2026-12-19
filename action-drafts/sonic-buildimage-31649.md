@@ -1,3 +1,7 @@
+# Historical drafts — inactive while existing target discussion awaits author response
+
+**Workflow: Waiting Author Response.** R1 is already raised in [the existing target discussion](https://github.com/sonic-net/sonic-buildimage/pull/31649#discussion_r4971162003); an author response or correction is the next useful action. No duplicate target feedback or additional reviewer decision is needed for that concern. Optional N1–N2 remain nonblocking. Source recommendation and original split conclusions are unchanged. Earlier request-changes/question drafts below are historical and inactive while they duplicate that discussion.
+
 ## Draft: Request changes with comments
 
 Reviewed at `9c36644f8199c58eb94b8d01a78cd56b782a44c0`. The root `MODULE.bazel` `gawk_toolchain` registration, `tools/bazel/dpkg/BUILD.bazel` `dpkg_patterns` update, and `src/systemd-sonic-generator/BUILD.bazel` `ssg_test` update all cleanly match `@sonic_build_infra//tools/build_tools` targets. However, one blocking regression remains in `tools/bazel/tests/runtime.bzl`:
