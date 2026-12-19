@@ -8,7 +8,7 @@ Optional non-blocking nits:
 - Consider adding a small unit test for `pinned()`, `duplicate_pins()`, and `HASH` stripping.
 
 Static source review only (no live `uv pip compile` executed locally).
-Full report: TBD
+Full report: https://github.com/yxieca/sonic-review-reports/pull/203
 
 ## Draft: Comment without approval
 
@@ -20,4 +20,4 @@ Optional non-blocking nits:
 - Consider adding unit tests for `pinned()`, `duplicate_pins()`, and `HASH`.
 
 Static source review only.
-Full report: TBD
+Full report: https://github.com/yxieca/sonic-review-reports/pull/203
