@@ -10,7 +10,7 @@ Optional non-blocking nits:
 - Optional future follow-up: add a small unit test covering WR timer arm/disarm/expiry (similar to `lacp_port_removal_test.c`).
 
 Static source review and incremental diff inspection only (no local Bazel build or switch warm-reboot runtime tests executed).
-Full report: REPORT_PR_URL_PLACEHOLDER
+Full report: https://github.com/yxieca/sonic-review-reports/pull/199
 
 ## Draft: Comment (no approval)
 
@@ -21,4 +21,4 @@ Optional non-blocking notes:
 - `patches/0022-...patch:72-86`: if `teamd_loop_callback_timer_set()` fails transiently, `lacp_update_carrier()` returns early and retries on the next cycle (acceptable to preserve byte-identical parity with `sonic-buildimage#30910`).
 
 Static source review and incremental diff inspection only.
-Full report: REPORT_PR_URL_PLACEHOLDER
+Full report: https://github.com/yxieca/sonic-review-reports/pull/199
