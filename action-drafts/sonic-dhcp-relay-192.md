@@ -13,7 +13,7 @@ Reviewed at `015348bc9b4f03eafbb9774b19403cf8a90e4e7b`. Overall the two-phase Ba
 - `.github/scripts/publish_registry.py:150`, `.github/workflows/bazel-registry.yml:26-33`: consider avoiding ephemeral temp paths in `planner_command` and adding `timeout-minutes` on `unit`.
 
 Static source review only (no live registry publication or Bazel build executed).
-Full report: __REPORT_PR_URL__
+Full report: https://github.com/yxieca/sonic-review-reports/pull/204
 
 ## Draft: Comment as questions (no verdict)
 
@@ -24,4 +24,4 @@ Reviewed at `015348bc9b4f03eafbb9774b19403cf8a90e4e7b`. The workflow separation 
 3. **Cross-repo `github.token` in `plan` (`.github/workflows/bazel-registry.yml:59`):** Have we verified `gh pr list --repo sonic-net/sonic-bazel-registry` succeeds in Actions with repo-scoped `github.token`?
 
 Static source review only.
-Full report: __REPORT_PR_URL__
+Full report: https://github.com/yxieca/sonic-review-reports/pull/204
