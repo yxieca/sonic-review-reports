@@ -1,3 +1,7 @@
+# Historical drafts — inactive while existing target discussion awaits author response
+
+**Workflow: Waiting Author Response.** R1 is already raised in [the existing target discussion](https://github.com/sonic-net/sonic-snmpagent/pull/419#discussion_r4940713443); an author response or correction is the next useful action. No duplicate target feedback or additional reviewer decision is needed for that concern. Optional N1–N3 remain nonblocking. Source recommendation and original split conclusions are unchanged. Earlier request-changes/question drafts below are historical and inactive while they duplicate that discussion.
+
 ## Draft: Request changes with comments
 
 Reviewed at `f2545aaa87c704991d39db106ea7dd7b1b921c33`. The two-phase workflow privilege separation, pinned action SHAs, provenance verification, and unit test suite look solid. One blocking documentation/config mismatch remains unresolved at HEAD:
