@@ -1,3 +1,7 @@
+# Historical drafts — inactive while existing CI discussion awaits author correction
+
+**Workflow: Waiting Author Response.** The outstanding CI failure is already raised in [the target conversation](https://github.com/sonic-net/sonic-bazel-registry/pull/58#issuecomment-7789057712). Exact-head job logs confirm that the attempted two-job cap still OOMs on both architectures. Author correction and successful validation are next; another reviewer decision solely to restate that failure is not required. Original request-changes findings and separate source-favorable SME conclusion remain visible. Duplicate target drafts are retained only as inactive history.
+
 ## Draft: Request changes with comments
 
 Reviewed at `5430348b1ac894bcfc4c957a972281b21bdc91d2`. The `sonic-sairedis` `0.0.6-44c165da8dc4e29ccc0da4c055f17fdb02a1b48b` module registration (`metadata.json`, `MODULE.bazel`, `source.json`, `presubmit.json`, `patches/0001-module-version.patch`, `README.md`) is clean and internally consistent, and `@sonic-sairedis//unittest:test_syncd_init_common` is now present in `presubmit.json:75`. One blocking issue remains open before merge:
