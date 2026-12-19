@@ -1,0 +1,26 @@
+# Historical drafts — inactive while existing CI discussion awaits author correction
+
+**Workflow: Waiting Author Response.** The outstanding CI failure is already raised in [the target conversation](https://github.com/sonic-net/sonic-bazel-registry/pull/58#issuecomment-7789057712). Exact-head job logs confirm that the attempted two-job cap still OOMs on both architectures. Author correction and successful validation are next; another reviewer decision solely to restate that failure is not required. Original request-changes findings and separate source-favorable SME conclusion remain visible. Duplicate target drafts are retained only as inactive history.
+
+## Draft: Request changes with comments
+
+Reviewed at `5430348b1ac894bcfc4c957a972281b21bdc91d2`. The `sonic-sairedis` `0.0.6-44c165da8dc4e29ccc0da4c055f17fdb02a1b48b` module registration (`metadata.json`, `MODULE.bazel`, `source.json`, `presubmit.json`, `patches/0001-module-version.patch`, `README.md`) is clean and internally consistent, and `@sonic-sairedis//unittest:test_syncd_init_common` is now present in `presubmit.json:75`. One blocking issue remains open before merge:
+
+**Blocking:**
+- **`ci/runner_resources.py:122` `"sonic-sairedis": 2` still OOM-kills `cc1plus` on both `amd64` and `arm64` (R1)** — `ci/runner_resources.py:122`, `ci/tests/test_runner_resources.py:100`, `ci/README.md:933-935`: live CI logs for HEAD `5430348b` (run `50414419026`) confirm that with `bazel_jobs: 2` on the 6 GiB (`6442450944` B) cgroup runner, both `sonic-sairedis 0.0.6 (amd64) / Validate module` (`job/155570790450`, `peak_bytes: 6447673344`, `oom_kill: 1`) and `sonic-sairedis 0.0.6 (arm64) / Validate module` (`job/155570857425`, `peak_bytes: 6451785728`, `oom_kill: 1`) fail with `g++-14: fatal error: Killed signal terminated program cc1plus` compiling `syncd/FlexCounter.cpp`. Please lower the `sonic-sairedis` cap to `1` on both architectures (updating `ci/tests/test_runner_resources.py:100` and `ci/README.md:933-935` to match) and verify `Registry CI` passes cleanly with `oom_kill: 0`.
+
+**Optional non-blocking nits:**
+- `rules_distroless 0.9.4.sonic.27 (arm64) / Validate module` (`job/155560699582`) also failed in `Prepare a Debian ARM kernel for the Linux AIO test` (exit 100); unrelated to this PR, but re-running after fixing R1 is needed for aggregate `Registry CI` to go green.
+- Consider updating the PR description to note the 8th test (`test_syncd_init_common`) and the `ci/runner_resources.py` change.
+
+Static source review + live CI log inspection.
+Full report: https://github.com/yxieca/sonic-review-reports/pull/205
+
+## Draft: Comment as questions (no verdict)
+
+Reviewed at `5430348b1ac894bcfc4c957a972281b21bdc91d2`. The `sonic-sairedis` `0.0.6` registration files look clean and consistent. One question before approval:
+
+1. **`sonic-sairedis` CI job cap (`ci/runner_resources.py:122`):** In the HEAD CI run (`50414419026`), both `amd64` (`job/155570790450`) and `arm64` (`job/155570857425`) still hit `oom_kill: 1` compiling `syncd/FlexCounter.cpp` with `bazel_jobs: 2` on the 6 GiB runner. Should we drop `sonic-sairedis` to `jobs = 1` (like `sonic-swss` on `arm64`) and re-run `Registry CI`?
+
+Static source review + live CI log inspection.
+Full report: https://github.com/yxieca/sonic-review-reports/pull/205
