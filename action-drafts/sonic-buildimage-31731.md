@@ -1,6 +1,6 @@
 # Action Draft — `sonic-net/sonic-buildimage#31731`
 
-Target: https://github.com/sonic-net/sonic-buildimage/pull/31731 · Reviewed HEAD: `682064ff49b666b8b142e147585d9e54a294e1b5` · Report: https://github.com/yxieca/sonic-review-reports/pull/TBD
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31731 · Reviewed HEAD: `682064ff49b666b8b142e147585d9e54a294e1b5` · Report: https://github.com/yxieca/sonic-review-reports/pull/211
 
 Static source review only; no tests, builds, or live publication were run. This draft reflects coverage up to the reviewed HEAD above; if the PR has since changed, re-check before using it.
 
@@ -16,7 +16,7 @@ Reviewed at `682064ff49b666b8b142e147585d9e54a294e1b5`. The dependency-resolutio
 - `dockers/docker-sonic-mgmt/Dockerfile.j2:95-97,104-105`: the PR's verification list covers `snappi.api(...)` and `sonic_grpc.gnoi` import/round-trip, but not an explicit runtime smoke test for `pygnmi==0.8.15` (patches `0004`/`0005`) or `opentelemetry-exporter-otlp==1.41.0` under `protobuf 6.33.6`. Recording a quick import/parse check would close that gap.
 - `dockers/docker-sonic-mgmt/Dockerfile.j2:31,171-178`: `dash_api` stubs are generated with Ubuntu 24.04's system `protoc` while the venv runtime moves to `protobuf 6.33.x` — worth tracking for a future `protobuf` 7.x bump.
 
-Full report: https://github.com/yxieca/sonic-review-reports/pull/TBD
+Full report: https://github.com/yxieca/sonic-review-reports/pull/211
 ```
 
 ## Option B — Comment as questions (no verdict)
@@ -27,5 +27,5 @@ Reviewed at `682064ff49b666b8b142e147585d9e54a294e1b5`. The protobuf/snappi/grpc
 1. **`grpcio-tools` removal and `sonic-mgmt`'s `tests/build-gnmi-stubs.sh` (`dockers/docker-sonic-mgmt/Dockerfile.j2:104`):** moving to `snappi 1.73.0` drops the transitive `grpcio-tools` dependency. `sonic-mgmt/tests/build-gnmi-stubs.sh` runs `python -m grpc_tools.protoc` when SAI validation is enabled (default off). Should `grpcio-tools` be added back explicitly, or should `build-gnmi-stubs.sh` self-provision it, to avoid breaking SAI-validation-enabled test runs?
 
 Static source review only; no tests, builds, or live publication were run.
-Full report: https://github.com/yxieca/sonic-review-reports/pull/TBD
+Full report: https://github.com/yxieca/sonic-review-reports/pull/211
 ```
