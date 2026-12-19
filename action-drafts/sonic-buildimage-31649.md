@@ -1,3 +1,25 @@
+## Draft: Comment (no approval)
+
+Source review of sonic-net/sonic-buildimage#31649 at `92b73710af9df6d1541cae1dd78e00467a9ebee4`: the correction in `tools/bazel/tests/runtime.bzl:21` sets `legacy_create_init = False` on the outer `common_runtime_test` Python rule, addressing the previously reported synthetic-`__init__.py` runfiles regression. `tools/bazel/tests/swss_owner_workflow_test.py:138–158` captures the real macro's rule arguments and now asserts this value is exactly `False`. The wheel payload equality check is unchanged. No remaining blocking source finding was identified in the two-line correction; unchanged original scope retains its prior independent review coverage.
+
+Static review only: the macro argument test and DHCP wheel probe were inspected, not run; prior passing reproduction runs are external reviewer evidence, not fresh current-head validation. Required CI completion and maintainer review remain separate readiness gates. This comment does not request another copy of the already-raised R1 feedback.
+
+Reviewed target: https://github.com/sonic-net/sonic-buildimage/pull/31649
+Review report and retained finding history: https://github.com/yxieca/sonic-review-reports/pull/201
+
+
+## Draft: Approve with comment
+
+Source review of sonic-net/sonic-buildimage#31649 at `92b73710af9df6d1541cae1dd78e00467a9ebee4`: the correction in `tools/bazel/tests/runtime.bzl:21` sets `legacy_create_init = False` on the outer `common_runtime_test` Python rule, addressing the previously reported synthetic-`__init__.py` runfiles regression. `tools/bazel/tests/swss_owner_workflow_test.py:138–158` captures the real macro's rule arguments and now asserts this value is exactly `False`. The wheel payload equality check is unchanged. No remaining blocking source finding was identified in the two-line correction; unchanged original scope retains its prior independent review coverage.
+
+Static review only: the macro argument test and DHCP wheel probe were inspected, not run; prior passing reproduction runs are external reviewer evidence, not fresh current-head validation. Required CI completion and maintainer review remain separate readiness gates. This comment does not request another copy of the already-raised R1 feedback.
+
+Reviewed target: https://github.com/sonic-net/sonic-buildimage/pull/31649
+Review report and retained finding history: https://github.com/yxieca/sonic-review-reports/pull/201
+
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 # Historical drafts — inactive while existing target discussion awaits author response
 
 **Workflow: Waiting Author Response.** R1 is already raised in [the existing target discussion](https://github.com/sonic-net/sonic-buildimage/pull/31649#discussion_r4971162003); an author response or correction is the next useful action. No duplicate target feedback or additional reviewer decision is needed for that concern. Optional N1–N2 remain nonblocking. Source recommendation and original split conclusions are unchanged. Earlier request-changes/question drafts below are historical and inactive while they duplicate that discussion.
@@ -27,3 +49,5 @@ Reviewed at `9c36644f8199c58eb94b8d01a78cd56b782a44c0`. The `gawk_toolchain`, `d
 
 Static source review only.
 Full report: https://github.com/yxieca/sonic-review-reports/pull/201
+
+</details>
