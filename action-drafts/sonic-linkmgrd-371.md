@@ -1,6 +1,6 @@
 # Action Draft — `sonic-net/sonic-linkmgrd#371`
 
-Target: https://github.com/sonic-net/sonic-linkmgrd/pull/371 · Reviewed HEAD: `1e1698dcc9708ad61ce12d0b17d36102962046d8` · Report: https://github.com/yxieca/sonic-review-reports/pull/TBD
+Target: https://github.com/sonic-net/sonic-linkmgrd/pull/371 · Reviewed HEAD: `1e1698dcc9708ad61ce12d0b17d36102962046d8` · Report: https://github.com/yxieca/sonic-review-reports/pull/216
 
 Static source review plus local unit-test execution (54/54 passing) and local reproduction of R1/R2; no live registry publication was run. If the target PR has changed since `1e1698dcc9708ad61ce12d0b17d36102962046d8`, re-check before using.
 
@@ -19,7 +19,7 @@ Reviewed at `1e1698dcc9708ad61ce12d0b17d36102962046d8`. The two-phase plan/publi
 - `.github/scripts/registry_test.py:58-91`: consider adding a test validating the checked-in `registry-modules.json` directly.
 
 Static source review plus local unit-test execution (54/54 passing) and local reproduction of R1/R2; no live registry publication was run.
-Full report: https://github.com/yxieca/sonic-review-reports/pull/TBD
+Full report: https://github.com/yxieca/sonic-review-reports/pull/216
 ```
 
 ## Option B — Comment as questions (no verdict)
@@ -33,5 +33,5 @@ Reviewed at `1e1698dcc9708ad61ce12d0b17d36102962046d8`. The plan/publish privile
 Also minor doc nit: `.github/registry-publishing.md:21` mentions `amd64, arm64 validation`, while `registry-modules.json` configures `["amd64"]`.
 
 Static source review plus local unit-test execution (54/54 passing) and local reproduction; no live registry publication was run.
-Full report: https://github.com/yxieca/sonic-review-reports/pull/TBD
+Full report: https://github.com/yxieca/sonic-review-reports/pull/216
 ```
