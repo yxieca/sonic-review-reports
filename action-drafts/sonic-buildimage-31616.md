@@ -8,7 +8,7 @@ Two non-blocking notes:
 1. **Renovate & docs for the generator lock (`renovate.json:143-159`, `src/sonic-py-common/generator/requirements.in`, `src/sonic-py-common/README.bazel.md`):** Consider including `src/sonic-py-common/generator/requirements.in` in the `grpcio in sonic-slave-trixie` Renovate group (dropping `matchManagers: ["custom.regex"]` as on the pmon/config-engine rule) so Renovate keeps `sonic-slave-trixie` and the Bazel generator in sync, and optionally document the generator lock's `--no-emit-package` regeneration flags in `README.bazel.md`.
 2. **Merge order:** As noted in the PR description, please ensure `#31604` and the `sonic-platform-daemons#1026` submodule bump land first (and rebase if needed) before merging.
 
-Static source review only (no local Bazel build or gNOI regeneration run). Full report: (pending report PR URL)
+Static source review only (no local Bazel build or gNOI regeneration run). Full report: https://github.com/yxieca/sonic-review-reports/pull/221
 
 
 ## Draft: Comment (no approval)
@@ -21,5 +21,5 @@ Two minor non-blocking notes:
 1. **Renovate & docs (`renovate.json:143-159`, `src/sonic-py-common/generator/requirements.in`, `src/sonic-py-common/README.bazel.md`):** Worth considering whether `src/sonic-py-common/generator/requirements.in` should join the `grpcio in sonic-slave-trixie` Renovate group so Renovate bumps both together, and optionally noting the generator lock's `--no-emit-package` regeneration command in `README.bazel.md`.
 2. **Merge order:** Confirm `#31604` and the `sonic-platform-daemons#1026` submodule bump land first (as documented in the PR description) before merging.
 
-Static source review only (no local Bazel build or gNOI regeneration run). Full report: (pending report PR URL)
+Static source review only (no local Bazel build or gNOI regeneration run). Full report: https://github.com/yxieca/sonic-review-reports/pull/221
 
