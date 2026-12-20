@@ -1,3 +1,12 @@
+## Revision freshness warning — 2026-12-20 UTC
+
+<!-- project61-stale-rebase-20261220-1130-r183 -->
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31613 · Report: https://github.com/yxieca/sonic-review-reports/pull/183
+
+**Needs Report Update. Target action drafts are inactive.** The target changed from previously reviewed HEAD `752fae6b856faba07a7a5b14491be6d39355a109` (BASE `ece472e4d25947c7c0e084f7909d65ec0a6e60a7`) to HEAD `8d45850baee251b7abc257597d5f242b91eb6795` / BASE `13bee6a032f1be1d688a920a2ef101776255bed7`. Earlier findings, conclusions, and drafts below apply only to their recorded revisions, not automatically to this new head. Original coverage, independent review evidence, and discussion history are preserved while changed-scope reconciliation completes. No target feedback, approval, merge, or CI retry has been performed.
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 ## Draft: Request changes with comment
 
 Static source review at `752fae6b856faba07a7a5b14491be6d39355a109` identifies a conditional archive-selection correctness issue in `tools/bazel/ci/vs_host_pypi.py:34–46,49–68` (`rank()` / `locked_archive()`). Any manylinux/x86-64 `abi3` wheel ranks ahead of a source archive without checking its minimum CPython version, and manylinux's glibc requirement is not bounded. If the hash-allowlisted files include an incompatible wheel and usable source archive, the resolver selects only the wheel for the offline `--no-index` wheelhouse (`121–125`). A locked digest authenticates bytes but does not make the wheel compatible. For example, an abi3 wheel requiring CPython3.14 is not usable by the documented3.13 consumer.
@@ -65,6 +74,8 @@ Reviewed at `a7c5dae9b639dbab083900ed806b600f3999a09d` (commit 6 stacked on #316
 
 Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/183
 ```
+
+</details>
 
 </details>
 
