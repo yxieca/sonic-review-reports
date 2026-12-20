@@ -1,3 +1,35 @@
+## Draft: Comment (no approval)
+
+Static source review at `470f54a7d43665a97a699390b66873dc3d93457f` (rebased onto `master` `13bee6a032f1`) remains favorable for the host-lock consumer/retry contribution. Across all 16 PR-touched files, the rebase from `ddab3211cfb4` changes only a 6-line comment in `src/sonic-build-hooks/scripts/buildinfo_base.sh:454-459` (adapting to master's landed `BackendUnavailable` check; zero executable diff). Original independent 3-role static coverage was reused after a bounded independent rebase SME cross-check and coordinator grounding; no new native build, lock regeneration, multi-architecture/FIPS, or runtime validation was run. Version-constraint enforcement is not archive-hash enforcement. Prerequisite #31598 and downstream ownership protections (#31615) remain separate readiness gates; current CI is not certified by historical snapshots.
+
+Optional, nonblocking follow-ups:
+- `src/sonic-build-hooks/scripts/buildinfo_base.sh:429-468`: document that retry changes affect the shared hook and that isolated retries need available build backends; do not describe all Docker/slave paths as unchanged.
+- Hook `358-382`: document intentional locked constraints with Python version control disabled unless the hook is skipped.
+- `scripts/python_lock_pins.py:29-45`: make marker defaults independent of the executing interpreter and document the target micro-version assumption; current inputs are not shown to fail.
+- `scripts/prepare_debian_image_buildinfo.sh:28-35` and hook helper paths: consider temp-file-and-move output and quoting to preserve failure diagnostics.
+- Stubbed-pip installer tests do not establish resolver, backend, or Debian-owned package compatibility; targeted regression evidence is useful before downstream activation.
+
+Report and evidence limits: https://github.com/yxieca/sonic-review-reports/pull/176
+
+
+## Draft: Approve with comment
+
+Source acceptance for the reviewed preparatory integration/retry scope only; not downstream release qualification.
+
+Static source review at `470f54a7d43665a97a699390b66873dc3d93457f` (rebased onto `master` `13bee6a032f1`) remains favorable for the host-lock consumer/retry contribution. Across all 16 PR-touched files, the rebase from `ddab3211cfb4` changes only a 6-line comment in `src/sonic-build-hooks/scripts/buildinfo_base.sh:454-459` (adapting to master's landed `BackendUnavailable` check; zero executable diff). Original independent 3-role static coverage was reused after a bounded independent rebase SME cross-check and coordinator grounding; no new native build, lock regeneration, multi-architecture/FIPS, or runtime validation was run. Version-constraint enforcement is not archive-hash enforcement. Prerequisite #31598 and downstream ownership protections (#31615) remain separate readiness gates; current CI is not certified by historical snapshots.
+
+Optional, nonblocking follow-ups:
+- `src/sonic-build-hooks/scripts/buildinfo_base.sh:429-468`: document that retry changes affect the shared hook and that isolated retries need available build backends; do not describe all Docker/slave paths as unchanged.
+- Hook `358-382`: document intentional locked constraints with Python version control disabled unless the hook is skipped.
+- `scripts/python_lock_pins.py:29-45`: make marker defaults independent of the executing interpreter and document the target micro-version assumption; current inputs are not shown to fail.
+- `scripts/prepare_debian_image_buildinfo.sh:28-35` and hook helper paths: consider temp-file-and-move output and quoting to preserve failure diagnostics.
+- Stubbed-pip installer tests do not establish resolver, backend, or Debian-owned package compatibility; targeted regression evidence is useful before downstream activation.
+
+Report and evidence limits: https://github.com/yxieca/sonic-review-reports/pull/176
+
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 ## Revision freshness warning — 2026-12-20 UTC
 
 <!-- project61-stale-rebase-20261220-1130-r176 -->
@@ -81,6 +113,8 @@ A few non-blocking questions/nits:
 
 Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/176
 ```
+
+</details>
 
 </details>
 
