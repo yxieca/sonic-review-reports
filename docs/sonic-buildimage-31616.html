@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sonic-buildimage #31616 — review actions</title><style>body{max-width:960px;margin:2rem auto;padding:0 1rem;font:16px system-ui}textarea{width:100%;min-height:24rem}button{padding:.5rem .8rem;margin:.3rem 0}</style></head><body><h1>sonic-buildimage #31616 — human-operated review drafts</h1><p>Reviewed HEAD: <code>0fe206e69c33c8e3d9dc34a5e7269af40db42fdf</code> (BASE <code>c204ca91d95b</code>). Verify the target matches the reviewed revision. Copying opens GitHub only: it does not submit a comment or review.</p><p><a href="https://github.com/sonic-net/sonic-buildimage/pull/31616" target="_blank" rel="noopener noreferrer">Target PR</a> &middot; <a href="https://github.com/yxieca/sonic-review-reports/pull/221" target="_blank" rel="noopener noreferrer">Report PR #221</a></p><pre style="white-space:pre-wrap"># Review Report: `sonic-net/sonic-buildimage#31616`
+
+- **Target PR:** https://github.com/sonic-net/sonic-buildimage/pull/31616
+- **Title:** `[bazel] Give the gNOI generator its own Python lock`
+- **Author:** `bhouse-nexthop`
+- **Base:** `master` (`c204ca91d95b20a9ce9378b02b9374534d268e08`)
+- **Reviewed HEAD:** `0fe206e69c33c8e3d9dc34a5e7269af40db42fdf`
+- **Review Date:** 2026-12-20
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/221
+- **Originating Category:** Focused Review (SONiC Bazel PR Tracker — Project 61)
+- **Source Recommendation:** **APPROVE** (0 blocking findings; 2 grounded non-blocking nits; prerequisite merge order applies)
+- **Target GitHub Writes:** None (strictly HELD)
+
+## Current Issue Index
+
+| ID | Kind | Priority | Disposition | Anchor | Summary |
+|---|---|---|---|---|---|
+| N1 | Nit / Question | Low | Open | `renovate.json:143-159`, `src/sonic-py-common/generator/requirements.in:1-4`, `src/sonic-py-common/README.bazel.md:21-30` | Consider grouping `src/sonic-py-common/generator/requirements.in` with `sonic-slave-trixie/Dockerfile.j2` in `renovate.json` and noting generator lock regeneration in `README.bazel.md`. |
+| N2 | Process / Merge Order | Low | Open | PR commit stack (`aac16075`, `df34297e`, `e47c674f`, `0fe206e6`) | Stacked on `#31604` (still open) and `sonic-platform-daemons#1026` submodule bump; merge prerequisites first and rebase if needed. |
+
+## Summary
+
+This PR cleanly isolates the gNOI protobuf code generator (`grpcio-tools==1.71.0`) into its own Bazel pip hub (`@gnoi_generator_pip`, backed by `src/sonic-py-common/generator/requirements_lock.txt`), allowing the shared `config_engine_pip` runtime lock and `docker-platform-monitor` (both Make and Bazel) to align on `grpcio==1.85.4` and `protobuf==7.36.2` instead of the EOL `protobuf 5.29.6` pin.
+
+Static source verification confirmed:
+- `MODULE.bazel:196-202` declares `pip.parse(hub_name = &quot;gnoi_generator_pip&quot;, python_version = &quot;3.13&quot;, requirements_lock = &quot;//src/sonic-py-common:generator/requirements_lock.txt&quot;)` and exposes `gnoi_generator_pip`.
+- `src/sonic-py-common/generator/requirements_lock.txt:1-2` excludes `grpcio`, `protobuf`, `setuptools`, and `typing-extensions` via `--no-emit-package=...`, preventing older `grpcio==1.71.0` / `protobuf==5.29.6` from leaking into `setup.py` test environments that load `grpcio==1.85.4` and `protobuf==7.36.2` from `@config_engine_pip`.
+- `tools/bazel/ci/check_python_locks.py:28-38,93-96` automatically discovers `src/sonic-py-common/generator/requirements_lock.txt` and validates repeated `--no-emit-package=` options; the `Python locks match their sources` CI check is green.
+- All four `grpcio-tools` consumers (`src/sonic-py-common/BUILD.bazel:46`, `tools/bazel/tests/BUILD.bazel:600,641,1598`) are updated to `generator_requirement(&quot;grpcio-tools&quot;)`.
+- Make and Bazel pins in `docker-platform-monitor` align across `Dockerfile.j2:58-60`, `files/build/versions-public/dockers/docker-platform-monitor/versions-py3:7-8,15`, `dockers/docker-platform-monitor/bazel/BUILD.bazel:115-116`, `bazel/python/requirements.in:7-17`, `requirements_lock.txt`, and `runtime.inputs.json`, with `typing-extensions==4.13.2` inherited cleanly from the base image layer.
+- `renovate.json:143-160` separates `sonic-slave-trixie/Dockerfile.j2` from the combined `dockers/docker-platform-monitor/Dockerfile.j2` + `src/sonic-py-common/requirements.in` group (intentionally omitting `matchManagers: [&quot;custom.regex&quot;]` on the combined rule so both `custom.regex` and `pip_requirements` match).
+
+## Blocking Findings
+
+None.
+
+## Non-Blocking Nits &amp; Questions
+
+### N1 — Coordinate `src/sonic-py-common/generator/requirements.in` with `sonic-slave-trixie` in `renovate.json` (and note regeneration in `README.bazel.md`)
+- **Kind / Priority / Disposition:** Nit / Low / Open (introduced by this PR)
+- **Anchors:** `renovate.json:143-159`, `src/sonic-py-common/generator/requirements.in:1-4`, `src/sonic-py-common/README.bazel.md:21-30`
+- **Condition &amp; Consequence:** `src/sonic-py-common/generator/requirements.in` pins `grpcio-tools==1.71.0` to match the Make build container (`sonic-slave-trixie`), but `renovate.json` groups only `sonic-slave-trixie/Dockerfile.j2` (`matchManagers: [&quot;custom.regex&quot;]`) without `src/sonic-py-common/generator/requirements.in`. Likewise, `src/sonic-py-common/README.bazel.md` notes the new `generator/` lock but only links to the shared runtime lock regeneration command without documenting the `--no-emit-package` flags for `generator/requirements_lock.txt`.
+- **Smallest correction:** Consider adding `src/sonic-py-common/generator/requirements.in` to the `grpcio in sonic-slave-trixie` Renovate group (omitting `matchManagers: [&quot;custom.regex&quot;]` as on the pmon/config-engine rule) so Renovate keeps both in sync, and optionally add a brief regeneration note in `README.bazel.md`.
+
+### N2 — Stacked-PR merge order (`#31604` + `sonic-platform-daemons#1026` submodule bump)
+- **Kind / Priority / Disposition:** Process / Low / Open (disclosed by author)
+- **Anchors:** PR commit stack (`aac16075`, `df34297e`, `e47c674f`, `0fe206e6`), `dockers/docker-platform-monitor/bazel/python/requirements.in`
+- **Condition &amp; Consequence:** As disclosed in the PR description, this PR bundles the two prerequisite commits from `#31604` (currently `OPEN`) and assumes `sonic-platform-daemons#1026` is present in `src/sonic-platform-daemons` via `local_path_override`. Merging out of order would break the pmon `checked_python_runtime` check or introduce overlapping commit history.
+- **Smallest correction:** Merge `#31604` and the `sonic-platform-daemons#1026` submodule update first (rebasing `#31616` onto `master` if needed) before merging.
+
+## Validation, Coverage &amp; Scope Limits
+
+- **CI at `0fe206e69c33c8e3d9dc34a5e7269af40db42fdf`:** Green across `Azure.sonic-buildimage` (all Build/BuildVS/KVM legs), `Python locks match their sources`, `[OPTIONAL] Container package tests (AMD64)`, `[OPTIONAL] Container archive (ARM64)`, `[OPTIONAL] OCI regression checks (AMD64)`, `Semgrep`, `DCO`, `EasyCLA`, `ms_checker`, and `ms_conflict`.
+- **Actual Review Coverage:** Full 3-role restricted (`read,ls`-only) static review (`gen1`: `APPROVE`, `gen2`: `APPROVE`, `sme` lens: `APPROVE`), all verified `status=ok`, `completion_status=succeeded`, 100% `read,ls`-only compliant with exported sanitized trajectories, plus independent coordinator source grounding.
+- **Discussion Reconciliation:** Inspected all 40 issue comments and 0 formal reviews; only CI trigger/retry notices are present.
+- **Scope Limits:** Static source review only; no local Bazel build, `uv pip compile`, or gNOI proto regeneration was executed. Byte-identical generated gNOI modules are author-reported and supported by passing CI package/wheel tests. Source acceptance is separate from merge sequencing and required approvals.
+
+## Human-operated target actions
+
+- [Named action page](https://yxieca.github.io/sonic-review-reports/sonic-buildimage-31616.html)
+- [Approve with comment](https://yxieca.github.io/sonic-review-reports/sonic-buildimage-31616.html#approve)
+- [Comment without approval](https://yxieca.github.io/sonic-review-reports/sonic-buildimage-31616.html#comment)
+</pre><label for="action">Action</label> <select id="action"><option value="approve">Approve with comment</option><option value="comment">Comment without approval</option></select><p><textarea id="draft" rows="24"></textarea></p><button id="copy">Copy draft and open GitHub</button><p id="status" role="status"></p><script>const drafts={"approve": "Reviewed at `0fe206e69c33c8e3d9dc34a5e7269af40db42fdf` (base `master` `c204ca91d95b`).\n\nIsolating the gNOI protobuf code generator (`grpcio-tools==1.71.0`) into its own `@gnoi_generator_pip` hub (`src/sonic-py-common/generator/requirements_lock.txt` with `--no-emit-package` for `grpcio`, `protobuf`, `setuptools`, and `typing-extensions`) cleanly unblocks raising the shared config-engine runtime lock and `docker-platform-monitor` (Make + Bazel) to `grpcio==1.85.4` and `protobuf==7.36.2`. Verified `MODULE.bazel`, all four `generator_requirement(\"grpcio-tools\")` consumers (`src/sonic-py-common/BUILD.bazel`, `tools/bazel/tests/BUILD.bazel`), automatic lock-check coverage in `tools/bazel/ci/check_python_locks.py`, Make/Bazel pin alignment in `docker-platform-monitor`, and the `renovate.json` grouping split. Static review found no blocking defects and CI is green.\n\nTwo non-blocking notes:\n1. **Renovate & docs for the generator lock (`renovate.json:143-159`, `src/sonic-py-common/generator/requirements.in`, `src/sonic-py-common/README.bazel.md`):** Consider including `src/sonic-py-common/generator/requirements.in` in the `grpcio in sonic-slave-trixie` Renovate group (dropping `matchManagers: [\"custom.regex\"]` as on the pmon/config-engine rule) so Renovate keeps `sonic-slave-trixie` and the Bazel generator in sync, and optionally document the generator lock's `--no-emit-package` regeneration flags in `README.bazel.md`.\n2. **Merge order:** As noted in the PR description, please ensure `#31604` and the `sonic-platform-daemons#1026` submodule bump land first (and rebase if needed) before merging.\n\nStatic source review only (no local Bazel build or gNOI regeneration run). Full report: https://github.com/yxieca/sonic-review-reports/pull/221\n", "comment": "Reviewed at `0fe206e69c33c8e3d9dc34a5e7269af40db42fdf` (base `master` `c204ca91d95b`).\n\nStatic review found no blocking defects: the `@gnoi_generator_pip` hub isolation, `--no-emit-package` exclusions, automatic `check_python_locks.py` coverage, `docker-platform-monitor` Make/Bazel pin alignment (`grpcio==1.85.4`, `grpcio-tools==1.85.4`, `protobuf==7.36.2`), and `renovate.json` grouping look clean, and CI is green.\n\nTwo minor non-blocking notes:\n1. **Renovate & docs (`renovate.json:143-159`, `src/sonic-py-common/generator/requirements.in`, `src/sonic-py-common/README.bazel.md`):** Worth considering whether `src/sonic-py-common/generator/requirements.in` should join the `grpcio in sonic-slave-trixie` Renovate group so Renovate bumps both together, and optionally noting the generator lock's `--no-emit-package` regeneration command in `README.bazel.md`.\n2. **Merge order:** Confirm `#31604` and the `sonic-platform-daemons#1026` submodule bump land first (as documented in the PR description) before merging.\n\nStatic source review only (no local Bazel build or gNOI regeneration run). Full report: https://github.com/yxieca/sonic-review-reports/pull/221\n"};const select=document.getElementById("action"),box=document.getElementById("draft");function choose(){const k=location.hash.slice(1).replace("request_changes","request-changes");if(drafts[k])select.value=k;box.value=drafts[select.value];}select.onchange=()=>{location.hash=select.value;box.value=drafts[select.value];};window.addEventListener("hashchange",choose);choose();document.getElementById("copy").onclick=async()=>{window.open("https://github.com/sonic-net/sonic-buildimage/pull/31616/"+(["approve","request-changes"].includes(select.value)?"files":""),"_blank","noopener,noreferrer");try{await navigator.clipboard.writeText(box.value);document.getElementById("status").textContent="Draft copied. Paste and submit manually on GitHub.";}catch(e){box.focus();box.select();document.getElementById("status").textContent="Clipboard unavailable. Copy selected text manually and paste on GitHub.";}};</script></body></html>
