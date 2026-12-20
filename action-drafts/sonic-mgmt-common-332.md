@@ -1,6 +1,6 @@
 # Action Draft — `sonic-net/sonic-mgmt-common#332`
 
-Target: https://github.com/sonic-net/sonic-mgmt-common/pull/332 · Reviewed HEAD: `5a60c8aa08080aff40a7632085c90900f390940c` · Report: https://github.com/yxieca/sonic-review-reports/pull/TBD
+Target: https://github.com/sonic-net/sonic-mgmt-common/pull/332 · Reviewed HEAD: `5a60c8aa08080aff40a7632085c90900f390940c` · Report: https://github.com/yxieca/sonic-review-reports/pull/217
 
 Static source review plus local unit-test execution (54/54 passing) and local reproduction of R1/R2; no live registry publication was run. If the target PR has changed since `5a60c8aa08080aff40a7632085c90900f390940c`, re-check before using.
 
@@ -19,7 +19,7 @@ Reviewed at `5a60c8aa08080aff40a7632085c90900f390940c`. The two-phase plan/publi
 - `.github/scripts/registry_test.py:58-91`: consider adding a test validating the checked-in `registry-modules.json` directly.
 
 Static source review plus local unit-test execution (54/54 passing) and local reproduction of R1/R2; no live registry publication was run.
-Full report: https://github.com/yxieca/sonic-review-reports/pull/TBD
+Full report: https://github.com/yxieca/sonic-review-reports/pull/217
 ```
 
 ## Option B — Comment as questions (no verdict)
@@ -31,5 +31,5 @@ Reviewed at `5a60c8aa08080aff40a7632085c90900f390940c`. The plan/publish privile
 2. **`version_patch()` on a no-trailing-newline `MODULE.bazel` (`.github/scripts/registry_adapter.py:139-143`):** Joining `difflib.unified_diff()` output directly concatenates unterminated `-`/`+` lines without `\ No newline at end of file`, causing `git apply` to fail with `corrupt patch`. Could `version_patch()` emit valid no-newline markers and verify applicability, with a unit test?
 
 Static source review plus local unit-test execution (54/54 passing) and local reproduction; no live registry publication was run.
-Full report: https://github.com/yxieca/sonic-review-reports/pull/TBD
+Full report: https://github.com/yxieca/sonic-review-reports/pull/217
 ```
