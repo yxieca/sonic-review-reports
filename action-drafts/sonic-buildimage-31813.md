@@ -1,6 +1,6 @@
 # Action Draft — `sonic-net/sonic-buildimage#31813`
 
-Target: https://github.com/sonic-net/sonic-buildimage/pull/31813 · Reviewed HEAD: `63f5c2b2d454001ebf0772b038a8b52dd09982b3` · Report: REPORT_PR_URL
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31813 · Reviewed HEAD: `63f5c2b2d454001ebf0772b038a8b52dd09982b3` · Report: https://github.com/yxieca/sonic-review-reports/pull/220
 
 Static source review plus local shell verification; full VS installer build was not executed locally. If the target PR has changed since `63f5c2b2d454001ebf0772b038a8b52dd09982b3`, re-check before using.
 
@@ -19,7 +19,7 @@ Reviewed at `63f5c2b2d454001ebf0772b038a8b52dd09982b3`. The core `MODULE.bazel` 
 - CI status: `[OPTIONAL] Image assembly contracts (amd64)` passed, but `[OPTIONAL] VS installer in SONiC slave (AMD64)` failed at step 28 (`Build sonic-vs.bin through the host Make wrapper`). Please confirm whether that failure is unrelated to OpenConfig gNMI.
 
 Static source review plus local shell verification; full VS installer build was not executed locally.
-Full report: REPORT_PR_URL
+Full report: https://github.com/yxieca/sonic-review-reports/pull/220
 ```
 
 ## Option B — Comment as questions (no verdict)
@@ -33,5 +33,5 @@ Reviewed at `63f5c2b2d454001ebf0772b038a8b52dd09982b3`. The core `MODULE.bazel` 
 4. **VS installer CI failure:** `[OPTIONAL] Image assembly contracts (amd64)` passed, while `[OPTIONAL] VS installer in SONiC slave (AMD64)` failed at step 28 (`Build sonic-vs.bin through the host Make wrapper`). Is that failure unrelated to OpenConfig gNMI?
 
 Static source review plus local shell verification; full VS installer build was not executed locally.
-Full report: REPORT_PR_URL
+Full report: https://github.com/yxieca/sonic-review-reports/pull/220
 ```
