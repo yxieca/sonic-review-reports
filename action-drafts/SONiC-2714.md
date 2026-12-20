@@ -1,3 +1,13 @@
+# Action Drafts: sonic-net/SONiC#2714 — INACTIVE (Stale Target HEAD)
+
+- **Target PR:** https://github.com/sonic-net/SONiC/pull/2714
+- **Prior Reviewed HEAD:** `acd5f38c72cffc9ad4e4450ff3d1eba6db3178be`
+- **Current Target HEAD:** `122e6b203d8d0902b14249e16a40332a6d637631`
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/167
+- **Status:** **INACTIVE — Needs Report Update.** Do not submit prior-head drafts while the `acd5f38c -> 122e6b20` changed-scope verification is in progress.
+
+<details><summary>Preserved prior-head drafts (inactive)</summary>
+
 # Action Drafts: sonic-net/SONiC#2714
 
 - **Target PR:** https://github.com/sonic-net/SONiC/pull/2714
@@ -37,3 +47,6 @@ AI-assisted source assessment; the submitting reviewer has reviewed this text. S
 
 LGTM — approving the HLD with the non-blocking documentation clarifications above.
 ```
+
+
+</details>
