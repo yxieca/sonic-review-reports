@@ -7,7 +7,7 @@ Optional non-blocking nits:
 - `.github/scripts/publish_registry.py:164-167`: `validate_candidate()` allows `.sonic.N` suffixes whereas `swss_common_registry.py:19` strictly enforces `X.Y.Z-<40-hex-sha>`; tightening `validate_candidate()` would keep the trust boundary symmetric.
 - `.github/scripts/publish_registry.py:139-140,151`: `planner_command` embeds the ephemeral temp directory path in the generated registry PR body; a static placeholder like `--output plan.json` would keep PR descriptions cleaner.
 
-Static source review + local unit test run (`python3 -B -m unittest`, 39/39 OK; no live registry dry-run executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/TBD
+Static source review + local unit test run (`python3 -B -m unittest`, 39/39 OK; no live registry dry-run executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/214
 
 ## Draft: Comment (no approval)
 
@@ -18,4 +18,4 @@ Minor non-blocking suggestions:
 - Tighten `validate_candidate()`'s version regex (`.github/scripts/publish_registry.py:164-167`) to match `swss_common_registry.py:19` (`X.Y.Z-<40-hex-sha>`).
 - Avoid embedding the random temp path in `planner_command` inside the generated registry PR body (`.github/scripts/publish_registry.py:139-140,151`).
 
-Static source review + local unit test run (39/39 OK). Full report: https://github.com/yxieca/sonic-review-reports/pull/TBD
+Static source review + local unit test run (39/39 OK). Full report: https://github.com/yxieca/sonic-review-reports/pull/214
