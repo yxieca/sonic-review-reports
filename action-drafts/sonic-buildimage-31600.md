@@ -1,3 +1,12 @@
+## Revision freshness warning — 2026-12-20 UTC
+
+<!-- project61-stale-rebase-20261220-1130-r176 -->
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31600 · Report: https://github.com/yxieca/sonic-review-reports/pull/176
+
+**Needs Report Update. Target action drafts are inactive.** The target changed from previously reviewed HEAD `ddab3211cfb4196cc28825539e81f01a29623346` (BASE `ece472e4d25947c7c0e084f7909d65ec0a6e60a7`) to HEAD `470f54a7d43665a97a699390b66873dc3d93457f` / BASE `13bee6a032f1be1d688a920a2ef101776255bed7`. Earlier findings, conclusions, and drafts below apply only to their recorded revisions, not automatically to this new head. Original coverage, independent review evidence, and discussion history are preserved while changed-scope reconciliation completes. No target feedback, approval, merge, or CI retry has been performed.
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 ## Draft: Comment (no approval)
 
 Static source review at `ddab3211cfb4196cc28825539e81f01a29623346` remains favorable for the host-lock consumer/retry contribution. Original independent source coverage was reused after a bounded rebase SME and direct source/integration comparison; no new native build, lock regeneration, multi-architecture/FIPS or runtime validation was run. Version-constraint enforcement is not archive-hash enforcement. Prerequisite #31598 and downstream ownership protections remain separate readiness gates; current CI is not certified by historical snapshots.
@@ -72,6 +81,8 @@ A few non-blocking questions/nits:
 
 Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/176
 ```
+
+</details>
 
 </details>
 
