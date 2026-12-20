@@ -1,6 +1,6 @@
 # Action Draft — `sonic-net/sonic-sairedis#2276`
 
-Target: https://github.com/sonic-net/sonic-sairedis/pull/2276 · Reviewed HEAD: `b3828d8d75e5174778c86fd685923a357c4c6cb6` · Report: REPORT_PR_URL
+Target: https://github.com/sonic-net/sonic-sairedis/pull/2276 · Reviewed HEAD: `b3828d8d75e5174778c86fd685923a357c4c6cb6` · Report: https://github.com/yxieca/sonic-review-reports/pull/218
 
 Static source review plus local unit-test execution (54/54 passing) and local reproduction of R1; no live registry publication was run. If the target PR has changed since `b3828d8d75e5174778c86fd685923a357c4c6cb6`, re-check before using.
 
@@ -17,7 +17,7 @@ Reviewed at `b3828d8d75e5174778c86fd685923a357c4c6cb6`. The two-phase plan/publi
 - `.github/scripts/publish_registry.py:63-65, 134, 205-207`: align `validate_candidate()`'s `presubmit["architectures"]` check with `recipe()`'s safe `.get()` + type check, guard `previous_filename` against explicit `null`, and avoid embedding the ephemeral temp path in `planner_command` inside the PR body.
 
 Static source review plus local unit-test execution (54/54 passing) and local reproduction of R1; no live registry publication was run.
-Full report: REPORT_PR_URL
+Full report: https://github.com/yxieca/sonic-review-reports/pull/218
 
 N1 (`.github/registry-publishing.md:21` `native` vs `patched`) is already tracked in existing discussion (https://github.com/sonic-net/sonic-sairedis/pull/2276#discussion_r4940699980) and is intentionally not repeated here.
 ```
@@ -30,7 +30,7 @@ Reviewed at `b3828d8d75e5174778c86fd685923a357c4c6cb6`. The plan/publish privile
 1. **Shallow-clone push to the bot fork (`.github/scripts/registry_common.py:82-84`, `.github/scripts/publish_registry.py:223-240, 273-275`):** `--publish-plan` clones `sonic-net/sonic-bazel-registry` with `--depth=1` and pushes to `mssonicbld/sonic-bazel-registry`. If the fork lacks the shallow boundary commit, Git rejects the push with `shallow update not allowed`. Could `--publish-plan` use a full clone or unshallow before pushing, with a regression test?
 
 Static source review plus local unit-test execution (54/54 passing) and local reproduction; no live registry publication was run.
-Full report: REPORT_PR_URL
+Full report: https://github.com/yxieca/sonic-review-reports/pull/218
 
 N1 (`.github/registry-publishing.md:21` `native` vs `patched`) is already tracked in existing discussion (https://github.com/sonic-net/sonic-sairedis/pull/2276#discussion_r4940699980) and is intentionally not repeated here.
 ```
