@@ -1,8 +1,8 @@
-# Action Draft — `sonic-net/sonic-mgmt-framework#226`
+# Action drafts — sonic-mgmt-framework#226
 
-Target: https://github.com/sonic-net/sonic-mgmt-framework/pull/226 · Reviewed HEAD: `c15d11a8a72732b44292e9bc77a0af1c5b4ffa50` · Report: https://github.com/yxieca/sonic-review-reports/pull/219
+Target: https://github.com/sonic-net/sonic-mgmt-framework/pull/226
 
-Static source review plus local unit-test execution (54/54 passing) and local reproduction of R1; no live registry publication was run. If the target PR has changed since `c15d11a8a72732b44292e9bc77a0af1c5b4ffa50`, re-check before using.
+Reviewed HEAD: `c15d11a8a72732b44292e9bc77a0af1c5b4ffa50`. Report: https://github.com/yxieca/sonic-review-reports/pull/219. Recheck freshness before use.
 
 ## Option A — Request changes with comments
 
@@ -17,7 +17,7 @@ Reviewed at `c15d11a8a72732b44292e9bc77a0af1c5b4ffa50`. The two-phase plan/publi
 - `.github/scripts/publish_registry.py:63-65, 134, 205-207`: align `validate_candidate()`'s `presubmit["architectures"]` check with `recipe()`'s safe `.get()` + type check, guard `previous_filename` against explicit `null`, and avoid embedding the ephemeral temp path in `planner_command` inside the PR body.
 - `.github/scripts/registry_test.py:58-91`: consider adding a multi-patch + overlay unit test matching the checked-in 4-patch/2-overlay `registry-modules.json`.
 
-Static source review plus local unit-test execution (54/54 passing) and local reproduction of R1; no live registry publication was run.
+Static source review; earlier coordinator unit tests (54/54 passing) and local reproduction are reused evidence, not newly executed here. No live registry publication was run.
 Full report: https://github.com/yxieca/sonic-review-reports/pull/219
 
 R2 (`.github/registry-publishing.md:3, 21` `native` + `amd64, arm64` vs `patched` + `amd64`-only) remains tracked in existing discussion (https://github.com/sonic-net/sonic-mgmt-framework/pull/226#discussion_r4940838030) and is intentionally not repeated here; this is not acceptance of that unresolved concern.
@@ -30,8 +30,9 @@ Reviewed at `c15d11a8a72732b44292e9bc77a0af1c5b4ffa50`. The plan/publish privile
 
 1. **Shallow-clone push to the bot fork (`.github/scripts/registry_common.py:82-84`, `.github/scripts/publish_registry.py:223-240, 273-275`):** `--publish-plan` clones `sonic-net/sonic-bazel-registry` with `--depth=1` and pushes to `mssonicbld/sonic-bazel-registry`. If the fork lacks the shallow boundary commit, Git rejects the push with `shallow update not allowed`. Could `--publish-plan` use a full clone or unshallow before pushing, with a regression test?
 
-Static source review plus local unit-test execution (54/54 passing) and local reproduction; no live registry publication was run.
+Static source review; earlier coordinator unit tests (54/54 passing) and local reproduction are reused evidence, not newly executed here. No live registry publication was run.
 Full report: https://github.com/yxieca/sonic-review-reports/pull/219
 
 R2 (`.github/registry-publishing.md:3, 21` `native` + `amd64, arm64` vs `patched` + `amd64`-only) remains tracked in existing discussion (https://github.com/sonic-net/sonic-mgmt-framework/pull/226#discussion_r4940838030) and is intentionally not repeated here; this is not acceptance of that unresolved concern.
 ```
+
