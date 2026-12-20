@@ -1,3 +1,12 @@
+## Revision freshness warning — 2026-12-20 UTC
+
+<!-- project61-stale-rebase-20261220-1130-r194 -->
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31615 · Report: https://github.com/yxieca/sonic-review-reports/pull/194
+
+**Needs Report Update. Target action drafts are inactive.** The target changed from previously reviewed HEAD `34f2cc6189007ee4d635580968ca9ecc4e6a016a` (BASE `ece472e4d25947c7c0e084f7909d65ec0a6e60a7`) to HEAD `2af2e7ba8a4dba0232f50eb51aac27916d07ca2d` / BASE `13bee6a032f1be1d688a920a2ef101776255bed7`. Earlier findings, conclusions, and drafts below apply only to their recorded revisions, not automatically to this new head. Original coverage, independent review evidence, and discussion history are preserved while changed-scope reconciliation completes. No target feedback, approval, merge, or CI retry has been performed.
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 ## Draft: Approve with comment
 
 Reviewed at `34f2cc6189007ee4d635580968ca9ecc4e6a016a` (H7 in the Python dependency-lock series, stacked on H8 `#31613`). Removing the 6 `python3-*` Debian packages that duplicated pip-owned lock entries (`cffi`, `paramiko`, `scp`, `requests`, `click`, `lxml`) while correctly retaining `python3-cryptography` for the system FIPS OpenSSL and armhf-only `lxml`/`cffi`/`nacl` is clean and well-reasoned. Static review found no blocking defects.
@@ -20,3 +29,5 @@ Items worth a reply:
 2. `renovate.json`'s new `files/host-python/**` disable rule's description is already contradicted by this PR's own `vs_host_pypi.py` change -- worth clarifying or narrowing its scope.
 
 Static source review only. Full report: https://github.com/yxieca/sonic-review-reports/pull/194
+
+</details>
