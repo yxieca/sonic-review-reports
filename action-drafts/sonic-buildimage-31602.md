@@ -1,3 +1,27 @@
+## Draft: Request changes with comment
+
+**P2 — migrate the native Bazel VS Python runtime with the shared uploader.** At `ac03685f76ce2728631d94c2fc1ce8425e8a4161` (rebased onto `master` `13bee6a032f1`), `files/image_config/corefile_uploader/core_uploader.py:10-12` unconditionally imports `azure.core.credentials`, `azure.core.exceptions`, and `azure.storage.fileshare`. The native image still installs that script through `tools/bazel/image/vs/host/BUILD.bazel:241-243`, combined with the separate Python runtime in `tools/bazel/image/vs/python/BUILD.bazel:114`. However, `tools/bazel/image/vs/python/BUILD.bazel:114` and its generated requirements/lock/runtime inputs still pin legacy `azure-storage==0.36.0` without `azure-storage-file-share`/`azure-core` (and the pinned native APT package set supplies no alternate Azure SDK). The modern wheels in `tools/bazel/ci/vs_host_pypi.lock` serve the separate configured-host path, not this native runtime.
+
+The native image's uploader therefore lacks providers for its unconditional imports and will fail before upload/retry logic when invoked. Please update the native runtime roots and regenerate the runtime requirements/lock/input metadata with the shared-script migration, or retain an explicitly compatible uploader payload for that image path, and include a focused import/payload regression check. No boot, import, or Azure upload test was run here.
+
+Optional grounded nit (nonblocking): `core_uploader.py:223-240` constructs `ShareClient` inside the retry loop without a context manager or explicit `close()`; consider managing its lifetime explicitly. The existing target thread on `files/build/versions-public` placement is separate and is not duplicated here.
+
+Original independent source coverage is reused after bounded rebase and native-runtime/pinned-APT source cross-checks; exact evidence limits in https://github.com/yxieca/sonic-review-reports/pull/181
+
+
+## Draft: Comment as questions (no approval)
+
+**Could the native Bazel VS runtime be updated with the shared uploader?** At `ac03685f76ce2728631d94c2fc1ce8425e8a4161` (rebased onto `master` `13bee6a032f1`), `files/image_config/corefile_uploader/core_uploader.py:10-12` unconditionally imports `azure.core.credentials`, `azure.core.exceptions`, and `azure.storage.fileshare`. The native image still installs that script through `tools/bazel/image/vs/host/BUILD.bazel:241-243`, combined with the separate Python runtime in `tools/bazel/image/vs/python/BUILD.bazel:114`, which still pins legacy `azure-storage==0.36.0` without `azure-storage-file-share`/`azure-core` (and the pinned native APT set supplies no alternate Azure SDK). The modern wheels in `tools/bazel/ci/vs_host_pypi.lock` serve the configured-host path, not this native runtime.
+
+Could you update the native runtime roots and regenerate the runtime requirements/lock/input metadata with the shared-script migration, or retain an explicitly compatible uploader payload for that image path, along with a focused import/payload regression check? No boot, import, or Azure upload test was run here.
+
+Optional grounded nit (nonblocking): `core_uploader.py:223-240` constructs `ShareClient` inside the retry loop without a context manager or explicit `close()`. The existing target thread on `files/build/versions-public` placement is separate and is not duplicated here.
+
+Original independent source coverage is reused after bounded rebase and native-runtime/pinned-APT source cross-checks; exact evidence limits in https://github.com/yxieca/sonic-review-reports/pull/181
+
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 ## Revision freshness warning — 2026-12-20 UTC
 
 <!-- project61-stale-rebase-20261220-1130-r181 -->
@@ -75,6 +99,8 @@ Three non-blocking notes:
 
 Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/181
 ```
+
+</details>
 
 </details>
 
