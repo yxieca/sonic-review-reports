@@ -7,7 +7,7 @@ Optional non-blocking nits:
 - `.github/registry-publishing.md:3`: refers to upstream `Bazel` push CI; the actual workflow name in `.github/workflows/bazel.yml:1` and `bazel-registry.yml:9` is `Bazel gNMI`.
 - `.github/scripts/registry_test.py:55-59`: `RegistryFixture` overrides `CONFIG["architectures"]` to `["amd64", "arm64"]`; adding a small test that loads the checked-in `registry-modules.json` directly would guard the production config.
 
-Static source review + local unit test run (`python3 -B -m unittest`, 54/54 OK; no live registry dry-run executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/TBD
+Static source review + local unit test run (`python3 -B -m unittest`, 54/54 OK; no live registry dry-run executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/215
 
 ## Draft: Comment (no approval)
 
@@ -18,4 +18,4 @@ Minor non-blocking suggestions:
 - Update `.github/registry-publishing.md:3` to name the actual trigger workflow `Bazel gNMI`.
 - Consider adding a unit test that validates the checked-in `.github/scripts/registry-modules.json` without patching `CONFIG`.
 
-Static source review + local unit test run (54/54 OK). Full report: https://github.com/yxieca/sonic-review-reports/pull/TBD
+Static source review + local unit test run (54/54 OK). Full report: https://github.com/yxieca/sonic-review-reports/pull/215
