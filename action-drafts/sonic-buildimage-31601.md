@@ -1,3 +1,12 @@
+## Revision freshness warning — 2026-12-20 UTC
+
+<!-- project61-stale-rebase-20261220-1130-r179 -->
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31601 · Report: https://github.com/yxieca/sonic-review-reports/pull/179
+
+**Needs Report Update. Target action drafts are inactive.** The target changed from previously reviewed HEAD `0f8968b4b456133e7b48ce8be7ff117f7d91e732` (BASE `ece472e4d25947c7c0e084f7909d65ec0a6e60a7`) to HEAD `a0adbe2d7cd475e98ea0ebb4db77a92265a8c03c` / BASE `13bee6a032f1be1d688a920a2ef101776255bed7`. Earlier findings, conclusions, and drafts below apply only to their recorded revisions, not automatically to this new head. Original coverage, independent review evidence, and discussion history are preserved while changed-scope reconciliation completes. No target feedback, approval, merge, or CI retry has been performed.
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 ## Draft: Comment (no approval)
 
 Static source review at `0f8968b4b456133e7b48ce8be7ff117f7d91e732` remains favorable for the host/configured-host Redis client lock update to8.2.0. The contribution remains patch-equivalent after rebase and the host lock matches the configured-host wheel digest. Original independent source coverage is reused after a bounded rebase SME and direct source/integration comparison; no new native build, Redis caller/server test, dependency resolution, multi-architecture/FIPS or runtime validation was performed.
@@ -68,6 +77,8 @@ Two non-blocking notes before merge:
 
 Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/179
 ```
+
+</details>
 
 </details>
 
