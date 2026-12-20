@@ -1,3 +1,12 @@
+## Revision freshness warning — 2026-12-20 UTC
+
+<!-- project61-stale-rebase-20261220-1130-r181 -->
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31602 · Report: https://github.com/yxieca/sonic-review-reports/pull/181
+
+**Needs Report Update. Target action drafts are inactive.** The target changed from previously reviewed HEAD `d2955675a4da00b144783c4a362be90bed3a9da6` (BASE `ece472e4d25947c7c0e084f7909d65ec0a6e60a7`) to HEAD `ac03685f76ce2728631d94c2fc1ce8425e8a4161` / BASE `13bee6a032f1be1d688a920a2ef101776255bed7`. Earlier findings, conclusions, and drafts below apply only to their recorded revisions, not automatically to this new head. Original coverage, independent review evidence, and discussion history are preserved while changed-scope reconciliation completes. No target feedback, approval, merge, or CI retry has been performed.
+
+<details><summary>Historical inactive drafts — do not submit</summary>
+
 ## Draft: Request changes with comment
 
 **P2 — migrate the native Bazel VS Python runtime with the shared uploader.** At `d2955675a4da00b144783c4a362be90bed3a9da6`, `files/image_config/corefile_uploader/core_uploader.py:10–12` imports `azure.core.credentials`, `azure.core.exceptions` and `azure.storage.fileshare`. The native image still installs that script through `tools/bazel/image/vs/host/BUILD.bazel:241–243`; `defs.bzl:35–37` combines the static payload with the separate Python runtime selected by `sources.bzl:99`. However, `tools/bazel/image/vs/python/BUILD.bazel:114`, its generated requirements/lock and runtime input metadata still select legacy `azure-storage==0.36.0`, without the modern file-share SDK/azure-core. The exact infrastructure-pinned native APT package set supplies no alternate Azure SDK. The modern wheels in `tools/bazel/ci/vs_host_pypi.lock` serve the separate configured-host path, not this native runtime.
@@ -66,6 +75,8 @@ Three non-blocking notes:
 
 Static source review only (no local build executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/181
 ```
+
+</details>
 
 </details>
 
