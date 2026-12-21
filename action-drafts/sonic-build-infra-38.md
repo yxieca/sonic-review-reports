@@ -1,3 +1,7 @@
+# Historical drafts — inactive pending reconciliation
+
+> **Current coverage hold — 2026-12-20:** New external review and four inline discussions at unchanged target `42a4f09cd88fdae2c8c800fbba2ab434285d5a1b` require source-grounded discussion reconciliation. External test and correctness claims are inputs, not verified conclusions. Prior completed independent review coverage, findings and dissent remain historical evidence. Prior action drafts are stale and must not be submitted until report, target revision and discussion are reconciled. This is not a new verdict or acceptance of any fix.
+
 # Action drafts — sonic-build-infra #38
 
 Target: https://github.com/sonic-net/sonic-build-infra/pull/38
