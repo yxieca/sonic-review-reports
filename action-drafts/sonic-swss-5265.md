@@ -2,7 +2,7 @@
 
 - **Target PR:** https://github.com/sonic-net/sonic-swss/pull/5265
 - **Reviewed HEAD:** `a1bc56d1a428b531f13d3ddbfa818d632ad665b5`
-- **Report PR:** (bound after report PR creation)
+- **Report PR:** https://github.com/yxieca/sonic-review-reports/pull/224
 
 ## Comment without approval (`#comment`)
 
@@ -17,7 +17,7 @@ The panel also flagged this PR's hard dependency on `sonic-bazel-registry#58` as
 
 Recommend triggering a fresh rerun of Bazel production (AMD64/ARM64) on this head now that `#58` is merged, for pre-merge confidence given this is a shared root manifest.
 
-Static source review only (no local Bazel builds or mirror downloads executed). Full report: (report PR link)
+Static source review only (no local Bazel builds or mirror downloads executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/224
 ```
 
 ## Approve with comment (`#approve`)
@@ -29,5 +29,5 @@ LGTM -- approving. This is a clean, minimal Bazel manifest bump (3/3 lines, `MOD
 
 Optional follow-up: trigger a fresh rerun of Bazel production (AMD64/ARM64) on this head now that #58 is merged, for pre-merge confidence given this is a shared root manifest affecting every Bazel contributor.
 
-Static source review only (no local Bazel builds or mirror downloads executed). Full report: (report PR link)
+Static source review only (no local Bazel builds or mirror downloads executed). Full report: https://github.com/yxieca/sonic-review-reports/pull/224
 ```
