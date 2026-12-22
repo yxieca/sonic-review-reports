@@ -1,3 +1,5 @@
+> Discussion update; historical target drafts remain inactive. The [external round-2 review](https://github.com/sonic-net/sonic-mgmt/pull/28936#pullrequestreview-6447326130) credits the prior proxy teardown, guarded config restore, UART/PDU cleanup, async-result guard and boot-ID fixes. The old formal Changes Requested review is now DISMISSED; its replacement is COMMENTED, not a formal approval. It still requests final-code runtime evidence with the skipped case identified, and describes swallowed refusal diagnostics and shared-helper documentation as nonblocking follow-ups. These are attributed external dispositions, not a new independent full review or a claim that runtime evidence has been produced. Retained coverage qualifications and inactive drafts remain.
+
 <!-- monitor92-changed-91a54feb-20261216-2330 -->
 ## Current author-response reconciliation — 2026-12-17 UTC
 
