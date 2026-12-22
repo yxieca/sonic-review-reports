@@ -1,3 +1,7 @@
+# Historical drafts — inactive pending reconciliation
+
+> **Current coverage hold — 2026-12-22 UTC:** The target advanced from reviewed `ac03685f76ce2728631d94c2fc1ce8425e8a4161` to `17384a3d6872c1e3caf499782209898419f46b9b`. Current changed-scope coverage has not been verified. Prior completed independent review coverage, findings and dissent remain historical evidence. Prior action drafts are inactive until revision and discussion reconciliation is complete. This is not a new verdict or acceptance of any fix.
+
 ## Draft: Request changes with comment
 
 **P2 — migrate the native Bazel VS Python runtime with the shared uploader.** At `ac03685f76ce2728631d94c2fc1ce8425e8a4161` (rebased onto `master` `13bee6a032f1`), `files/image_config/corefile_uploader/core_uploader.py:10-12` unconditionally imports `azure.core.credentials`, `azure.core.exceptions`, and `azure.storage.fileshare`. The native image still installs that script through `tools/bazel/image/vs/host/BUILD.bazel:241-243`, combined with the separate Python runtime in `tools/bazel/image/vs/python/BUILD.bazel:114`. However, `tools/bazel/image/vs/python/BUILD.bazel:114` and its generated requirements/lock/runtime inputs still pin legacy `azure-storage==0.36.0` without `azure-storage-file-share`/`azure-core` (and the pinned native APT package set supplies no alternate Azure SDK). The modern wheels in `tools/bazel/ci/vs_host_pypi.lock` serve the separate configured-host path, not this native runtime.
