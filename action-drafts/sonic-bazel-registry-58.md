@@ -2,7 +2,7 @@
 
 Target: https://github.com/sonic-net/sonic-bazel-registry/pull/58 · Report: https://github.com/yxieca/sonic-review-reports/pull/205 · Reviewed HEAD `cdad48b7132df8d0c3be17e104f137d30636deb6`.
 
-Waiting CI: no duplicate feedback or current source acceptance is requested from these historical drafts. The controlling recommendation is in the report.
+Waiting CI: two external current-head approvals are recorded, while module validation remains incomplete (plan cancelled; runner/fixture jobs queued). These are not assistant target receipts. No duplicate feedback or additional source verdict is requested from these historical drafts. The controlling recommendation is in the report.
 
 <details><summary>Historical drafts — inactive</summary>
 
