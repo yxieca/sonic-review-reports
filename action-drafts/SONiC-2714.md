@@ -1,3 +1,7 @@
+# Historical drafts — inactive pending reconciliation
+
+> **Current coverage hold — 2026-12-22 UTC:** The target advanced from reviewed `122e6b203d8d0902b14249e16a40332a6d637631` to `b261af745694a292d1ca74cf2fd9e22aacd383aa`. Current changed-scope coverage has not been verified. Prior completed independent review coverage, findings and dissent remain historical evidence. Prior action drafts are inactive until revision and discussion reconciliation is complete. This is not a new verdict or acceptance of any fix.
+
 # Action Drafts: sonic-net/SONiC#2714
 
 - **Target PR:** https://github.com/sonic-net/SONiC/pull/2714
