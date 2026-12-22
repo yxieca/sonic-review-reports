@@ -1,3 +1,7 @@
+# Historical drafts — inactive pending reconciliation
+
+> **Current coverage hold — 2026-12-22 UTC:** The target advanced from reviewed `470f54a7d43665a97a699390b66873dc3d93457f` to `d3d899bd3a867058411ca39e636b49415b9da170`. Current changed-scope coverage has not been verified. Prior completed independent review coverage, findings and dissent remain historical evidence. Prior action drafts are inactive until revision and discussion reconciliation is complete. This is not a new verdict or acceptance of any fix.
+
 ## Draft: Comment (no approval)
 
 Static source review at `470f54a7d43665a97a699390b66873dc3d93457f` (rebased onto `master` `13bee6a032f1`) remains favorable for the host-lock consumer/retry contribution. Across all 16 PR-touched files, the rebase from `ddab3211cfb4` changes only a 6-line comment in `src/sonic-build-hooks/scripts/buildinfo_base.sh:454-459` (adapting to master's landed `BackendUnavailable` check; zero executable diff). Original independent 3-role static coverage was reused after a bounded independent rebase SME cross-check and coordinator grounding; no new native build, lock regeneration, multi-architecture/FIPS, or runtime validation was run. Version-constraint enforcement is not archive-hash enforcement. Prerequisite #31598 and downstream ownership protections (#31615) remain separate readiness gates; current CI is not certified by historical snapshots.
