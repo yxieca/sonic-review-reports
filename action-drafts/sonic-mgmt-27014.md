@@ -1,3 +1,5 @@
+> **Current scope not yet qualified — 2026-12-22 UTC:** Target advanced from covered `0b39ab2cb3b720cba3f128280ade05273e554ebc` to `8f509fdb6b468ee61f905ce4b432b8920a595913`. Original completed coverage and stable finding IDs remain historical; target-facing drafts are inactive until exact source and discussion reconciliation is complete. This is not a new verdict.
+
 <!-- report32-external-review-6299199013 -->
 ## Current external review and author gate — 2026-12-11 UTC
 
