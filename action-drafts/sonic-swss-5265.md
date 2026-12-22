@@ -1,0 +1,33 @@
+# Action Drafts: sonic-net/sonic-swss#5265
+
+- **Target PR:** https://github.com/sonic-net/sonic-swss/pull/5265
+- **Reviewed HEAD:** `a1bc56d1a428b531f13d3ddbfa818d632ad665b5`
+- **Report PR:** (bound after report PR creation)
+
+## Comment without approval (`#comment`)
+
+```markdown
+AI-assisted review (3-role restricted read,ls panel: two general passes + a separate SME lens, coordinator-grounded, full uncapped transcripts collected and trajectories exported). Reviewed at `a1bc56d1a428b531f13d3ddbfa818d632ad665b5`.
+
+This is a clean, minimal Bazel manifest bump (3/3 lines, `MODULE.bazel` only): `sai` 1.18.0.sonic.2 -> 1.19.2.sonic.1 and `sonic-sairedis` 0.0.5 -> 0.0.6-44c165da, bumped together because Bazel resolves a single `sai` version across the module graph (MVS), so bumping only one would build the other against unvalidated headers.
+
+One of the panel's lenses correctly flagged that the PR's stated motivation (SAI_LAG_ATTR_*SAMPLE* attributes needed by orchagent) isn't verifiable from this PR's own diff or the current `mirrororch.cpp` -- those symbols only appear in the separate, not-yet-merged #5004 this PR unblocks. That's an accepted evidence limit for a pure dependency-bump PR, not a defect.
+
+The panel also flagged this PR's hard dependency on `sonic-bazel-registry#58` as unconfirmed, with the only historical CI runs (Bazel production AMD64/ARM64, Analyze cpp) failing with "module not found in registries." Independently re-checked after the panel ran: `#58` has since merged (2026-12-22T23:21:56Z), and the historical Bazel-production/Analyze(cpp) failures are pre-registry-merge artifacts from the original push -- they aren't required PR-merge gates for this repo (they're scoped to the merge-queue event in `.github/scripts/merge_readiness.py`'s `QUEUE_CHECKS`, not the PR-level `Merge readiness` check, which already reports 9/9 passed).
+
+Recommend triggering a fresh rerun of Bazel production (AMD64/ARM64) on this head now that `#58` is merged, for pre-merge confidence given this is a shared root manifest.
+
+Static source review only (no local Bazel builds or mirror downloads executed). Full report: (report PR link)
+```
+
+## Approve with comment (`#approve`)
+
+```markdown
+AI-assisted review (3-role restricted read,ls panel: two general passes + a separate SME lens, coordinator-grounded, full uncapped transcripts collected and trajectories exported). Reviewed at `a1bc56d1a428b531f13d3ddbfa818d632ad665b5`.
+
+LGTM -- approving. This is a clean, minimal Bazel manifest bump (3/3 lines, `MODULE.bazel` only): `sai` 1.18.0.sonic.2 -> 1.19.2.sonic.1 and `sonic-sairedis` 0.0.5 -> 0.0.6-44c165da, bumped together correctly (Bazel's MVS resolution requires both move in lockstep). The dependency this PR required, `sonic-bazel-registry#58`, has merged (2026-12-22T23:21:56Z), resolving the only open precondition. The historical Bazel-production/Analyze(cpp) failures on this head are pre-registry-merge artifacts (consistent with the "not found in registries" error) and are not required PR-merge gates for this repo -- they're scoped to the merge-queue event, not this PR's `Merge readiness` check (9/9 passed).
+
+Optional follow-up: trigger a fresh rerun of Bazel production (AMD64/ARM64) on this head now that #58 is merged, for pre-merge confidence given this is a shared root manifest affecting every Bazel contributor.
+
+Static source review only (no local Bazel builds or mirror downloads executed). Full report: (report PR link)
+```
