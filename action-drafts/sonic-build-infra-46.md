@@ -1,6 +1,6 @@
 # Action drafts — sonic-build-infra#46
 
-Target: https://github.com/sonic-net/sonic-build-infra/pull/46 · Reviewed HEAD: `79c9fbe749aed99ed81bee98b9132af463be1e0f` (BASE `master` `ada427e6a6ed`) · Report: https://github.com/yxieca/sonic-review-reports/pull/<REPORT_PR_NUMBER>
+Target: https://github.com/sonic-net/sonic-build-infra/pull/46 · Reviewed HEAD: `79c9fbe749aed99ed81bee98b9132af463be1e0f` (BASE `master` `ada427e6a6ed`) · Report: https://github.com/yxieca/sonic-review-reports/pull/222
 
 Recheck target freshness, CI status, and mergeable state before submitting — this head is currently `CONFLICTING` and will need a rebase regardless of these findings.
 
@@ -20,7 +20,7 @@ Also: this head's mergeable state is `CONFLICTING`, independent of the above —
 Minor non-blocking items (fine as follow-ups once the above are fixed): the `except PermissionError` fallback in `_run_staged` doesn't cover all read-only-filesystem failure modes; staging symlinks also expose dotfiles like `.git`; `workspace_lock.md` could more fully document `lock_check`/`lock_export` semantics and give a working bootstrap example once the `--project-root` fix lands; and a `bazel run`-launcher-level smoke test (not just direct function calls) would catch regressions at the public-target boundary.
 
 Static source review only — full 3-role panel (2 general + separate SME lens), unanimous `REQUEST_CHANGES`, all 3 findings independently grounded against this exact head; no local Bazel/`uv` execution was performed.
-Full report: https://github.com/yxieca/sonic-review-reports/pull/<REPORT_PR_NUMBER>
+Full report: https://github.com/yxieca/sonic-review-reports/pull/222
 ```
 
 ## Option B — Comment only (no formal verdict)
@@ -37,5 +37,5 @@ Static source review confirms the 3 issues already raised in the open inline com
 This head is also currently `CONFLICTING` and will need a rebase separately from these findings.
 
 Static source review only — full 3-role panel (2 general + separate SME lens), unanimous `REQUEST_CHANGES`; no local Bazel/`uv` execution was performed.
-Full report: https://github.com/yxieca/sonic-review-reports/pull/<REPORT_PR_NUMBER>
+Full report: https://github.com/yxieca/sonic-review-reports/pull/222
 ```
