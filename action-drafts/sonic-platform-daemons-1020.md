@@ -1,3 +1,11 @@
+# Inactive reader drafts — sonic-platform-daemons1020
+
+Target: https://github.com/sonic-net/sonic-platform-daemons/pull/1020 · Report: https://github.com/yxieca/sonic-review-reports/pull/147 · Reviewed HEAD `19bc15afea68a459d10dd713e2df7193e89be4cf`.
+
+Needs Report Update: no duplicate feedback or current source acceptance is requested from these historical drafts. The controlling recommendation is in the report.
+
+<details><summary>Historical drafts — inactive</summary>
+
 > Discussion update; historical target drafts remain inactive. The author explains [first-poll adoption revocation](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r5004941806), preserves [warm-reboot TP1/TP4 precoding validation](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r5004941809), and states that [API eviction uses a nonblocking gate](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r5004941821), with 840 simulated contention trials reported without deadlock. These are substantive author explanations and attributed test evidence, not independent source validation by this monitor. They must be considered before retaining or changing the corresponding concerns; no fix acceptance or new verdict is inferred from thread resolution. Existing missing-source/qualification holds and inactive drafts remain until bounded source-grounded reconciliation.
 
 ## Current decoder, insertion and optics-profile reconciliation — 2026-12-18 UTC
@@ -610,6 +618,8 @@ Reviewed at `9bfec9bbd2d6` — the CMIS 5.x default-datapath validation and the 
 
 1. **First insertion into an initially empty port (`cmis_manager_task.py:113-136, 1063-1064, 1530-1542`):** Because `process_single_lport()` sets `discovery_config = None` on `not present` without setting `_hotplug_presence[pport] = False`, a first `SFP_STATUS_INSERTED` on an initially empty port (no prior `REMOVED`) is ignored by `_handle_physical_presence_events()`. That leaves stale `discovery_config = None` (forcing `DP_DEINIT` on cold boot) and keeps `_is_reboot_restore()` / `is_fast_reboot` `True` during warm/fast-reboot windows. Recording verified initial absence and adding an initially-empty → `INSERTED` regression test (cold/warm/fast) would close this gap.
 2. **Nonblocking:** `configure_tx_output_power()` (`:1186-1193`) writes TX power before `_default_datapath_rejection()` (`:628-629`) checks it, and `:1539` uses strict `present is True` instead of `bool(present)`.
+
+</details>
 
 </details>
 
