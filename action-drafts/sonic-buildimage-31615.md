@@ -1,3 +1,7 @@
+# Historical drafts — inactive pending reconciliation
+
+> **Current coverage hold — 2026-12-22 UTC:** The target advanced from reviewed `2af2e7ba8a4dba0232f50eb51aac27916d07ca2d` to `b2ccc77ba8911a3b2638228b7f6dc41a22a527f4`. Current changed-scope coverage has not been verified. Prior completed independent review coverage, findings and dissent remain historical evidence. Prior action drafts are inactive until revision and discussion reconciliation is complete. This is not a new verdict or acceptance of any fix.
+
 ## Draft: Approve with comment
 
 Reviewed at `2af2e7ba8a4dba0232f50eb51aac27916d07ca2d` (rebased onto `master` `13bee6a032f1`; H7 in the Python dependency-lock series, stacked on `#31613`). Across all 20 PR-touched files, the rebase from `34f2cc618900` changes only a 6-line comment in `src/sonic-build-hooks/scripts/buildinfo_base.sh:454-459` (zero executable diff). Removing the 6 `python3-*` Debian packages that duplicated pip-owned lock entries (`cffi`, `paramiko`, `scp`, `requests`, `click`, `lxml`) while retaining `python3-cryptography` for system FIPS OpenSSL and armhf-only `lxml`/`cffi`/`nacl` remains clean and well-reasoned. Static review found no blocking defects in H7.
