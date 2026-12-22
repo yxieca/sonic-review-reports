@@ -1,3 +1,7 @@
+# Historical drafts — inactive pending reconciliation
+
+> **Current coverage hold — 2026-12-22 UTC:** The target advanced from reviewed `8d45850baee251b7abc257597d5f242b91eb6795` to `31cd3cb24e06443deeb0cd030a4aae6f3ea0b626`. Current changed-scope coverage has not been verified. Prior completed independent review coverage, findings and dissent remain historical evidence. Prior action drafts are inactive until revision and discussion reconciliation is complete. This is not a new verdict or acceptance of any fix.
+
 ## Draft: Request changes with comment
 
 Static source review at `8d45850baee251b7abc257597d5f242b91eb6795` (rebased onto `master` `13bee6a032f1`) identifies a conditional archive-selection correctness issue in `tools/bazel/ci/vs_host_pypi.py:34-46,49-68` (`rank()` / `locked_archive()`). Any manylinux/x86-64 `abi3` wheel ranks ahead of a source archive without checking its minimum CPython version, and manylinux's glibc requirement is not bounded. If the hash-allowlisted files include an incompatible wheel and a usable source archive, the resolver selects only the wheel for the offline `--no-index` wheelhouse (`121-125`). A locked digest authenticates bytes but does not make the wheel compatible (for example, an `abi3` wheel requiring CPython 3.14 is not usable by the documented CPython 3.13 consumer).
