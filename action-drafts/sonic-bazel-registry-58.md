@@ -1,3 +1,7 @@
+# Historical drafts — inactive pending reconciliation
+
+> **Current coverage hold — 2026-12-22 UTC:** The target advanced from reviewed `5430348b1ac894bcfc4c957a972281b21bdc91d2` to `cdad48b7132df8d0c3be17e104f137d30636deb6`. Current changed-scope coverage has not been verified. Prior completed independent review coverage, findings and dissent remain historical evidence. Prior action drafts are inactive until revision and discussion reconciliation is complete. This is not a new verdict or acceptance of any fix.
+
 # Historical drafts — inactive while existing CI discussion awaits author correction
 
 **Workflow: Waiting Author Response.** The outstanding CI failure is already raised in [the target conversation](https://github.com/sonic-net/sonic-bazel-registry/pull/58#issuecomment-7789057712). Exact-head job logs confirm that the attempted two-job cap still OOMs on both architectures. Author correction and successful validation are next; another reviewer decision solely to restate that failure is not required. Original request-changes findings and separate source-favorable SME conclusion remain visible. Duplicate target drafts are retained only as inactive history.
