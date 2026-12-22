@@ -1,3 +1,11 @@
+# Inactive reader drafts — sonic-mgmt28836
+
+Target: https://github.com/sonic-net/sonic-mgmt/pull/28836 · Report: https://github.com/yxieca/sonic-review-reports/pull/52 · Reviewed HEAD `bf03c7306bf774dfa747182a9788e64512207dbd`.
+
+Waiting Author Response: no duplicate feedback or current source acceptance is requested from these historical drafts. The controlling recommendation is in the report.
+
+<details><summary>Historical drafts — inactive</summary>
+
 # Historical drafts — inactive pending reconciliation
 
 > **Current coverage hold — 2026-12-22 UTC:** New external review at unchanged target `bf03c7306bf774dfa747182a9788e64512207dbd` identifies a dependency-check placement concern and an initial-POLL timeout documentation concern. Those claims require source-grounded reconciliation; they are not adopted here as confirmed new findings. Prior completed independent review coverage, findings and dissent remain historical evidence. Prior action drafts are inactive until revision and discussion reconciliation is complete. This is not a new verdict or acceptance of any fix.
@@ -41,3 +49,5 @@ Check current revision and replies, and avoid duplicating existing feedback. Thi
 ## Prior draft history
 
 The prior wording is preserved in the preceding report commit. This update expands author-facing explanations only; it does not change findings, severity, source coverage, target verdict or submission state.
+
+</details>
