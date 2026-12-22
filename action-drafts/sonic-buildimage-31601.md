@@ -1,3 +1,7 @@
+# Historical drafts — inactive pending reconciliation
+
+> **Current coverage hold — 2026-12-22 UTC:** The target advanced from reviewed `a0adbe2d7cd475e98ea0ebb4db77a92265a8c03c` to `9628ca18746e654b6ffb13311651ca28c80b68cd`. Current changed-scope coverage has not been verified. Prior completed independent review coverage, findings and dissent remain historical evidence. Prior action drafts are inactive until revision and discussion reconciliation is complete. This is not a new verdict or acceptance of any fix.
+
 ## Draft: Comment (no approval)
 
 Static source review at `a0adbe2d7cd475e98ea0ebb4db77a92265a8c03c` (rebased onto `master` `13bee6a032f1`) remains favorable for the host/configured-host Redis client lock update to 8.2.0. The unique contribution (`files/host-python/requirements.in`, `requirements_lock.txt`, `tools/bazel/ci/vs_host_pypi.lock`) is byte-identical across the rebase, with matching `redis-8.2.0-py3-none-any.whl` SHA-256 `4ff649f10fae5e7e97798fb2a84e84a0a66e98310d75cad2b5a572ce0f9f15a7`; across all 16 PR files, only a 6-line comment in `src/sonic-build-hooks/scripts/buildinfo_base.sh:454-459` changed (zero executable diff). Original independent 3-role static coverage was reused after a bounded independent rebase SME cross-check and coordinator grounding; no new native build, Redis caller/server test, dependency resolution, multi-architecture/FIPS, or runtime validation was performed.
