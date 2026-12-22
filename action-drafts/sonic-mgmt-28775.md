@@ -1,3 +1,5 @@
+> Discussion update; historical target drafts remain inactive. The [external round-2 review](https://github.com/sonic-net/sonic-mgmt/pull/28775#pullrequestreview-6447239340) reports no findings and explicitly accepts all five prior requests, including the supplied non-MACsec failure/pass evidence; it does not require an unavailable MACsec run. The old formal Changes Requested review is now DISMISSED and the new review is COMMENTED, not APPROVED. Credit that external acceptance: it is no longer an outstanding external response gate. This does not claim independent reproduction of the author's logs or resolve the retained original source-response/current-base review qualifications. Target action drafts remain inactive under Coverage Incomplete.
+
 ## Current author evidence and remaining qualification — 2026-12-15 UTC
 
 <!-- monitor38-author-evidence-20261214-2330 -->
