@@ -1,6 +1,14 @@
+# Inactive reader drafts — sonic-buildimage31871
+
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31871 · Report: https://github.com/yxieca/sonic-review-reports/pull/223 · Reviewed HEAD `fe7402dafc7f1ea5226ec50f7823882e5f2ac420`.
+
+Waiting Author Response: the version-bound parsing concern is already in https://github.com/sonic-net/sonic-buildimage/pull/31871#pullrequestreview-6438129986. Do not duplicate existing feedback. Original drafts are retained below as historical text, not current submission authorization.
+
+<details><summary>Historical drafts — inactive</summary>
+
 # Action Draft — `sonic-net/sonic-buildimage#31871`
 
-Target: https://github.com/sonic-net/sonic-buildimage/pull/31871 · Reviewed HEAD: `fe7402dafc7f1ea5226ec50f7823882e5f2ac420` · Report: REPORT_PR_URL
+Target: https://github.com/sonic-net/sonic-buildimage/pull/31871 · Reviewed HEAD: `fe7402dafc7f1ea5226ec50f7823882e5f2ac420` · Report: https://github.com/yxieca/sonic-review-reports/pull/223
 
 Static-only review. If the target PR has changed since `fe7402dafc7f1ea5226ec50f7823882e5f2ac420`, re-check before using.
 
@@ -18,7 +26,7 @@ Reviewed at `fe7402dafc7f1ea5226ec50f7823882e5f2ac420`. This is a well-scoped ad
 - Consider a short inline comment documenting the refresh-time trust model (PyPI JSON response trusted at refresh time, re-verified only against itself at install time) for future maintainers.
 
 Static-only review.
-Full report: REPORT_PR_URL
+Full report: https://github.com/yxieca/sonic-review-reports/pull/223
 ```
 
 ## Option B — Comment as questions (no verdict)
@@ -30,5 +38,7 @@ Reviewed at `fe7402dafc7f1ea5226ec50f7823882e5f2ac420`. The new `refresh_vs_host
 2. Could the "Send Pull Request" step's change-detection also watch `tools/bazel/ci/vs_host_pypi.lock`, in case a future refresh touches the lock without `versions-public` also changing?
 
 Static-only review.
-Full report: REPORT_PR_URL
+Full report: https://github.com/yxieca/sonic-review-reports/pull/223
 ```
+
+</details>
