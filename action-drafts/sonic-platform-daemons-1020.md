@@ -1,3 +1,5 @@
+> Discussion update; historical target drafts remain inactive. The author explains [first-poll adoption revocation](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r5004941806), preserves [warm-reboot TP1/TP4 precoding validation](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r5004941809), and states that [API eviction uses a nonblocking gate](https://github.com/sonic-net/sonic-platform-daemons/pull/1020#discussion_r5004941821), with 840 simulated contention trials reported without deadlock. These are substantive author explanations and attributed test evidence, not independent source validation by this monitor. They must be considered before retaining or changing the corresponding concerns; no fix acceptance or new verdict is inferred from thread resolution. Existing missing-source/qualification holds and inactive drafts remain until bounded source-grounded reconciliation.
+
 ## Current decoder, insertion and optics-profile reconciliation — 2026-12-18 UTC
 
 <!-- monitor147-expanded-20261218-1430 -->
