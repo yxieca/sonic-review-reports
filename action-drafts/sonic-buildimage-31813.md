@@ -1,3 +1,7 @@
+# Historical drafts — inactive pending reconciliation
+
+> **Current coverage hold — 2026-12-22 UTC:** The target advanced from reviewed `b8385e46bf5aa8faf026f02e3de103a26811dffc` to `91a9b8f34353ce67c4667d38830a5840e8e82f63`. Current changed-scope coverage has not been verified. Prior completed independent review coverage, findings and dissent remain historical evidence. Prior action drafts are inactive until revision and discussion reconciliation is complete. This is not a new verdict or acceptance of any fix.
+
 # Action drafts — sonic-buildimage#31813
 
 Target: https://github.com/sonic-net/sonic-buildimage/pull/31813 · Reviewed HEAD: `b8385e46bf5aa8faf026f02e3de103a26811dffc` (BASE `5ac5cce51f02`) · Report: https://github.com/yxieca/sonic-review-reports/pull/220
