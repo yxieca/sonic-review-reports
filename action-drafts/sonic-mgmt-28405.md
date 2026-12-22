@@ -1,3 +1,5 @@
+> Discussion update; historical target drafts remain inactive. The [external round-4 review](https://github.com/sonic-net/sonic-mgmt/pull/28405#pullrequestreview-6446764566) independently raises the already-retained R5 single-queue empty-frame failure, R4 sample completeness and R3 helper prerequisite. Those concerns are already in target discussion: do not duplicate them. The prior formal Changes Requested reviews now read DISMISSED; the new review is COMMENTED, not a formal approval. Its pre-merge concerns and the report's missing original review qualifications remain distinct. No new source commit, full-panel completion or target submission is implied.
+
 ## Current weighted-share correction and author evidence — 2026-12-16 UTC
 
 <!-- monitor35-weightshare-20261216-1330 -->
