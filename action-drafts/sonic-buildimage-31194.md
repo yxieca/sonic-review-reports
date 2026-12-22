@@ -1,3 +1,7 @@
+# Historical drafts — inactive pending reconciliation
+
+> **Current coverage hold — 2026-12-22 UTC:** The target advanced from reviewed `62787dfad8def18081ef16e961b3ece2968ecb22` to `0e9ee20719343686a9a1725bfa1ebf9dbda9883b`. Current changed-scope coverage has not been verified. Prior completed independent review coverage, findings and dissent remain historical evidence. Prior action drafts are inactive until revision and discussion reconciliation is complete. This is not a new verdict or acceptance of any fix.
+
 <!-- report-decision-sync-7790112439 -->
 ## Current target feedback — 2026-12-17 UTC
 
