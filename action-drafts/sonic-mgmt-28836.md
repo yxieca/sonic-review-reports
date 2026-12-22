@@ -1,3 +1,7 @@
+# Historical drafts — inactive pending reconciliation
+
+> **Current coverage hold — 2026-12-22 UTC:** New external review at unchanged target `bf03c7306bf774dfa747182a9788e64512207dbd` identifies a dependency-check placement concern and an initial-POLL timeout documentation concern. Those claims require source-grounded reconciliation; they are not adopted here as confirmed new findings. Prior completed independent review coverage, findings and dissent remain historical evidence. Prior action drafts are inactive until revision and discussion reconciliation is complete. This is not a new verdict or acceptance of any fix.
+
 # Self-contained reader drafts
 
 Report: https://github.com/yxieca/sonic-review-reports/pull/52
