@@ -1,3 +1,5 @@
+> Discussion update; historical target drafts remain inactive. The [author response](https://github.com/sonic-net/sonic-mgmt/pull/29103#discussion_r4996611088) acknowledges that a missing/unreadable pre-cycle Switch-Host boot ID can weaken paired-testbed reboot verification and requests a follow-up rather than an in-PR fix. The [external review](https://github.com/sonic-net/sonic-mgmt/pull/29103#pullrequestreview-6447359925) prefers that fix here and leaves failed-activation staged-image cleanup to the existing reviewer/author discussion. No acceptance of that deferral is inferred. A separate external approval is not this report's submission or completion of missing independent coverage. The test-plan different-BMC-flavor case and description mismatch are attributed external requests, not newly validated source findings. Existing IDs and inactive drafts remain unchanged.
+
 <!-- monitor85-author-response-20261218-0130 -->
 ## Current author-response reconciliation — 2026-12-18 UTC
 
