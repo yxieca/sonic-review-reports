@@ -1,3 +1,23 @@
+# Archived source review — target MERGED
+
+<!-- terminal-archive-report205-20261222 -->
+Target: https://github.com/sonic-net/sonic-bazel-registry/pull/58 · Report: https://github.com/yxieca/sonic-review-reports/pull/205
+
+The target merged at `2026-12-22T23:21:56Z` with merge commit `df045ecb4f48465e1f1b5f20e043bddb51f1e1a8` and terminal target HEAD `cdad48b7132df8d0c3be17e104f137d30636deb6`. This is the covered source revision. External approvals were recorded before merge; no assistant-submitted approval was recorded. This archive does not imply the review was unused or ignored.
+
+## Terminal finding outcomes
+
+| ID | Outcome |
+|---|---|
+| R1 | Requested serialization correction credited: Sairedis jobs2→1 on both architectures. Earlier OOM results remain historical; merge alone does not establish OOM-free validation. |
+| N1 | Earlier unrelated rules_distroless ARM64 failure remains historical; successful final runtime validation is not inferred from merge. |
+| N2 | Nonblocking PR-description recommendation remains historical; closure does not establish a documentation fix. |
+| Coverage | Original independent general and separate SME assessments, bounded current-head correction and coordinator grounding are retained. Static source verification only; no native execution or CI retry was performed. |
+
+The preserved report below retains every earlier finding, dissent and dated observation. Earlier readiness states and drafts are historical, not submission instructions. The named action page is retired. Target merge does not prove a pending validation gate passed or a concern was fixed. This is report-only archival, not a target merge or target feedback.
+
+## Historical drafts — not actionable
+
 # Inactive reader drafts — sonic-bazel-registry58
 
 Target: https://github.com/sonic-net/sonic-bazel-registry/pull/58 · Report: https://github.com/yxieca/sonic-review-reports/pull/205 · Reviewed HEAD `cdad48b7132df8d0c3be17e104f137d30636deb6`.
