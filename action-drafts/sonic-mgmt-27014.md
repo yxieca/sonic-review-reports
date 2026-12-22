@@ -1,3 +1,11 @@
+# Inactive historical drafts — current review 8f509fdb6b468ee61f905ce4b432b8920a595913
+
+Waiting Author Response. The shared non-default filter and neutralized APPL_DB comment are credited. The author now identifies Cisco/202505 provenance and reports a passing test; that corrects the earlier generic-upstream attribution. The APPL_DB coverage-policy dispute remains in the existing external Changes Requested discussion, and the description still promises default-row coverage while the current code excludes it. No distinct duplicate target feedback or new reviewer decision is requested.
+
+No duplicate target feedback is requested. Report: https://github.com/yxieca/sonic-review-reports/pull/32
+
+<details><summary>Earlier drafts — do not submit</summary>
+
 > **Current scope not yet qualified — 2026-12-22 UTC:** Target advanced from covered `0b39ab2cb3b720cba3f128280ade05273e554ebc` to `8f509fdb6b468ee61f905ce4b432b8920a595913`. Original completed coverage and stable finding IDs remain historical; target-facing drafts are inactive until exact source and discussion reconciliation is complete. This is not a new verdict.
 
 <!-- report32-external-review-6299199013 -->
@@ -31,3 +39,5 @@ Reviewed HEAD: 0b39ab2cb3b720cba3f128280ade05273e554ebc
 Report: https://github.com/yxieca/sonic-review-reports/pull/32
 Check the current target head/replies before using this edited draft. Nothing is submitted automatically.
 
+
+</details>
