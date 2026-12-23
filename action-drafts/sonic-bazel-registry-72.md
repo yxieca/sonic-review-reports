@@ -1,3 +1,15 @@
+# Inactive historical drafts — 2026-12-23 07:34 UTC
+
+**Waiting Author Response.** Original source-favorable review at the unchanged target revision remains retained, with no established source blocker and N1–N4 unchanged. Submission drafts are inactive while the existing necessity/scope discussion is unresolved. This is an external motivation gate, not a new code defect or a withdrawal of the completed source review.
+
+Target: https://github.com/sonic-net/sonic-bazel-registry/pull/72
+
+Reviewed revision: `1df3513802450dd7381d15e7ee94cd4771c1466f`. [Existing necessity discussion](https://github.com/sonic-net/sonic-bazel-registry/pull/72#issuecomment-7982447153) · [Report](https://github.com/yxieca/sonic-review-reports/pull/188).
+
+These are retained prior drafts, not current submission proposals. Do not duplicate the existing reviewer question. Source conclusions and full coverage remain unchanged; no target action is authorized by this maintenance update.
+
+<details><summary>Prior approval and comment drafts — historical, inactive</summary>
+
 ## Draft: Approve with comment
 
 Reviewed at `1df3513802450dd7381d15e7ee94cd4771c1466f`. Moving `rules_distroless` ARM64 test execution from the QEMU kernel guest to native `ubuntu-24.04-arm` (inside the digest-pinned Trixie container) while keeping cross-compilation on AMD64 is cleanly scoped and well-hardened.
@@ -19,3 +31,5 @@ Minor non-blocking suggestions:
 - Preserve the first error in `ci/native_test_bundle.py:212-233` if both a failure marker and missing shard status occur.
 
 Static source review only. Full report: https://github.com/yxieca/sonic-review-reports/pull/188
+
+</details>
