@@ -1,3 +1,13 @@
+# Inactive historical drafts — inspected HEAD 5a95f6c1c3607c8077d3adb4003f8867fec68c46
+
+The R1 correction is present in coordinator-inspected source: ES same-port learning now requires committed PRIMARY, and tests assert suppression after AUTO/false before an explicit PRIMARY positive control. The bounded independent final agrees, but its source-result evidence remains incomplete because supported collection masks source bodies. That new evidence hold and the original independent-general coverage gap remain open; the report stays Needs Report Update / Coverage Incomplete with inactive target drafts.
+
+Report: https://github.com/yxieca/sonic-review-reports/pull/144
+
+R1 is addressed in coordinator-inspected source; the new independent source-result evidence hold remains open. No actionable target-submission draft is provided while the original full-coverage gap remains open. N1/N2/N3 stay nonblocking and retain their historical evidence.
+
+<details><summary>Earlier drafts — do not submit; earlier R1 wording superseded</summary>
+
 # Inactive historical drafts — inspected HEAD 3b6787633400c7648683b501ee5a42b5103ea9a0
 
 The rebase exposes an ES-protection state mismatch: returning the requested mode to AUTO (or clearing the deprecated switchover control) retains the committed PROTECTION path, but the FDB predicate resumes local learning. New Bazel source registrations are consistent. The report remains HELD / Coverage Incomplete because the original independent-general coverage gap is unchanged; target drafts remain inactive.
@@ -44,5 +54,7 @@ The main 802.1Q FDB learning/aging/MAC-move, EVPN ES peer, bridge-port-list, and
 
 Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/144
 ```
+
+</details>
 
 </details>
