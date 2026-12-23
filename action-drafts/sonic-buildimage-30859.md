@@ -1,3 +1,5 @@
+> **Current revision qualification pending — 2026-12-23 UTC:** Target advanced from covered `7d9e0caac5be00833b484fa69e41d1873a83f89a` to `a25533143fd10a1da50a936f2f82c6ff3b9dc352` (base `987bea254c3bdd2d97e2208e4349e924155eca46`). Original complete source coverage, R1 partial-answer condition and prior review remain preserved. Historical drafts are inactive for the new revision until bounded source-contract reconciliation completes.
+
 # Current response drafts: sonic-buildimage #30859
 
 ## Questions
