@@ -1,10 +1,12 @@
 # Inactive historical drafts — 2026-12-23 07:34 UTC
 
-**Waiting Author Response.** Original source-favorable review at the unchanged target revision remains retained, with no established source blocker and N1–N4 unchanged. Submission drafts are inactive while the existing necessity/scope discussion is unresolved. This is an external motivation gate, not a new code defect or a withdrawal of the completed source review.
+**Waiting External Review.** The author has answered the necessity question and proposed consolidating this work into PR #79, conditional on retaining AMD64-to-ARM64 cross-compilation and native ARM64 artifact validation there. Agreement and implementation of that scope proposal remain outstanding. Prior submission drafts stay inactive; the original source-favorable review and nonblocking N1–N4 are unchanged.
 
 Target: https://github.com/sonic-net/sonic-bazel-registry/pull/72
 
 Reviewed revision: `1df3513802450dd7381d15e7ee94cd4771c1466f`. [Existing necessity discussion](https://github.com/sonic-net/sonic-bazel-registry/pull/72#issuecomment-7982447153) · [Report](https://github.com/yxieca/sonic-review-reports/pull/188).
+
+[Author response](https://github.com/sonic-net/sonic-bazel-registry/pull/72#issuecomment-7992272895) · [Conditional consolidation proposal](https://github.com/sonic-net/sonic-bazel-registry/pull/79#issuecomment-7992268669).
 
 These are retained prior drafts, not current submission proposals. Do not duplicate the existing reviewer question. Source conclusions and full coverage remain unchanged; no target action is authorized by this maintenance update.
 
