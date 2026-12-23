@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sonic-mgmt28936 review status</title></head><body><!-- monitor92-changed-91a54feb-20261216-2330 --><h1>sonic-mgmt28936 — current review status</h1><p>Needs Report Update; target actions inactive.</p><pre style="white-space:pre-wrap">&lt;!-- monitor92-changed-91a54feb-20261216-2330 --&gt;
+## Current author-response reconciliation — 2026-12-17 UTC
+
+Target: https://github.com/sonic-net/sonic-mgmt/pull/28936 · Report: https://github.com/yxieca/sonic-review-reports/pull/92  
+Inspected HEAD `91a54feba6e8088dc5a1bc5709c4522c02310021` · BASE `ebbd23da7a9733c856c2cbb57c41e71d4e7db5b6` · source unchanged since the preceding documentation review.
+
+**Needs Report Update / Coverage Incomplete — target action drafts inactive.** The [author response](https://github.com/sonic-net/sonic-mgmt/pull/28936#issuecomment-7797888317) consolidates previously inspected corrections and reports supporting hardware results. It does not change source or satisfy the outstanding original independent general/risk coverage qualifications. No new blocking source defect or fresh full-panel acceptance is claimed.
+
+### Current issue index
+
+| ID | Current disposition |
+|---|---|
+| R1 | Previously credited enabled-only console disable/save and saved-file restoration retained; no complete running-CONFIG_DB rollback guarantee. |
+| R2 | Previously credited asynchronous restart / early UART observation correction retained. |
+| R3 | Previously credited shared platform-API cleanup and resolved cleanup discussion retained. |
+| N1 / N3 | Previously credited recovery-finally and expected SSH-disconnect handling retained. |
+| N2 | Inherited nonblocking setup limitation: initially powered-on and SSH-reachable SWITCH-HOST is now an explicit documented module-entry prerequisite. Acceptable as the stated scope of this test, not a new unconditional source blocker or automatic recovery guarantee. Initially-offline recovery remains an optional shared-fixture follow-up, not a prerequisite to this patch. |
+| N4 / Q1 / Q2 | Prior diagnostic-delay, conditional DUT-selector alignment and immediate-UART-failure limitations retain their existing nonblocking/conditional dispositions; the response alone does not clear them. |
+| Coverage | Earlier required independent general-role final/source and risk-lens qualifications remain outstanding; actions stay inactive. |
+
+### Response and correction credit
+
+The response explicitly acknowledges proxy-state restoration, disable/save guarding and saved configuration, early UART capture, PDU-finally recovery, SSH-loss/refusal handling and shared API cleanup. These corrections were already credited in the retained revision-pinned history; the new summary is not evidence that they were previously ignored. Boot-ID checks, zero power-off delays, scenario documentation and line-ending corrections retain their inspected dispositions. No duplicate target feedback was posted.
+
+The initial-power question is answered at the source-scope level above: [`switch_host`](https://github.com/sonic-net/sonic-mgmt/blob/91a54feba6e8088dc5a1bc5709c4522c02310021/tests/bmc/conftest.py#L43-L46) constructs the paired host before the per-case power guard. Requiring a reachable host at module entry avoids promising unsupported startup recovery, and matches the [documented prerequisite](https://github.com/sonic-net/sonic-mgmt/blob/91a54feba6e8088dc5a1bc5709c4522c02310021/docs/testplan/bmc/sonic-bmc/BMC-serial-console-auto-switch-test-plan.md#L94-L146). The inherited limitation is not promoted to a blocking finding. AlwaysOn routing remains a separate nonblocking behavior clarification; the stated current scope uses the platform default AlwaysOff.
+
+### Hardware evidence and remaining gates
+
+Credit the author-reported **202608: 12 passed, 1 skipped, 0 failed** (warm-reboot skipped by the existing Redmine condition) and **202611: pass**. The target PR description explicitly says the run **predates the final refusal-verdict adjustment** and is **supporting evidence, not exact-head validation** of the current community PR. Preserve that qualification: these counts are not independently reproduced or proof of a current-head passing run, and do not by themselves resolve an external request for current-head hardware logs. No new log attachment was fetched or executed.
+
+A bounded independent platform-restricted read/list-only SME response/evidence cross-check plus coordinator unchanged-revision grounding covers this conversation update only. Original independent general/risk qualifications, CI and external-review gates remain separate. No native/DUT/hardware tests, test/linter execution, CI retry, target comment/review/approval/merge or replacement panel was run.
+
+[Named report status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-28936.html). Stable IDs and all earlier issue reasoning are preserved below.
+</pre><a href="https://github.com/yxieca/sonic-review-reports/pull/92">Full report and history</a><aside><h2>External source-fix credit and final-revision runtime gate</h2><p>The external round-2 review credits the prior proxy teardown, guarded config restore, UART/PDU cleanup, async-result guard and boot-ID fixes. The old formal Changes Requested review is now DISMISSED; its replacement is COMMENTED, not a formal approval. It still requests final-code runtime evidence with the skipped case identified, and describes swallowed refusal diagnostics and shared-helper documentation as nonblocking follow-ups. These are attributed external dispositions, not a new independent full review or a claim that runtime evidence has been produced. Retained coverage qualifications and inactive drafts remain.</p><p><a href="https://github.com/yxieca/sonic-review-reports/pull/92">Report and linked evidence</a></p></aside></body></html>
