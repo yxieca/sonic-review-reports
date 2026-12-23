@@ -1,3 +1,5 @@
+> **Material discussion requires reconciliation — 2026-12-23 UTC:** A new source-backed discussion raises an unbounded STATE_DB reporting path before PMON starts, plus separate 202611 backport requirements. Earlier approval guidance is inactive until this material evidence is reconciled; completed original coverage and history are retained.
+
 # Reader drafts — sonic-buildimage31194
 
 Reviewed HEAD `0e9ee20719343686a9a1725bfa1ebf9dbda9883b` · https://github.com/yxieca/sonic-review-reports/pull/113
