@@ -1,3 +1,13 @@
+# Inactive historical drafts — reviewed HEAD 7dd23a62dacb76aec42fa09e99d92d5b7a06b5d0
+
+Waiting External Review. The APPL_DB correction is verified: the test now checks every configured VRF, including default, and the contradictory build-variation comment is removed. N1 is fixed. Public upstream YANG/vrfmgr/vrforch contracts substantiate default-VRF support; Q1 is no longer a blocking provenance objection. No introduced blocker was found in the bounded correction. Existing external Changes Requested reviews still require their reviewers’ disposition; current CI and release-image applicability are separate gates.
+
+Report: https://github.com/yxieca/sonic-review-reports/pull/32
+
+No duplicate feedback requested.
+
+<details><summary>Earlier drafts — do not submit</summary>
+
 # Inactive historical drafts — current review 8f509fdb6b468ee61f905ce4b432b8920a595913
 
 Waiting Author Response. The shared non-default filter and neutralized APPL_DB comment are credited. The author now identifies Cisco/202505 provenance and reports a passing test; that corrects the earlier generic-upstream attribution. The APPL_DB coverage-policy dispute remains in the existing external Changes Requested discussion, and the description still promises default-row coverage while the current code excludes it. No distinct duplicate target feedback or new reviewer decision is requested.
@@ -39,5 +49,7 @@ Reviewed HEAD: 0b39ab2cb3b720cba3f128280ade05273e554ebc
 Report: https://github.com/yxieca/sonic-review-reports/pull/32
 Check the current target head/replies before using this edited draft. Nothing is submitted automatically.
 
+
+</details>
 
 </details>
