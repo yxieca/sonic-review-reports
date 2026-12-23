@@ -1,3 +1,13 @@
+# Inactive historical drafts — inspected HEAD 3b6787633400c7648683b501ee5a42b5103ea9a0
+
+The rebase exposes an ES-protection state mismatch: returning the requested mode to AUTO (or clearing the deprecated switchover control) retains the committed PROTECTION path, but the FDB predicate resumes local learning. New Bazel source registrations are consistent. The report remains HELD / Coverage Incomplete because the original independent-general coverage gap is unchanged; target drafts remain inactive.
+
+Report: https://github.com/yxieca/sonic-review-reports/pull/144
+
+No current target-submission draft is authorized by this page. R1 is documented in the report; complete original coverage and reconcile the whole scope before preparing actionable feedback.
+
+<details><summary>Earlier drafts — do not submit</summary>
+
 > **INACTIVE — Coverage Incomplete.** Original final-text recovery is verified: all three full original finals are retained. The restored full-compliance claim is nevertheless superseded: the second general reviewer made 11 tool-search calls outside the exact read/ls-only assignment. That pass is excluded from qualifying coverage. The first general and separate SME evidence, original findings, dissent and prior coordinator reasoning remain retained; there is no fully qualified current panel recommendation. One execution-compliant independent general pass and final coverage/grounding reconciliation remain missing. Current recommendation HELD; target-action drafts inactive. No replacement panel, target feedback, native test or CI retry was started.
 
 The draft text below is retained as historical analysis only, not authorized current feedback.
@@ -34,3 +44,5 @@ The main 802.1Q FDB learning/aging/MAC-move, EVPN ES peer, bridge-port-list, and
 
 Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/144
 ```
+
+</details>
