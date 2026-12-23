@@ -1,4 +1,8 @@
-> **Current revision qualification pending — 2026-12-23 UTC:** Target advanced from covered `7d9e0caac5be00833b484fa69e41d1873a83f89a` to `a25533143fd10a1da50a936f2f82c6ff3b9dc352` (base `987bea254c3bdd2d97e2208e4349e924155eca46`). Original complete source coverage, R1 partial-answer condition and prior review remain preserved. Historical drafts are inactive for the new revision until bounded source-contract reconciliation completes.
+# Inactive historical drafts — sonic-buildimage30859
+
+Current HEAD `a25533143fd10a1da50a936f2f82c6ff3b9dc352` has not completed current-source evidence qualification. Do not submit historical drafts or replay the existing R1 review. See https://github.com/yxieca/sonic-review-reports/pull/30.
+
+<details><summary>Previously prepared feedback — historical, not active</summary>
 
 # Current response drafts: sonic-buildimage #30859
 
@@ -23,3 +27,5 @@ The image’s selected sonic-mgmt-common@c49a9496 xfmr_platform.go can discover/
 Please correct the partial-write premise and state whether those pre-DMI outputs are intentionally optional/unsupported for supported BMC consumers. If their omission is accepted, the mask can be evaluated on that contract without demanding a replacement unconditionally. If required, preserve them with a BMC-compatible producer or split incompatible responsibilities. This remains a before-approval scope acceptance question, not a proved high-severity hardware regression or evidence that every BMC must publish every NOS table.
 
 ReviewedHEAD7d9e0caac5be00833b484fa69e41d1873a83f89a BASE71d15c250208c374511b9a6fced4c1bfd9325837. Original full panel retained at unchanged source, new independent general/separate-SME reply/caller/consumer source reconciliation plus coordinator grounding. No boot/Redis/service/systemd/native/DUT/build/install/HW/network operations; source-only in-memory control is not device validation. Report: https://github.com/yxieca/sonic-review-reports/pull/30. Existing Changes Requested6063810197 remains unchanged; do not duplicate feedback or treat this draft as an authorized review edit.
+
+</details>
