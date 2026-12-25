@@ -1,3 +1,9 @@
+# Retired target drafts — terminal target
+
+Target https://github.com/sonic-net/sonic-sairedis/pull/2114 merged at 2026-12-23T20:19:11Z. Report: https://github.com/yxieca/sonic-review-reports/pull/144. No active target actions. Bounded R1 source correction is qualified; original independent-general/full-review coverage remains incomplete.
+
+<details><summary>Retired historical drafts — not submission instructions</summary>
+
 # Target merged — actions retired; full-review evidence remains incomplete
 
 <!-- monitor-terminal144-20261223-1230 -->
@@ -75,6 +81,8 @@ The main 802.1Q FDB learning/aging/MAC-move, EVPN ES peer, bridge-port-list, and
 
 Detailed review report: https://github.com/yxieca/sonic-review-reports/pull/144
 ```
+
+</details>
 
 </details>
 
