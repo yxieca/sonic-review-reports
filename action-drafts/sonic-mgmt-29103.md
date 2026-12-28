@@ -1,3 +1,30 @@
+# Target merged — action page retired; report coverage qualification remains
+
+<!-- terminal-report85-20261228 -->
+Target: https://github.com/sonic-net/sonic-mgmt/pull/29103 · Report: https://github.com/yxieca/sonic-review-reports/pull/85
+
+The target merged at `2026-12-28T12:08:14Z` with merge commit `7acc5c2f186345e3a0dea847c9e68776ed724212` and terminal HEAD `2e2fdd4e875b70095c650c8530dff2ed03d492a0`. Target merge is an observed repository outcome, not a new source review, proof of hardware safety, or acceptance of every residual concern.
+
+## Terminal finding outcomes
+
+| ID | Preserved outcome |
+|---|---|
+| R1 | Earlier reporting-error correction remains credited. The residual containment/restoration question remains under Q1; merge does not verify recovery. |
+| R2 | Earlier package-specific invalid-input oracle correction remains credited. |
+| R3 | Earlier chassis `power_cycle_delay` preservation remains credited. |
+| N1 | Wrong-device and broader post-rejection readiness coverage limitation remains historical; no new validation inferred. |
+| N2 | Techsupport component-row/version-binding limitation remains historical. |
+| N3 | Module-wide loganalyzer limitation and external event-coverage discussion remain historical, not newly resolved. |
+| N4 | Paired-host restart-oracle limitation and requested follow-up remain documented; merge is not proof of an implemented fix or explicit acceptance of the deferral. |
+| Q1 | Post-failure containment and baseline restoration remain unverified by this report. |
+| Coverage | Earlier rebase-final and inherited-guard complete-final evidence qualifications remain open. The qualified bounded author-response checks and all original review history are retained. |
+
+The [historical prior-head approval](https://github.com/sonic-net/sonic-mgmt/pull/29103#pullrequestreview-6235765283) is dismissed; it was not replayed and is not current-head approval. Earlier comments and review receipts remain historical evidence. No target review, comment, merge, test, hardware action or CI retry was performed by this cleanup.
+
+**Ready to Archive / Coverage Incomplete.** The named action page is retired and no target action is offered. The report stays open while its existing complete-final evidence qualification is unresolved; no archival merge or branch deletion is claimed. Report maintenance owns that remaining qualification and subsequent report-only archival. A retained historical draft is not authorization to submit feedback to a terminal target.
+
+## Historical drafts — not actionable
+
 > Discussion update; historical target drafts remain inactive. The [author response](https://github.com/sonic-net/sonic-mgmt/pull/29103#discussion_r4996611088) acknowledges that a missing/unreadable pre-cycle Switch-Host boot ID can weaken paired-testbed reboot verification and requests a follow-up rather than an in-PR fix. The [external review](https://github.com/sonic-net/sonic-mgmt/pull/29103#pullrequestreview-6447359925) prefers that fix here and leaves failed-activation staged-image cleanup to the existing reviewer/author discussion. No acceptance of that deferral is inferred. A separate external approval is not this report's submission or completion of missing independent coverage. The test-plan different-BMC-flavor case and description mismatch are attributed external requests, not newly validated source findings. Existing IDs and inactive drafts remain unchanged.
 
 <!-- monitor85-author-response-20261218-0130 -->
@@ -41,7 +68,7 @@ The separate bounded SME completed 34 packet-only read/list calls with paired re
 
 No test/import/evaluator/build, PDU/BMC/DUT action, CI retry, target comment/review/approval or thread resolution was performed. No fresh full-panel acceptance or hardware qualification is claimed. Original reports and inactive historical drafts remain below; their recommendations are superseded only where this current section explicitly says so.
 
-[Named report status page — target actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-29103.html).
+[Named action page retired after target merge].
 
 ## Inactive historical drafts — do not submit
 
@@ -88,7 +115,7 @@ The separate bounded SME completed 80 packet-only read/list calls with paired re
 
 No native import/test/evaluator/build, PDU/BMC/DUT action or CI retry was performed. No fresh full-panel acceptance or physical recovery qualification is claimed. Original reports and inactive historical drafts remain below; their older recommendations are superseded where this current section explicitly says so.
 
-[Named report status page — target actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-29103.html).
+[Named action page retired after target merge].
 
 ## Inactive historical drafts — do not submit
 
@@ -132,7 +159,7 @@ One separate bounded SME source check and coordinator grounding inspected the in
 
 The report, current status page and saved inactive drafts carry this same disposition. Earlier reports/drafts below are preserved historical evidence, not current submission instructions. No target comment/review/approval/merge, test/import/evaluator/build, hardware action or CI retry was performed.
 
-[Named report status page — target actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-29103.html).
+[Named action page retired after target merge].
 
 ## Inactive historical drafts — do not submit
 
@@ -186,7 +213,7 @@ No target feedback, native tests/imports/evaluators, firmware operation, power a
 
 ## Reader actions
 
-[Named inactive status page](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-29103.html). No submission-ready draft is offered. Historical feedback is retained below for audit only and must not be copied as current-head approval.
+[Named action page retired after target merge]. No submission-ready draft is offered. Historical feedback is retained below for audit only and must not be copied as current-head approval.
 
 ## Live readiness observation
 
