@@ -1,3 +1,41 @@
+<!-- monitor92-changed-fb8a4ec1-20261228-1830 -->
+## Current rebase and teardown-comment reconciliation — 2026-12-29 UTC
+
+Target: https://github.com/sonic-net/sonic-mgmt/pull/28936 · Report: https://github.com/yxieca/sonic-review-reports/pull/92  
+Inspected HEAD `fb8a4ec1975b8058c96fc859aec71c4d5547dcc8` · BASE `7acc5c2f186345e3a0dea847c9e68776ed724212` · previous inspected HEAD `91a54feba6e8088dc5a1bc5709c4522c02310021`.
+
+**Needs Report Update / Coverage Incomplete — target action drafts remain inactive.** The target rebased onto a newer upstream revision. The serial-console tests, BMC fixtures, UART helper, SSH-console implementation, unit-test file and test plan are byte-identical to the previous inspected head. The platform-API cleanup loop has comment/whitespace changes only; the current base also changes shared Redis commands and timeout diagnostic text. No new blocker was established in the bounded changed-scope check. This is not a replacement full review or hardware qualification.
+
+### Current issue index
+
+| ID | Current disposition |
+|---|---|
+| R1 | Previously credited enabled-only console disable/save and saved-file restoration retained; no full running-CONFIG_DB rollback guarantee. |
+| R2 | Previously credited asynchronous restart and early UART observation corrections retained. |
+| R3 | Previously credited shared platform-API cleanup and resolved cleanup discussion retained; this rebase does not change the cleanup loop's executable behavior. |
+| N1 / N3 | Previously credited recovery-finally and expected SSH-disconnect handling retained. |
+| N2 | Initially powered-on and SSH-reachable SWITCH-HOST remains the documented module-entry prerequisite, not a newly introduced blocker or automatic offline-recovery promise. |
+| N4 / Q1 / Q2 | Existing nonblocking or conditional diagnostic-delay, DUT-selector alignment and immediate-UART-failure limitations retained; no new disposition inferred from the rebase. |
+| Coverage | Earlier independent general-role final/source and risk-lens qualifications remain unresolved; no fresh full-panel acceptance. |
+
+### Exact changed scope
+
+The [platform API rule cleanup](https://github.com/sonic-net/sonic-mgmt/blob/fb8a4ec1975b8058c96fc859aec71c4d5547dcc8/tests/common/platform/device_utils.py#L1326-L1375) still attempts bounded IPv4/IPv6 rule deletion with `module_ignore_errors=True`, stopping when `result.get('rc', 1)` is nonzero, before server cleanup. Revised prose explains that absent rules after reboot are expected. This is not a new runtime fix and does not prove every transport exception is suppressed or that physical teardown succeeded.
+
+The current base supplies shared Redis-command changes, including [`SonicHost.is_console_switch`](https://github.com/sonic-net/sonic-mgmt/blob/fb8a4ec1975b8058c96fc859aec71c4d5547dcc8/tests/common/devices/sonic.py#L316-L336) using `sonic-db-cli -s`, and a [`wait_until` timeout log](https://github.com/sonic-net/sonic-mgmt/blob/fb8a4ec1975b8058c96fc859aec71c4d5547dcc8/tests/common/utilities.py#L129-L176) that reports elapsed rather than configured time. These must not be attributed as new PR-authored corrections. Retained source paths and changed enclosing contracts were inspected; unrelated upstream changes and physical Redis/console behavior were not exhaustively revalidated. The unchanged console fixture still issues a direct query without `-s`; its compatibility with a socket-only image was not established by this source check and is not being asserted as a newly demonstrated blocker.
+
+### Discussion and remaining gates
+
+The previous external approval [review](https://github.com/sonic-net/sonic-mgmt/pull/28936#pullrequestreview-6401590699) is now DISMISSED. This observation is not a new negative source finding or permission to resubmit feedback. The external round-2 source-fix credit and request for final-code runtime evidence remain in the history. Existing inline-comment bodies are unchanged; rebase-associated position/commit metadata moved. No new technical author response or new decision signal was found this cadence.
+
+Earlier author-reported hardware results remain supporting evidence that predates the final refusal-verdict adjustment, not exact-head validation. Original findings, dissent and coverage gaps are preserved. A bounded independent read/list-only SME source check and coordinator immutable-source grounding cover this delta only; no native/DUT/hardware test, linter, CI retry, target comment/review/approval or merge was performed.
+
+[Named report status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-28936.html). All earlier reasoning and stable IDs are preserved below.
+
+## Inactive historical drafts — do not submit
+
+<details><summary>Historical draft text</summary>
+
 > Discussion update; historical target drafts remain inactive. The [external round-2 review](https://github.com/sonic-net/sonic-mgmt/pull/28936#pullrequestreview-6447326130) credits the prior proxy teardown, guarded config restore, UART/PDU cleanup, async-result guard and boot-ID fixes. The old formal Changes Requested review is now DISMISSED; its replacement is COMMENTED, not a formal approval. It still requests final-code runtime evidence with the skipped case identified, and describes swallowed refusal diagnostics and shared-helper documentation as nonblocking follow-ups. These are attributed external dispositions, not a new independent full review or a claim that runtime evidence has been produced. Retained coverage qualifications and inactive drafts remain.
 
 <!-- monitor92-changed-91a54feb-20261216-2330 -->
@@ -339,6 +377,8 @@ Thanks for the updates on this PR — the `SSHConsoleConn(console_only=True)` in
 
 Reviewed HEAD: `1f23c3c8906dbe109074ba7e104e19e6c57d5287` (static source review only; no live BMC/hardware execution).  
 Detailed report: https://github.com/yxieca/sonic-review-reports/pull/92
+
+</details>
 
 </details>
 
