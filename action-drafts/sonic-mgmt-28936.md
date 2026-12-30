@@ -1,3 +1,51 @@
+<!-- monitor92-discussion-20261230-0930 -->
+## Current CodeQL annotation and CI reconciliation — 2026-12-30 UTC
+
+Target: https://github.com/sonic-net/sonic-mgmt/pull/28936 · Report: https://github.com/yxieca/sonic-review-reports/pull/92  
+Inspected HEAD `fb8a4ec1975b8058c96fc859aec71c4d5547dcc8` · BASE `7acc5c2f186345e3a0dea847c9e68776ed724212` (unchanged).
+
+**Needs Report Update / Coverage Incomplete — original whole-review qualifications remain unresolved; target actions remain inactive.** The new CodeQL annotation does not establish a current-source defect: its reported line contains a lambda predicate, not a return from the enclosing cleanup block. CodeQL and Semgrep have now completed successfully at this head, superseding the earlier `action_required` observation. Neither fact completes source coverage or clears the integration and runtime-evidence gates.
+
+### Current issue index
+
+| ID | Current disposition |
+|---|---|
+| R1 | Previously credited enabled-only console disable/save and saved-file restoration retained; no full running-CONFIG_DB rollback guarantee. |
+| R2 | Previously credited asynchronous restart and early UART observation corrections retained. |
+| R3 | Previously credited shared platform-API cleanup retained; existing rationale is preserved. |
+| N1 / N3 | Previously credited recovery-finally and expected SSH-disconnect handling retained. |
+| N2 | Initially powered-on, SSH-reachable SWITCH-HOST remains the explicit module-entry prerequisite. |
+| N4 | Nonblocking refusal-diagnostic limitation retained: polling catches/retries `pytest.fail`, delaying the explicit failure. Warm/fast unsupported-platform `pytest.skip` escapes that catch. |
+| Q1 / Q2 | Existing conditional DUT-selector alignment and immediate-UART-failure limitations retained. |
+| D1 | Current-master integration gate retained: the inspected CLI requires `shutdown_allowed=true`; [sonic-platform-daemons#1045](https://github.com/sonic-net/sonic-platform-daemons/pull/1045), which adds the publisher, remains OPEN. Verify the prerequisite on the intended image; source merge alone will not prove image readiness. |
+| N5 | Nonblocking shutdown-acknowledgment diagnostic correction retained; verify actual off-state even after accepting the acknowledgment. |
+| A1 | **New analyzer annotation, not a confirmed defect:** the claimed return-in-finally suppression is not present in the pinned fixture. The target annotation remains unresolved; no target thread or alert was changed. |
+| Coverage | Original independent general-final/source and risk-lens qualifications remain unresolved. This bounded annotation check does not replace them. |
+
+### A1 — annotation does not match the enclosing fixture
+
+The new [CodeQL comment](https://github.com/sonic-net/sonic-mgmt/pull/28936#discussion_r5100614027) reports that a `return` in a `finally` block swallows exceptions. At the pinned revision, [`console_switch_disabled`](https://github.com/sonic-net/sonic-mgmt/blob/fb8a4ec1975b8058c96fc859aec71c4d5547dcc8/tests/bmc/conftest.py#L86-L104) has **no `return` or `break` statement in its `finally` block**. Line 103 calls `wait_until` with `lambda: _console_proxy_state(duthost) == 'active'`. That lambda returns a Boolean to its caller; it does not exit the enclosing fixture or discard a pending exception.
+
+Successful restoration permits a pending setup exception to propagate. Restoration shell failures or the explicit `pytest.fail` at line104 can instead raise a cleanup error; that is distinct from silently suppressing an exception through a return. During normal pytest yield-fixture finalization, a cleanup error does not erase the recorded test-body failure. [`wait_until`](https://github.com/sonic-net/sonic-mgmt/blob/fb8a4ec1975b8058c96fc859aec71c4d5547dcc8/tests/common/utilities.py#L130-L174) catches errors from its own predicate calls, not an earlier setup failure waiting outside that function. This does not withdraw the separate N4 callback/refusal limitation.
+
+The [dependent host/mux fixture](https://github.com/sonic-net/sonic-mgmt/blob/fb8a4ec1975b8058c96fc859aec71c4d5547dcc8/tests/bmc/test_serial_console_auto_switch.py#L85-L102) and [saved-file backup/restore fixture](https://github.com/sonic-net/sonic-mgmt/blob/fb8a4ec1975b8058c96fc859aec71c4d5547dcc8/tests/common/fixtures/duthost_utils.py#L32-L64) retain their earlier scope and limitations. No runtime execution or analyzer query-internals investigation was performed, so the precise reason CodeQL emitted the annotation is not established. Do not prescribe a source change solely from this warning.
+
+### CI and remaining gates
+
+Current-head [CodeQL run52426352014](https://github.com/sonic-net/sonic-mgmt/actions/runs/52426352014) and [Semgrep run52426350694](https://github.com/sonic-net/sonic-mgmt/actions/runs/52426350694) are now **completed / success**, replacing the earlier maintainer-workflow-approval wait. The observed status rollup is successful, and the formal required-check query exposes successful EasyCLA. Workflow success does not resolve or validate the inline annotation, establish hardware behavior, or constitute qualified approval; the target still reports `REVIEW_REQUIRED`.
+
+The D1 image dependency, external request for final-code/master-image runtime evidence, and original independent coverage gaps remain separate. Earlier reported hardware results predate the final refusal-verdict adjustment and remain supporting history, not fresh exact-head validation. No target review, comment, thread resolution, alert dismissal, workflow approval/retry, or merge was performed.
+
+### Coverage and retained history
+
+One independent, platform-restricted read/list-only SME check and coordinator immutable-source grounding cover the new annotation and reached fixture/polling contracts only. The complete final and paired packet-only source-call evidence were retained through supported collection interfaces. This is not a new full panel, a replacement for missing original roles, or a passing test result. Earlier findings, dissent, dependency reasoning, process qualifications and review history remain preserved below.
+
+[Named report status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-28936.html).
+
+## Inactive historical drafts — do not submit
+
+<details><summary>Historical draft text</summary>
+
 <!-- monitor92-discussion-20261230-0630 -->
 ## Current dependency and refusal-diagnostic reconciliation — 2026-12-30 UTC
 
@@ -430,6 +478,8 @@ Thanks for the updates on this PR — the `SSHConsoleConn(console_only=True)` in
 
 Reviewed HEAD: `1f23c3c8906dbe109074ba7e104e19e6c57d5287` (static source review only; no live BMC/hardware execution).  
 Detailed report: https://github.com/yxieca/sonic-review-reports/pull/92
+
+</details>
 
 </details>
 
