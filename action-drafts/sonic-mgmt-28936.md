@@ -1,3 +1,56 @@
+<!-- monitor92-discussion-20261230-0630 -->
+## Current dependency and refusal-diagnostic reconciliation — 2026-12-30 UTC
+
+Target: https://github.com/sonic-net/sonic-mgmt/pull/28936 · Report: https://github.com/yxieca/sonic-review-reports/pull/92  
+Inspected HEAD `fb8a4ec1975b8058c96fc859aec71c4d5547dcc8` · BASE `7acc5c2f186345e3a0dea847c9e68776ed724212` (unchanged).
+
+**Needs Report Update / Coverage Incomplete — original whole-review qualifications remain unresolved; target actions remain inactive.** The [round-3 external review](https://github.com/sonic-net/sonic-mgmt/pull/28936#pullrequestreview-6561620072) identifies a concrete current-master integration prerequisite and refines earlier refusal-diagnostic concerns. These bounded claims were checked against pinned source; they do not complete the original review or qualify a deployed BMC image.
+
+### Current issue index
+
+| ID | Current disposition |
+|---|---|
+| R1 | Previously credited enabled-only console disable/save and saved-file restoration retained; no full running-CONFIG_DB rollback guarantee. |
+| R2 | Previously credited asynchronous restart and early UART observation corrections retained. |
+| R3 | Previously credited shared platform-API cleanup retained. Current comments retain the reasons for removing firewall rules first and removing residual files even without a running server. No restoration of older prose is required. |
+| N1 / N3 | Previously credited recovery-finally and expected SSH-disconnect handling retained. |
+| N2 | Initially powered-on, SSH-reachable SWITCH-HOST remains the explicit module-entry prerequisite; no automatic initially-offline recovery promise is inferred. |
+| N4 | **Nonblocking diagnostic limitation, refined:** the refusal callback's `pytest.fail` is logged/retried inside `wait_until`, delaying the explicit failure and producing a generic final timeout. The warm/fast rc 2/101 **skip escapes** that catch; unsupported-platform skipping is not generally broken. |
+| Q1 / Q2 | Existing conditional DUT-selector alignment and immediate-UART-failure limitations retained; no fresh whole-scope disposition. |
+| D1 | **Current-master integration gate, now explicit:** the observed CLI requires `shutdown_allowed=true`; the observed daemon master does not publish that field. Open [sonic-platform-daemons#1045](https://github.com/sonic-net/sonic-platform-daemons/pull/1045) adds the publisher. Name the dependency and verify it on the intended image; source merge alone will not prove image readiness. |
+| N5 | **Nonblocking diagnostic correction:** the new power-off helper ignores CLI acknowledgment. A refusal with rc 0 reaches the off-state timeout instead of reporting the immediate reason. Check the shutdown acknowledgment while retaining actual off-state verification. |
+| Coverage | Original independent general-final/source and risk-lens qualifications remain unresolved. The bounded checks below do not replace those obligations or clear Coverage Incomplete. |
+
+### D1 — source-proven prerequisite, image-specific applicability
+
+At observed utilities master `7be4dfaa46022065bf4d807489cf361dab2cd43a`, [the lookup](https://github.com/sonic-net/sonic-utilities/blob/7be4dfaa46022065bf4d807489cf361dab2cd43a/config/chassis_modules.py#L105-L116) reads STATE_DB `CHASSIS_MODULE_TABLE|SWITCH-HOST.shutdown_allowed`. [Shutdown](https://github.com/sonic-net/sonic-utilities/blob/7be4dfaa46022065bf4d807489cf361dab2cd43a/config/chassis_modules.py#L223-L253) and [startup](https://github.com/sonic-net/sonic-utilities/blob/7be4dfaa46022065bf4d807489cf361dab2cd43a/config/chassis_modules.py#L286-L293) return without the operation unless the value lowercases to `true`.
+
+At observed daemon master `e4203386b8fe5a9306bf5afb319e3ef8e0a91ba2`, [startup initialization](https://github.com/sonic-net/sonic-platform-daemons/blob/e4203386b8fe5a9306bf5afb319e3ef8e0a91ba2/sonic-bmcctld/scripts/bmcctld#L955-L998) publishes identity/status but not that field. [#1045's proposed initialization](https://github.com/sonic-net/sonic-platform-daemons/blob/aafab853963909cb5f2f7982e6bd78737eb9576f/sonic-bmcctld/scripts/bmcctld#L956-L1000) adds `True`; the PR is still OPEN, not merged.
+
+The target's [readiness check and power-off helper](https://github.com/sonic-net/sonic-mgmt/blob/fb8a4ec1975b8058c96fc859aec71c4d5547dcc8/tests/common/platform/bmc_utils.py#L510-L534) establish only daemon-running/module-row presence, not shutdown permission. With the inspected CLI and an absent/non-true field, an initially powered-on host stays on and the three [power-off scenarios](https://github.com/sonic-net/sonic-mgmt/blob/fb8a4ec1975b8058c96fc859aec71c4d5547dcc8/tests/bmc/test_serial_console_auto_switch.py#L320-L333) cannot complete that step. This is a qualified integration dependency, not proof that every downstream image fails or that this PR introduced the upstream daemon omission. The other callers are at lines418–434 and458–476 of that test file.
+
+### N4/N5 — preserve useful failures without confusing acknowledgment with completion
+
+[`bmc_power_off_host`](https://github.com/sonic-net/sonic-mgmt/blob/fb8a4ec1975b8058c96fc859aec71c4d5547dcc8/tests/common/platform/bmc_utils.py#L526-L559) is new relative to the PR base. It discards shutdown output, while recovery already checks a startup acknowledgment. A normal-return CLI refusal therefore becomes “SWITCH-HOST did not power off” after the configured wait. Check for the appropriate acceptance message and expose refusal output, but still verify actual off-state; an acknowledgment is not completed power-off. Handle an already-down state explicitly rather than assuming every missing acknowledgment is the same failure.
+
+The PR also introduces the [refusal callback](https://github.com/sonic-net/sonic-mgmt/blob/fb8a4ec1975b8058c96fc859aec71c4d5547dcc8/tests/common/platform/bmc_utils.py#L494-L507) inside an inherited [`wait_until`](https://github.com/sonic-net/sonic-mgmt/blob/fb8a4ec1975b8058c96fc859aec71c4d5547dcc8/tests/common/utilities.py#L128-L174) that catches `Exception` and `pytest.fail.Exception`. Failure verdicts are logged and retried; they are not silently converted to a passing test by this observation. [Warm/fast unsupported return codes](https://github.com/sonic-net/sonic-mgmt/blob/fb8a4ec1975b8058c96fc859aec71c4d5547dcc8/tests/bmc/test_serial_console_auto_switch.py#L158-L201) produce `pytest.skip`, which is not that caught failure type. Direct refusal checks outside polling remain able to surface failure. Preserve the verdict outside the retry boundary or otherwise distinguish terminal command refusal from transient polling exceptions; no global wait-helper rewrite is required by this note.
+
+### CI and discussion
+
+The new [rebase request](https://github.com/sonic-net/sonic-mgmt/pull/28936#issuecomment-8223916828) was [explicitly corrected by its author](https://github.com/sonic-net/sonic-mgmt/pull/28936#issuecomment-8224099166): the issue is maintainer-side approval of fork workflows, not an author rebase. Live current-head [CodeQL](https://github.com/sonic-net/sonic-mgmt/actions/runs/52426352014) and [Semgrep](https://github.com/sonic-net/sonic-mgmt/actions/runs/52426350694) runs both report `action_required`. The required-check listing exposes only successful EasyCLA and must not be used to call these missing workflow results green. No approval/retry of CI was attempted.
+
+The external request for final-code/master-image runtime evidence remains outstanding. Earlier author-reported hardware results predate the final refusal-verdict adjustment; they are supporting history, not fresh exact-head validation. Plan/commit wording and overlapping helper/API proposals remain discussion observations, not additional confirmed blockers in this bounded check. All concerns already have a target discussion; no duplicate target feedback was posted.
+
+### Coverage and retained qualifications
+
+One attempted general source check was excluded for using discovery-wrapper calls outside its read/list contract; its output and violation remain retained, not counted as qualifying evidence. A subsequent general attempt was rejected by the provider before source review. Only the missing bounded general check was recovered with a separately isolated, read/list-restricted pass; the completed independent SME was not rerun. The accepted supplemental general and SME use the same model family in separate source-only sessions: execution is independent, but this supplement does not add model diversity. The accepted general/SME finals, paired packet-only calls and direct coordinator source grounding cover these specific discussion claims. The general check rates the callback issue P2; the SME classifies the diagnostics as nonblocking. That difference is retained: the coordinator keeps D1 as the conditional integration gate and N4/N5 as diagnostic corrections, because these source paths demonstrate refusal/failure delay rather than a false pass. Original whole-review gaps, findings, dissent, earlier source corrections and process limitations remain unchanged. No native/DUT/hardware test, build, package import, target review/comment/dismissal, CI retry or merge was performed.
+
+[Named report status page — actions inactive](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-28936.html). This update records a bounded reconciliation, not full source acceptance or readiness to merge.
+
+## Inactive historical drafts — do not submit
+
+<details><summary>Historical draft text</summary>
+
 <!-- monitor92-changed-fb8a4ec1-20261228-1830 -->
 ## Current rebase and teardown-comment reconciliation — 2026-12-29 UTC
 
@@ -377,6 +430,8 @@ Thanks for the updates on this PR — the `SSHConsoleConn(console_only=True)` in
 
 Reviewed HEAD: `1f23c3c8906dbe109074ba7e104e19e6c57d5287` (static source review only; no live BMC/hardware execution).  
 Detailed report: https://github.com/yxieca/sonic-review-reports/pull/92
+
+</details>
 
 </details>
 
