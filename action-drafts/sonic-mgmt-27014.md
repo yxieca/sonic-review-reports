@@ -1,3 +1,30 @@
+<!-- monitor32-discussion-20261230-0630 -->
+## Current external-review disposition — 2026-12-30 UTC
+
+Target: https://github.com/sonic-net/sonic-mgmt/pull/27014 · Report: https://github.com/yxieca/sonic-review-reports/pull/32  
+Covered HEAD `7dd23a62dacb76aec42fa09e99d92d5b7a06b5d0` · BASE `191f6b3626eba27b668530b3859531368b0c9c27` (unchanged).
+
+**Waiting External Review — source correction remains accepted.** The earlier [external Changes Requested review](https://github.com/sonic-net/sonic-mgmt/pull/27014#pullrequestreview-6299199013) is now **DISMISSED**. Its [current-head follow-up](https://github.com/sonic-net/sonic-mgmt/pull/27014#pullrequestreview-6560898794) is **COMMENTED**, reports no findings, and credits the APPL_DB, default-VRF/ASIC-count, shared-filter and description corrections. It is not a formal APPROVED review and does not establish a fresh test run.
+
+The separate [Changes Requested review 6471173010](https://github.com/sonic-net/sonic-mgmt/pull/27014#pullrequestreview-6471173010) remains effective. Its requested APPL_DB correction was already source-verified in this report; that review still awaits its reviewer’s disposition. No review was dismissed or overridden by this monitor, and no duplicate target feedback is requested.
+
+### Current issue index
+
+| ID | Current disposition |
+|---|---|
+| N1 | **Fixed**, retained: the APPL_DB test checks every configured VRF, including default, and the contradictory exemption comment was removed. See [current loop](https://github.com/sonic-net/sonic-mgmt/blob/7dd23a62dacb76aec42fa09e99d92d5b7a06b5d0/tests/vrf/test_vrf.py#L782-L787). |
+| Q1 | **Upstream applicability clarified; nonblocking image/fixture evidence limit retained.** Previously verified YANG, vrfmgr and vrforch contracts support configured default-VRF handling. A reviewer’s source agreement is not proof of downstream image contents or a default-row hardware test. |
+
+### Coverage and readiness
+
+This update reconciles external review state only. It reuses the already completed original review and bounded correction/source-contract coverage at the unchanged head; no new source panel or test was run. Original findings, independent dissent, correction history and validation limits remain accessible below. Current CI and image/runtime qualification remain separate gates; no Ready to Merge or target approval is claimed.
+
+[Named inactive status page](https://yxieca.github.io/sonic-review-reports/sonic-mgmt-27014.html). No target comment, review, dismissal, CI retry or merge was performed.
+
+## Inactive historical drafts — do not submit
+
+<details><summary>Historical draft text</summary>
+
 # Inactive historical drafts — reviewed HEAD 7dd23a62dacb76aec42fa09e99d92d5b7a06b5d0
 
 Waiting External Review. The APPL_DB correction is verified: the test now checks every configured VRF, including default, and the contradictory build-variation comment is removed. N1 is fixed. Public upstream YANG/vrfmgr/vrforch contracts substantiate default-VRF support; Q1 is no longer a blocking provenance objection. No introduced blocker was found in the bounded correction. Existing external Changes Requested reviews still require their reviewers’ disposition; current CI and release-image applicability are separate gates.
@@ -49,6 +76,8 @@ Reviewed HEAD: 0b39ab2cb3b720cba3f128280ade05273e554ebc
 Report: https://github.com/yxieca/sonic-review-reports/pull/32
 Check the current target head/replies before using this edited draft. Nothing is submitted automatically.
 
+
+</details>
 
 </details>
 
