@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>sonic-buildimage30514 review status</title></head><body><!-- monitor151-changed-ef2723ee-20261228-2230 --><h1>sonic-buildimage30514 — current review status</h1><p>Needs Report Update; target actions inactive.</p><pre style="white-space:pre-wrap">## Current OpenBMC and fixture update — 2026-12-29 UTC
+
+&lt;!-- monitor151-changed-ef2723ee-20261228-2230 --&gt;
+Target: https://github.com/sonic-net/sonic-buildimage/pull/30514 · Report: https://github.com/yxieca/sonic-review-reports/pull/151
+
+HEAD `ef2723eed49361f30b0e207410b27b1b7fc4861d` · observed BASE `a0a238cc538a1352c9a9f061ebdcea0b7fa2a91e` · previous assessed HEAD `c246646c6ea77ef6e241b2690aed68791d0840cd`.
+
+**The new source addresses OpenBMC connectivity handling and refreshes the vendor fixtures. No new blocking defect is established; N5 below is a nonblocking robustness edge case. Needs Report Update / Coverage Incomplete remains controlling, and target action drafts stay inactive.** This is a six-file changed-scope assessment, not whole-rewrite acceptance, current-head hardware qualification, or authorization to submit target feedback.
+
+### Current issue index
+
+| ID | Current disposition |
+|---|---|
+| R1 | Previously credited BMC socket/deadline recovery correction retained. The new OpenBMC bypass precedes the unchanged remote Redis implementation; local Redis limitations remain separate. |
+| N1 / N2 / N3 | Earlier publisher documentation, normal-timeout process-group cleanup and HDEL-connection lifetime corrections retained. This update further clarifies the preserved BMC update messages and individual HDEL operations. |
+| N4 | Prior optional parsed-array-slot accounting correction retained; not a precise RSS bound. |
+| N5 | **New, nonblocking:** a temporarily missing HwSKU can discard a previously known OpenBMC classification and produce a false remote-Redis connectivity fault. See the conditional source path below. |
+| Q1 | Resolver-worker lifetime caveat retained; caller timeout does not cancel DNS/NSS. |
+| Q2 / Q3 | Previously credited missing-platform exit and initial readiness-scan corrections retained; affected implementation files are unchanged in this delta. |
+| Q4 | Inherited local synchronous Redis timeout/shared-executor limitation remains nonblocking under the recorded external follow-up acceptance; [swss-common issue1364](https://github.com/sonic-net/sonic-swss-common/issues/1364) is tracked, not an implemented timeout fix. |
+| Q5 | Inherited transition-only publication-recovery limitation retained, not a new regression in this update. |
+
+### Changed behavior and source grounding
+
+- [`BmcChecker::check`, lines62–95](https://github.com/sonic-net/sonic-buildimage/blob/ef2723eed49361f30b0e207410b27b1b7fc4861d/src/sonic-system-health-rs/crates/system-health/src/bmc.rs#L62-L95) still validates the address and link before checking BMC OS. An identified OpenBMC then skips the SONiC Redis read; a failed link still yields a connectivity fault. This implements **link-only** checking, not Redfish service-health validation.
+- [`link_status`, lines148–171](https://github.com/sonic-net/sonic-buildimage/blob/ef2723eed49361f30b0e207410b27b1b7fc4861d/src/sonic-system-health-rs/crates/system-health/src/bmc.rs#L148-L171) now permits `unknown` to reach the ping, but does not treat `unknown` alone as healthy. Unreachable peers and unusable link states remain failures. This intentionally differs from the pinned Python platform default&#x27;s `up`-only gate.
+- [`DeviceInfo::bmc_os`, lines286–300](https://github.com/sonic-net/sonic-buildimage/blob/ef2723eed49361f30b0e207410b27b1b7fc4861d/src/sonic-rs-common/src/device_info.rs#L286-L300) selects exact lowercase `openbmc`, prefers the container platform directory when present, and defaults to SONiC for missing/invalid metadata or files. All four current device `bmc_os.json` files were checked: the two ACS liquid-cooled SKUs select OpenBMC and the two Mellanox SN6600 SKUs select SONiC. The default behavior is not the same as retaining Python&#x27;s cached valid HwSKU through reload (N5).
+- [`publisher.rs:14–57`](https://github.com/sonic-net/sonic-buildimage/blob/ef2723eed49361f30b0e207410b27b1b7fc4861d/src/sonic-system-health-rs/crates/system-health/src/publisher.rs#L14-L57) changes documentation, not executable publication logic. The two OK BMC update entries keep their messages; removal is one HDEL per field. The previously disclosed nontransactional window remains.
+- The vendor fixture refresh resolves the [external inventory nit](https://github.com/sonic-net/sonic-buildimage/pull/30514#pullrequestreview-6445151648): the Nexthop 4240L configuration is added and seven removed platform entries are dropped. A direct Git-tree/data comparison confirms **60 fixture groups covering all191 current platform configuration paths**, no duplicate/missing/extra platform entries, and exact configuration text after resolving67 symlink-backed paths. This comparison does not execute the Rust tests or regenerate Python oracle outputs. The existing test checks embedded expectations, not automatic source-tree enrollment.
+
+Both target commits share actual parent `ece472e4d25947c7c0e084f7909d65ec0a6e60a7`; the direct tree delta changes six files. This is a source update, not a rebase. The observed branch base advanced separately and is not claimed as a fresh full-base review.
+
+### N5 — retain known OpenBMC identity through a transient metadata gap (Low)
+
+[`bmc_os(ctx)`, lines131–140](https://github.com/sonic-net/sonic-buildimage/blob/ef2723eed49361f30b0e207410b27b1b7fc4861d/src/sonic-system-health-rs/crates/system-health/src/bmc.rs#L131-L140) rereads `DEVICE_METADATA|localhost.hwsku` every cycle. If a running daemon already identified OpenBMC, then a check overlaps a successful-but-empty metadata read during config reload, it defaults to SONiC and attempts Redis on that OpenBMC after a successful ping. A refused connection can become a false `BMC-Connectivity` fault and affect the cycle&#x27;s summary/LED until metadata returns. A successful empty table does not set the connection-error flag that suppresses publication in [`healthd/main.rs:262–280`](https://github.com/sonic-net/sonic-buildimage/blob/ef2723eed49361f30b0e207410b27b1b7fc4861d/src/sonic-system-health-rs/crates/healthd/src/main.rs#L262-L280).
+
+Python&#x27;s [`get_hwsku():161–184`](https://github.com/sonic-net/sonic-buildimage/blob/ef2723eed49361f30b0e207410b27b1b7fc4861d/src/sonic-py-common/sonic_py_common/device_info.py#L161-L184) retains its first valid HwSKU and documents that system-health survives config reload. Therefore this is more than a style/performance difference. It is an incomplete edge of the new OpenBMC improvement, **not a regression from the previous implementation, which always attempted Redis**. No device occurrence or timing frequency was measured; the report retains it as a grounded nonblocking nit, not a release blocker.
+
+Suggested follow-up: retain the last valid HwSKU across temporarily missing reads while accepting a valid replacement, keep the initial SONiC fallback before any valid identity, and cover a same-checker valid→missing→restored sequence. The new tests cover valid/missing/replacement lookups and connectivity independently, but not that persistent-checker sequence. No duplicate existing target discussion was found for this precise edge case, and no target comment was posted.
+
+### Coverage, discussion and remaining gates
+
+One separate independent SME pass is qualified for the inspected delta, with its complete supported final and72 successful paired packet-only read/list calls retained. No source-result masking was detected in that export; canonical raw-byte completeness is not claimed. Coordinator grounding independently traced the new production paths and compared the fixture inventory to the exact Git tree. Unchanged fixture oracle outputs and unrelated full-rewrite/native behavior were not revalidated.
+
+The required **two compliant general passes are missing for this update**. The first configured general attempt was rejected before source execution. Its selected fallback was automatically routed to the same model as the other general; both completed source reports are retained but excluded from compliant coverage because each called a prohibited dispatch wrapper. The fallback also successfully listed the workspace root outside the source packet. The configured read/list allowlist therefore is not being represented as proof of packet containment. No further replacement was launched. Prior findings and dissent are preserved; these exclusions are review-evidence limitations, not defects in the target code.
+
+The excluded reports&#x27; technical claims were not adopted blindly: the claimed container/no-platform parity defect is contradicted by Python&#x27;s unconditional host-path construction before its container-directory check (`device_info.py:403–414`); the proposed removal of the Rust guard is not retained. The claim that per-cycle HwSKU lookup is only a style/performance difference is likewise too broad (N5). The vendor-removal concern was resolved through the exact-tree inventory comparison above. Neither source-favorable general verdict constitutes a qualified approval.
+
+The earlier [external approval6445151648](https://github.com/sonic-net/sonic-buildimage/pull/30514#pullrequestreview-6445151648) and [approval6489138637](https://github.com/sonic-net/sonic-buildimage/pull/30514#pullrequestreview-6489138637) are now **DISMISSED**. Earlier report statements calling them active are historical. Existing inline text is unchanged; its commit-position metadata changed, not the technical replies. No approval was submitted by this workflow, and the old inactive-draft decision was not replayed.
+
+Original first-general final-provenance and earlier bounded-final qualifications remain unresolved, independently of this update&#x27;s coverage. Prior vendor-period/release scope, multi-ASIC, current-head switch-host/BMC and integration/CI evidence remain separate gates. Author test counts and runtime claims are attributed evidence, not reviewer-executed validation. No native tests/builds, package installation, CI retry, target comment/review/approval/merge, or unrestricted replacement panel was performed.
+
+[Named informational page](https://yxieca.github.io/sonic-review-reports/sonic-buildimage-30514.html) · target action drafts remain inactive. Full historical findings and reasoning are preserved below.
+</pre><a href="https://github.com/yxieca/sonic-review-reports/pull/151">Full report and history</a></body></html>
