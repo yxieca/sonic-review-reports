@@ -1,3 +1,32 @@
+# Terminal target — source review retained for archival
+
+<!-- terminal-report21-20261231 -->
+Target: https://github.com/sonic-net/sonic-buildimage/pull/30716 · Report: https://github.com/yxieca/sonic-review-reports/pull/21
+
+The target **closed without merge** at `2026-12-31T10:05:37Z`, with terminal HEAD `bb9507f33c9f0b0bceeb7657a61847b679c8ed23`, unchanged from the covered revision. Closure does not establish a source fix, acceptance of the findings, or incorporation elsewhere. No target feedback or merge was performed by this monitor.
+
+## Terminal finding outcomes
+
+| ID | Outcome at closure |
+|---|---|
+| R1 | Stale-bank worker starvation retained unresolved; no correction verified. |
+| R2 | Dead-worker recovery finding retained unresolved; no correction verified. |
+| R3 | Watermark-before-delivery and partial-fanout recovery finding retained unresolved. |
+| R4 | Selected case-temperature/custom-monitor semantic mismatch retained unresolved. |
+| R5 | Stale breakout fanout finding retained unresolved. |
+| N1 | Nonblocking repeated ELS fanout concern retained; no correction claimed. |
+| Q1 | Startup/readiness contract question retained unanswered. |
+| Q2 | Nonblocking history/current-state and reset contract question remains unresolved; prior COR correction and evidence limits preserved. |
+| Q3 | Nonblocking supported fault-vocabulary question retained unanswered. |
+
+Completed source coverage and all prior findings, corrections, discussion and dissent are retained below. This lifecycle update adds no source review, tests or CI retries. The previous question decision was already reconciled without reposting existing target discussions; it is not replayed.
+
+## Reader actions and archive status
+
+Target-facing actions are retired. Historical drafts are inactive and must not be submitted to the closed target. Earlier OPEN/waiting-state statements and action links below are dated history, superseded by this notice. The completed report remains open **Ready to Archive**, pending report-only archival by a permitted repository maintainer; its branch is retained until archival is verified. This is not a request to merge or reopen the target.
+
+## Historical draft text — inactive
+
 # Current report21 reconciled drafts
 
 ## Questions
